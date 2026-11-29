@@ -1,0 +1,25 @@
+"""把高解析的「假像素」影格轉成正方形像素的真像素圖。
+與 proper-pixel-art 不同: 橫向與直向固定用同一個區塊大小, 保證寬高比不變形。
+每個輸出像素取該區塊裡出現最多的顏色 (先粗量化再取眾數), 不做混色。"""
+import numpy as np
+from PIL import Image
+
+def square_pixelize(img, block):
+    a = np.asarray(img.convert('RGBA')).astype(np.int32)
+    H, W = a.shape[:2]
+    oh, ow = int(round(H / block)), int(round(W / block))
+    out = np.zeros((oh, ow, 4), np.uint8)
+    for j in range(oh):
+        y0, y1 = int(j * block), max(int(j * block) + 1, int((j + 1) * block))
+        for i in range(ow):
+            x0, x1 = int(i * block), max(int(i * block) + 1, int((i + 1) * block))
+            blk = a[y0:y1, x0:x1].reshape(-1, 4)
+            op = blk[blk[:, 3] > 127]
+            if len(op) * 2 < len(blk):
+                continue  # 透明
+            key = (op[:, 0] >> 4) * 256 + (op[:, 1] >> 4) * 16 + (op[:, 2] >> 4)
+            vals, cnt = np.unique(key, return_counts=True)
+            sel = op[key == vals[cnt.argmax()]]
+            out[j, i, :3] = sel[:, :3].mean(0)
+            out[j, i, 3] = 255
+    return Image.fromarray(out, 'RGBA')
