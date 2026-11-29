@@ -4,7 +4,13 @@
 import numpy as np
 from PIL import Image
 
-def square_pixelize(img, block):
+def _is_skin(c):
+    import colorsys
+    h, s, v = colorsys.rgb_to_hsv(*(c / 255))
+    return (h < 0.11 or h > 0.97) and 0.15 < s < 0.65 and v > 0.5
+
+
+def square_pixelize(img, block, keep_features=True, dark_ratio=0.85, min_frac=0.12):
     a = np.asarray(img.convert('RGBA')).astype(np.int32)
     H, W = a.shape[:2]
     oh, ow = int(round(H / block)), int(round(W / block))
@@ -20,6 +26,13 @@ def square_pixelize(img, block):
             key = (op[:, 0] >> 4) * 256 + (op[:, 1] >> 4) * 16 + (op[:, 2] >> 4)
             vals, cnt = np.unique(key, return_counts=True)
             sel = op[key == vals[cnt.argmax()]]
-            out[j, i, :3] = sel[:, :3].mean(0)
+            col = sel[:, :3].mean(0)
+            if keep_features and _is_skin(col):
+                # 臉部: 區塊內若有一定比例明顯較深的像素 (鼻影、嘴、眼), 改用那個顏色, 避免被膚色吃掉
+                lum = op[:, :3] @ np.array([0.299, 0.587, 0.114])
+                dark = op[lum < (col @ np.array([0.299, 0.587, 0.114])) * dark_ratio]
+                if len(dark) >= max(3, min_frac * len(op)):
+                    col = dark[:, :3].mean(0)
+            out[j, i, :3] = col
             out[j, i, 3] = 255
     return Image.fromarray(out, 'RGBA')
