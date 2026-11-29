@@ -25,7 +25,15 @@ def components(im):
 def slice_sheet(src, out, n=4, ms=160):
     im = remove_bg(Image.open(src), tol=30); px = im.load()
     comps = sorted(components(im), key=len, reverse=True)
-    mains = sorted(comps[:n], key=lambda c: min(p[0] for p in c))
+    mains = comps[:n]
+    # 支援多列網格: 依垂直中心分列 (與上一個相差超過角色高度一半就換列), 列內由左到右
+    cy = lambda c: sum(p[1] for p in c) / len(c)
+    hgt = max(max(p[1] for p in c) - min(p[1] for p in c) for c in mains)
+    mains.sort(key=cy); rows = [[mains[0]]]
+    for c in mains[1:]:
+        if cy(c) - cy(rows[-1][-1]) < hgt / 2: rows[-1].append(c)
+        else: rows.append([c])
+    mains = [c for r in rows for c in sorted(r, key=lambda c: min(p[0] for p in c))]
     boxes = [(min(p[0] for p in c), min(p[1] for p in c), max(p[0] for p in c) + 1, max(p[1] for p in c) + 1) for c in mains]
     frames = []
     for c, b in zip(mains, boxes):
