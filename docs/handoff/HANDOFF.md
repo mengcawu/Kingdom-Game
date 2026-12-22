@@ -240,7 +240,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 1. 用平塗定稿圖在 Flow 重新生成攻擊影片，替換 8 格。
 2. 做完整的戰鬥測試頁：名牌、血條扣血動畫、淡出回地圖、結果對話框。
 3. 洛恩的閃避姿勢、待機姿勢、受傷姿勢。
-4. ~~洛恩的地圖小人物~~（已完成：44×42，正／側／背各 4 格，每格 180ms，右向為側面鏡像）。
+4. ~~洛恩的地圖小人物~~（已完成。v2 新造型：48×48，正／左／背／右各 4 格，每格 180ms，見 `assets/walk/lorn_v2/`）。
 5. ~~第 1～4 章全角色大頭照~~（已完成，見 portraits/）。接著做各角色的地圖小人物與戰鬥素材。
 6. 第 5 章以後的詳細劇情與對白（照第 3 節的準則）。
 
@@ -285,3 +285,8 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 ### 地圖行走（docs/handoff/assets/walk/）
 
 `lorn_walk_{front,side,back}_{0-3}.png`（44×42，共用約 35 色），`lorn_walk_preview.gif` 為預覽。
+
+### 地圖小人物規格（v2，2026-12-22 定案）
+- 畫布 48×48 透明底，人物底部貼齊下緣；正／左／背／右各 4 格，每格 180ms。
+- 洛恩 v2：Gemini 三視圖走路 GIF → 整體鏡射 → 6px 格還原原生像素。肩甲與披風在**右肩**，與戰鬥背影圖一致；大頭照維持原樣不鏡射。
+- 舊版 44×42（`assets/walk/lorn_walk_*`）為舊造型，保留備查。
