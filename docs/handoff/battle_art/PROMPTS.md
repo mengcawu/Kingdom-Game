@@ -647,6 +647,44 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 ```
 
 
+## 第 17 章頭目（試玩版用不到，不急）｜奧德蘭公爵｜正面・朝右下
+
+參考圖：① bandit_still.png　② 奧德蘭公爵的一般比例三視圖（你雲端那張）
+
+### 1. 站姿（16:9）
+```
+Edit the FIRST image: replace the character with the duke, a cold and dignified nobleman in his fifties.
+
+KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
+
+NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the FRONT view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. The sheet shows a flat, straight front view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. Do not copy its pose, its white background or its drawing style. silver-grey hair slicked back and tied in a low ponytail, one or two loose strands at the forehead, clean-shaven lean face, cold amber eyes. A long deep-purple coat to the calves, worn open, with silver scroll embroidery down both front edges and on the cuffs, a high purple collar with silver trim, and a big black fur collar over both shoulders. A silver clasp shaped like a crescent with a small sword at the throat. Under the coat a fitted black tunic with a silver line down the middle, black trousers, tall black leather boots, black gloves.
+
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Calm and superior: standing upright, back straight, chin slightly raised, one foot half a step forward toward the lower-right, knees almost straight. His walking cane is a SWORD CANE and is already drawn: his RIGHT hand (LEFT side of the image) holds a slim straight steel blade with a round GOLDEN KNOB grip and no cross-guard, the blade pointing diagonally down toward the LOWER-RIGHT. His LEFT hand (RIGHT side of the image) holds the empty black cane tube with its golden ring, low beside his hip. Viewpoint unchanged: THREE-QUARTER front view, exactly the same body angle as the FIRST image: hips, chest and head are all turned about 45 degrees toward the RIGHT edge of the image, looking LOWER-RIGHT. NOT a straight, flat, symmetrical front view, and not a pure side view. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
+
+An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
+```
+
+### 2. 攻擊影片（第一格放站姿圖）
+```
+4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. He keeps facing the viewer and slightly toward the LOWER-RIGHT the entire time; he never turns his back.
+
+Exact timing:
+0.0-0.4s HOLD: exactly the stance of the first frame, still.
+0.4-1.1s WIND-UP: he raises the blade with his RIGHT arm in one slow, controlled movement above his right shoulder on the LEFT side of the image, the body staying upright, the left hand with the black cane tube not moving.
+1.1-1.4s HIT: he cuts FAST in one clean diagonal line down toward the LOWER-RIGHT, only the arm and shoulders moving, cold and economical.
+1.4-2.0s FREEZE: he holds the end pose, blade low at the lower-right, back still straight, looking down at the enemy.
+2.0-3.2s RECOVER: he brings the blade back the same way into the calm stance of the first frame.
+3.2-4.0s HOLD: exactly the same stance and position as the first frame.
+
+IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
+
+Rules: Exactly one slim blade in the RIGHT hand and one black cane tube in the LEFT hand; they never swap, never join, never disappear. The blade is always rigid and the same length. He keeps the three-quarter FRONT view, chest and both eyes always visible. The coat and the fur collar keep the same size and move only a little. Calm, never wild. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
+```
+
+
 ## 只會被攻擊的角色（只要站姿，不做影片）｜艾德溫四世（國王）｜背面・朝左上
 
 參考圖：① base_back.png　② 艾德溫四世的一般比例三視圖（你雲端那張）
