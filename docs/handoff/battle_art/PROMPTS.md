@@ -621,7 +621,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the FRONT view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. Do not copy its pose, its white background or its drawing style. dark-brown hair slicked back with one or two loose strands over the forehead, cold grey eyes, a thin dark moustache and a small pointed goatee. Glossy black plate armour, every plate edged with a thin dark-purple line: a high black steel collar, round shoulder plates, layered upper-arm plates, elbow plates, hip plates, knee plates, shin plates, black steel boots. A dark-purple cloth shirt shows at the neck and the upper arms. One small silver anchor-shaped emblem at the top of the chest plate. Two brown leather belts. A long cape, BLACK outside and DARK PURPLE inside, falling behind him to the calves. An EMPTY slim black scabbard with a silver tip at his LEFT hip (RIGHT side of the image).
 
-NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Upright and arrogant, feet slightly apart. A slim STRAIGHT sword with a silver cross-guard, brown grip and silver pommel in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. An elegant, arrogant FENCING guard: back perfectly straight, chin up, body turned toward the right, the front foot pointing to the RIGHT edge, the back foot behind it on the left, knees only slightly bent. A slim STRAIGHT thrusting sword with a silver cross-guard, brown grip and silver pommel in his RIGHT hand: the hand is in front of his stomach, elbow bent, the blade level and pointing toward the RIGHT edge of the image, its tip at chest height. His left hand rests behind his back. The cape hangs still behind him. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -634,77 +634,14 @@ An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a chi
 
 Exact timing:
 0.0-0.4s HOLD: exactly the stance of the first frame, still.
-0.4-1.1s WIND-UP: he raises the sword slowly to a salute in front of his face, then draws it back.
-1.1-1.4s HIT: he cuts FAST in one wide clean stroke toward the lower-right, his left hand still behind his back.
-1.4-2.0s FREEZE: he holds the end pose, cape flaring, cold expression.
-2.0-3.2s RECOVER: he lowers the sword back to the ready stance.
+0.4-1.1s WIND-UP: he stays upright and draws his RIGHT elbow straight back beside his ribs, the blade staying LEVEL at chest height and pointing at the RIGHT edge of the image like a needle; his eyes fix on the enemy.
+1.1-1.4s HIT: he EXPLODES into a classic fencing lunge toward the RIGHT edge of the image: the front (right-hand side of the image) foot takes one big step to the right, front knee bent 90 degrees, back leg stretched completely straight, and the sword arm shoots out fully straight, arm and blade forming ONE straight LEVEL line at chest height.
+1.4-2.0s FREEZE: he freezes in the long, elegant lunge: arm and blade still one straight level line at chest height, back straight, left hand still behind his back, cold expression.
+2.0-3.2s RECOVER: he pulls the front foot back and bends the sword arm, returning to the upright fencing guard.
 3.2-4.0s HOLD: exactly the same stance and position as the first frame.
 
-IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
+IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the pose before the thrust and the long lunge pose must be very big. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one slim straight sword. Cold and controlled, only one arm attacks. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: This is a THRUST with the point, NOT a cut: the blade never swings, never makes an arc, never goes above his shoulder and never points up or down. NO crouch before the lunge. The sword arm always passes in FRONT of his body, clearly visible. His LEFT hand stays behind his back in every frame and never touches the sword. His chest stays turned to the viewer, he never shows his back. The cape keeps the same length and only swings a little. Exactly one slim straight sword, always rigid and the same length. Cold, precise, controlled. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
-
-
-## 只會被攻擊的角色（只要站姿，不做影片）｜艾德溫四世（國王）｜背面・朝左上
-
-參考圖：① base_back.png　② 艾德溫四世的一般比例三視圖（你雲端那張）
-
-### 1. 站姿（16:9）
-```
-Edit the FIRST image: replace the character with the old king.
-
-KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
-
-NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the BACK view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. The sheet shows a flat, straight back view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. Do not copy its pose, its white background or its drawing style. shoulder-length wavy white hair with a plain golden circlet around the head, a long white beard (from behind only its edge at the jaw may show). A big deep-green royal cloak covering the whole back down to the ankles, with a white fur band across the shoulders and a white fur hem at the bottom. Under it, visible at the right arm and below the cloak, a cream-white robe with wide sleeves and broad gold embroidered bands on cuff and hem. Brown leather shoes.
-
-NEW POSE: Old but dignified, standing guarded: body turned to the left like in the FIRST image, left foot half a step forward toward the LEFT edge, shoulders a little stooped. A golden sceptre staff as tall as his chin, topped with a golden lion head, in his RIGHT hand (RIGHT side of the image), held upright with its foot on the floor level. His left arm is hidden under the cloak. Viewpoint unchanged: THREE-QUARTER back view, exactly the same body angle as the FIRST image: hips, shoulders and head are all turned toward the LEFT edge of the image, walking-away direction UPPER-LEFT. We see his back at an angle, and at the left edge of the head only a thin edge of his cheek (or hood), no eyes, no mouth. Both feet point to the left. NOT a straight, flat, symmetrical back view. His LEFT hand is on the LEFT side of the image, his RIGHT hand on the RIGHT side.
-
-REMOVE everything that belonged to the old character: the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard.
-
-An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Change the background to completely flat pure magenta #FF00FF. No ground, no shadow, no effects, no text.
-```
-
-
-
-## 只會被攻擊的角色（只要站姿，不做影片）｜老德｜背面・朝左上
-
-參考圖：① base_back.png　② 老德的一般比例三視圖（你雲端那張）
-
-### 1. 站姿（16:9）
-```
-Edit the FIRST image: replace the character with the old wandering merchant.
-
-KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
-
-NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the BACK view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. The sheet shows a flat, straight back view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. Do not copy its pose, its white background or its drawing style. a wide-brimmed dark-brown felt hat with a dark band and one small blue-grey feather on its LEFT side, short messy grey hair under it, short grey stubble (only its edge may show). A long worn slate-blue cloak with a folded-down hood, covering the back down to the calves, with a few brown dirt stains at the hem. One brown leather strap runs diagonally over the cloak from his RIGHT shoulder to a brown leather satchel at his LEFT hip. An ochre-brown sleeve shows at the right arm. Dark-brown trousers, brown boots with wide folded cuffs.
-
-NEW POSE: Wary, ready to back away: body turned to the left like in the FIRST image, knees slightly bent, left foot half a step forward toward the LEFT edge. A crooked wooden walking stick as tall as his shoulder in his RIGHT hand (RIGHT side of the image), held upright with its foot on the floor level. His left hand is hidden in front of his body. No weapon. Viewpoint unchanged: THREE-QUARTER back view, exactly the same body angle as the FIRST image: hips, shoulders and head are all turned toward the LEFT edge of the image, walking-away direction UPPER-LEFT. We see his back at an angle, and at the left edge of the head only a thin edge of his cheek (or hood), no eyes, no mouth. Both feet point to the left. NOT a straight, flat, symmetrical back view. His LEFT hand is on the LEFT side of the image, his RIGHT hand on the RIGHT side.
-
-REMOVE everything that belonged to the old character: the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard.
-
-An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
-```
-
-
-
-## 只會被攻擊的角色（只要站姿，不做影片）｜朵拉｜背面・朝左上
-
-參考圖：① base_back.png　② 朵拉的一般比例三視圖（你雲端那張）
-
-### 1. 站姿（16:9）
-```
-Edit the FIRST image: replace the character with the innkeeper, a sturdy middle-aged woman.
-
-KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. The body is sturdy and a little plump, but the head size and body height stay the same. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
-
-NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the BACK view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. The sheet shows a flat, straight back view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. Do not copy its pose, its white background or its drawing style. brown hair in a messy round bun on top of the head with loose strands at the neck, a small wooden pencil behind her LEFT ear. A dark-red checked neckerchief lying as a triangle on the upper back. A cream-white blouse with sleeves rolled up to the elbows, a brown bodice laced up the back, a white apron tied at the back of the waist in a big bow with two hanging ends, a wide brick-red skirt to the calves, brown laced ankle boots.
-
-NEW POSE: Frightened but standing her ground: body turned to the left like in the FIRST image, left foot half a step forward toward the LEFT edge, shoulders raised. She holds a round wooden serving tray with both hands in front of her chest like a small shield; from behind only its edge is visible at the LEFT side of the body. No beer mugs, no weapon. Viewpoint unchanged: THREE-QUARTER back view, exactly the same body angle as the FIRST image: hips, shoulders and head are all turned toward the LEFT edge of the image, walking-away direction UPPER-LEFT. We see her back at an angle, and at the left edge of the head only a thin edge of her cheek (or hood), no eyes, no mouth. Both feet point to the left. NOT a straight, flat, symmetrical back view. Her LEFT hand is on the LEFT side of the image, her RIGHT hand on the RIGHT side.
-
-REMOVE everything that belonged to the old character: the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard.
-
-An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
-```
-
