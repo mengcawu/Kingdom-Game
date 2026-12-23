@@ -365,8 +365,10 @@ class CBaker(Baker):
         """朝正面突出的翼樓。屋頂沿山牆斜邊整片往後推 L 像素。回傳山牆尖的 y。"""
         h = w // 2; top = by - wh - rise; o = 4
         edge = lambda ax: top + rise * ax / h
-        for x in range(h + 1, h + 9):  # 右側落影
-            for y in range(by - wh - L // 2, by + 1): self.img[y, min(cx + x, self.w - 1)] *= .74
+        for x in range(h + 1, h + 9):  # 右側落影：只落在後面的牆和屋頂上，地面的影子交給 cast
+            for y in range(by - wh - L // 2, by + 1):
+                X = min(cx + x, self.w - 1)
+                if (self.img[y, X] != self.bare[y, X]).any(): self.img[y, X] *= .74
         self.wall(cx - h, cx + h, by - wh, by + 1, wood)
         for x in range(-h, h):
             for y in range(int(edge(abs(x))), by - wh):
@@ -396,14 +398,17 @@ class CBaker(Baker):
         for j in range(7):
             for i in range(10 - abs(j - 3)): self.dot(cx + 1 + i, y - 14 + j, "gold", .75 - i * .03)
 
-    def shade(self, X0, X1, y0, by):
-        self.img[by:min(by + 9, self.h), X0 + 6:X1 + 8] *= .58
-        self.img[y0 + 20:by, X1:X1 + 10] *= .62
+    def cast(self, before, dx=11, dy=7):
+        """落影：把建築畫好後的實際輪廓往右下推，貼著牆腳，沒有懸空的長條。"""
+        m = np.abs(self.img - before).sum(-1) > 0; s = np.zeros_like(m)
+        for k in range(1, dx + 1):
+            j = round(k * dy / dx); s[j:, k:] |= m[:self.h - j, :self.w - k]
+        s &= ~m; self.img[s] *= .56
 
     def house(self, cx0, cy0, wt=4, name="roof"):
         """民宅，高 3 格：瓦頂主屋＋一座翼樓。翼樓與雨篷窗左右依位置交換。"""
         X0, X1, by = cx0 * T + 3, (cx0 + wt) * T - 3, (cy0 + 3) * T - 3
-        flip = (cx0 + cy0) % 2; self.shade(X0, X1, by - 100, by); before = self.img.copy()
+        flip = (cx0 + cy0) % 2; before = self.img.copy(); self.bare = before
         y1 = by - 42; self.slab(X0, X1, y1 - 58, y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 3)
         for x in range(X0 + 4, X1 - 4): self.img[y1:y1 + 4, x] *= .62
         a, b = cx0 * T + 60, cx0 * T + wt * T - 34
@@ -413,12 +418,12 @@ class CBaker(Baker):
         self.awning(b, by - 34, name); self.dormer(b, y1 - 12, name)
         self.wing(a, by, 66, 44, 30, 38, name); self.arch(a, by - 1, 26, 40, door=(cx0 % 3 != 0))
         for k in (-1, 1): self.rect(a + k * 23 - 3, by - 36, a + k * 23 + 4, by - 22, "wood", lambda p, q: np.where((p < 1) | (p > 5) | (q < 1) | (q > 12), .55, .05))
-        self.ink(before)
+        self.ink(before); self.cast(before)
 
     def manor(self, cx0, cy0, w, name, temple=False):
         """大型建築，高 4 格：公會、莊園（數座翼樓）；temple 是中央大殿。翼樓中心對齊格子中心，門口就是那一格。"""
         X0, X1, by = cx0 * T + 3, (cx0 + w) * T - 3, (cy0 + 4) * T - 3
-        self.shade(X0, X1, by - 140, by); before = self.img.copy()
+        before = self.img.copy(); self.bare = before
         y1 = by - 56; self.slab(X0, X1, y1 - (74 if not temple else 48), y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 8)
         self.img[y1:y1 + 5, X0 + 4:X1 - 4] *= .62
         c = cx0 * T + w * T // 2; mid = lambda i: cx0 * T + i * T + T // 2
@@ -440,15 +445,15 @@ class CBaker(Baker):
                 self.wing(mid(i), by - 3, 58, 48, 28, 50, name); self.awning(mid(i), by - 42, name)
             t = self.wing(mid(at[m]), by, 66, 56, 34, 56, name); self.arch(mid(at[m]), by - 1, 28, 46); self.rose(mid(at[m]), t + 27, 6)
             self.finial(mid(at[m]), t - 54)
-        self.ink(before)
+        self.ink(before); self.cast(before)
 
     def shed(self, cx0, cy0):
         """茅草木棚：同樣的斜頂做法，木板牆。"""
         X, by = (cx0 + 1) * T, (cy0 + 2) * T - 4
-        self.shadow(X + 10, by, 36, 9); b = self.img.copy()
+        b = self.img.copy(); self.bare = b
         self.wing(X, by, 58, 26, 26, 30, "thatch", wood=True)
         self.rect(X - 9, by - 27, X + 10, by, "wood", lambda p, q: np.where((p < 2) | (p > 16) | (q < 2), .6, .04))
-        self.ink(b)
+        self.ink(b); self.cast(b, 9, 6)
 
     def logs(self, X, by):
         self.shadow(X + 44, by - 2, 38, 8)
@@ -488,7 +493,7 @@ class CBaker(Baker):
         before = self.img.copy()
         for w, y0, y1, v in ((9, 2, 12, .5), (5, -16, 4, .62), (14, -21, -15, .8), (3, -32, -20, .7)):
             self.rect(X - w, Y + y0, X + w, Y + y1, "stone", lambda a, b, v=v, w=w: v - a / (2 * w) * .4 - b * .01)
-        self.ink(before)
+        self.ink(before); self.cast(before)
         for s in (-1, 1):
             for k in range(26):
                 x = X + s * (3 + k * .62); y = Y - 30 + (k - 5) ** 2 * .075

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwsj4arp8dla1"
-path="res://.godot/imported/ic_config.png-d1bb6228b1472432b4bcca213eb917d0.ctex"
+uid="uid://bxh70ewbfs3dn"
+path="res://.godot/imported/m_goal.png-6e24ea72e5bb388d53291caf6eb7a8dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ic_config.png"
-dest_files=["res://.godot/imported/ic_config.png-d1bb6228b1472432b4bcca213eb917d0.ctex"]
+source_file="res://assets/ui/m_goal.png"
+dest_files=["res://.godot/imported/m_goal.png-6e24ea72e5bb388d53291caf6eb7a8dc.ctex"]
 
 [params]
 

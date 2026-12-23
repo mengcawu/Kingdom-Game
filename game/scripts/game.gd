@@ -187,6 +187,29 @@ func text(c: CanvasItem, p: Vector2, s: String, size := 11, col := PAPER, align 
 	c.draw_string(f, b, s, align, w, size, col)
 
 
+const LAB := Color8(206, 222, 244)  # 能力縮寫：淡藍白
+const NUM := Color8(158, 204, 138)  # 能力數字：淡綠
+
+
+## 粗體縮寫與補零數字，90 年代戰棋的寫法：HIT·103、+AP 014
+func bold(c: CanvasItem, p: Vector2, s: String, col := LAB) -> void:
+	text(c, p + Vector2(1, 0), s, 16, col)
+	c.draw_string(f16, (p + Vector2(0, f16.get_ascent(16))).round(), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
+
+
+## x 是中間那一點的位置：縮寫靠右對齊到點，數字接在點後面
+func stat(c: CanvasItem, x: float, y: float, lab: String, val: String, col := NUM) -> void:
+	bold(c, Vector2(x - lab.length() * 8 - 2, y), lab)
+	c.draw_rect(Rect2(x + 1, y + 7, 2, 2), LAB)
+	text(c, Vector2(x + 6, y), val, 16, col)
+
+
+## 裝備與道具的效果：+AP 014、+HP 030
+func effect(c: CanvasItem, p: Vector2, lab: String, v: int) -> void:
+	bold(c, p, "+" + lab)
+	text(c, p + Vector2(28, 0), "%03d" % v, 16, NUM)
+
+
 func width(s: String, size := 11) -> float:
 	return (f16 if size == 16 else f11).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 

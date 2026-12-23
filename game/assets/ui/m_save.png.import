@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq1yk16v0h6lv"
-path="res://.godot/imported/ic_shield.png-a0b0aca20f1ecb3f297b9be59405be46.ctex"
+uid="uid://bqadnoiy6gtix"
+path="res://.godot/imported/m_save.png-99a5ac95f1557b9fd1596325e81f6a20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ic_shield.png"
-dest_files=["res://.godot/imported/ic_shield.png-a0b0aca20f1ecb3f297b9be59405be46.ctex"]
+source_file="res://assets/ui/m_save.png"
+dest_files=["res://.godot/imported/m_save.png-99a5ac95f1557b9fd1596325e81f6a20.ctex"]
 
 [params]
 

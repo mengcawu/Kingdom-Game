@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv4d2h0bnewhc"
-path="res://.godot/imported/ic_skill.png-7e2b4ad69aa200005239c83e49e75005.ctex"
+uid="uid://cs7lgfv5tv4w2"
+path="res://.godot/imported/m_skill.png-42971ec4056785dd50d69e0c42f1c583.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ic_skill.png"
-dest_files=["res://.godot/imported/ic_skill.png-7e2b4ad69aa200005239c83e49e75005.ctex"]
+source_file="res://assets/ui/m_skill.png"
+dest_files=["res://.godot/imported/m_skill.png-42971ec4056785dd50d69e0c42f1c583.ctex"]
 
 [params]
 

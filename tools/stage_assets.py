@@ -22,10 +22,6 @@ for n, rx, ry in (("shadow_ally", 112, 15), ("shadow_enemy", 98, 13)):
     y, x = np.mgrid[-ry * K:ry * K, -rx * K:rx * K] / K; d = np.sqrt((x / rx) ** 2 + (y / ry) ** 2); o = np.zeros((*d.shape, 4), "uint8"); o[..., :3] = (18, 18, 16); o[..., 3] = np.clip((1 - d) * 2.4, 0, 1) * 150
     Image.fromarray(o).save(U + n + ".png")
 if len(sys.argv) < 4: sys.exit()
-IC = dict(atk="W_Sword006", skill="W_Book02", magic="S_Magic01", item="P_Red01", wait="S_Wind07", end="I_Clock", goal="I_Map", save="W_Book06", config="I_Key03", potion="P_Red01",
-          sword="W_Sword003", lance="W_Spear004", greatsword="W_Sword012", axe="W_Axe001", bow="W_Bow02", bigaxe="W_Axe014", shield="E_Wood03", boot="A_Shoes01", heart="S_Holy01")
-for k, v in IC.items():
-    im = Image.open(glob.glob(f"{sys.argv[1]}/**/{v}.png", recursive=True)[0]).convert("RGBA"); im.crop((1, 1, 33, 33)).save(U + f"ic_{k}.png")
 # 營火：熱度往上擴散，四格循環
 R = np.random.default_rng(4); C = [(0, 0, 0, 0), (122, 28, 8, 255), (184, 60, 12, 255), (228, 112, 26, 255), (246, 165, 44, 255), (251, 212, 92, 255), (255, 243, 180, 255)]
 for i in range(4):

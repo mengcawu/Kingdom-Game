@@ -116,10 +116,10 @@ func _draw_panels() -> void:
 		var h: int = cur.hp[k]
 		G.panel(pan, Rect2(p, Vector2(198, 44)))
 		G.text(pan, p + Vector2(10, 7), u.name)
-		G.text(pan, p + Vector2(150, 7), "LV %d" % u.lv, 11, G.DIM)
-		G.text(pan, p + Vector2(10, 24), "HP", 11, G.DIM)
+		G.text(pan, p + Vector2(150, 7), "LV·%02d" % u.lv, 11, G.LAB)
+		G.text(pan, p + Vector2(10, 24), "HP", 11, G.LAB)
 		G.bar(pan, Rect2(p + Vector2(30, 27), Vector2(122, 7)), h, u.max)
-		G.text(pan, p + Vector2(160, 24), str(h), 11, G.PAPER if h == u.max else G.GREEN)
+		G.text(pan, p + Vector2(160, 24), "%03d" % h, 11, G.PAPER if h == u.max else G.GREEN)
 
 
 # ---- 組回合 ----

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7k7ejsnem5li"
-path="res://.godot/imported/ic_magic.png-dc62dd6f68a44921c23d6c65f77ce78b.ctex"
+uid="uid://c0leh48d0wra0"
+path="res://.godot/imported/m_magic.png-1163df7374ee2d3c7706223d477e59de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ic_magic.png"
-dest_files=["res://.godot/imported/ic_magic.png-dc62dd6f68a44921c23d6c65f77ce78b.ctex"]
+source_file="res://assets/ui/m_magic.png"
+dest_files=["res://.godot/imported/m_magic.png-1163df7374ee2d3c7706223d477e59de.ctex"]
 
 [params]
 

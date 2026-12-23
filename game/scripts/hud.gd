@@ -176,10 +176,10 @@ func _draw() -> void:
 			continue
 		var r := _menu_rect(i)
 		var sel := i == menu_i
-		G.panel(self, r, Color8(84, 52, 26) if sel else G.INK)
-		draw_texture(G.tex("ui/ic_%s" % menu[i].ic), r.position + Vector2(8, 8), Color.WHITE if menu[i].on else Color(0.42, 0.36, 0.38))
+		var q := (r.get_center() - Vector2(22, 22)).round()
+		draw_texture(G.tex("ui/m_%s" % menu[i].ic), q, Color.WHITE if sel else Color(0.86, 0.86, 0.86) if menu[i].on else Color(0.40, 0.38, 0.42))
 		if sel:
-			draw_rect(r.grow(1), G.GOLD, false, 1)
+			draw_rect(Rect2(q - Vector2(2, 2), Vector2(48, 48)), Color8(255, 246, 214), false, 2)
 	if not menu.is_empty():  # 選中的指令名稱
 		var s: String = menu[menu_i].s
 		var w := G.width(s, 16) + 16
@@ -187,15 +187,13 @@ func _draw() -> void:
 		G.panel(self, Rect2(p, Vector2(w, 24)), Color8(58, 40, 26))
 		G.text(self, p + Vector2(8, 4), s, 16, G.GOLD if menu[menu_i].on else G.DIM)
 	if not list.is_empty():
-		G.panel(self, Rect2(46, 44, 420, 58 + ceili(list.size() / 2.0) * 36))
+		G.panel(self, Rect2(46, 44, 420, 40 + ceili(list.size() / 2.0) * 36))
 		G.text(self, Vector2(60, 52), "道具", 16, G.GOLD)
 		for i in list.size():
 			var r := _list_rect(i)
 			if i == list_i:
 				draw_rect(r, Color8(84, 52, 26))
-			draw_texture(G.tex("ui/ic_%s" % DB.ITEM[list[i]].ic), r.position + Vector2(1, 1))
-			G.text(self, r.position + Vector2(42, 9), DB.ITEM[list[i]].name, 16)
-		G.text(self, Vector2(46, 82 + ceili(list.size() / 2.0) * 36), DB.ITEM[list[list_i]].desc, 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 420)
+			_draw_item(r.position + Vector2(4, 5), DB.ITEM[list[i]].ic, DB.ITEM[list[i]].name, "HP", DB.ITEM[list[i]].heal)
 	if msg != "":
 		var w := G.width(msg, 16) + 32
 		var r := Rect2((512 - w) / 2, 236, w, 34)
@@ -232,7 +230,7 @@ func _draw_info() -> void:
 	G.panel(self, r)
 	G.text(self, r.position + Vector2(10, 7), t[0])
 	if t[1] >= 0:
-		G.text(self, r.position + Vector2(10, 20), "攻%+d%% 防%+d%% 閃%+d 步%d" % [roundi(t[2] * 100), roundi(t[3] * 100), t[4], t[1]], 11, G.DIM)
+		G.text(self, r.position + Vector2(10, 20), "A%+03d  D%+03d  EV%+03d  MV%d" % [roundi(t[2] * 100), roundi(t[3] * 100), t[4], t[1]], 11, G.LAB)
 	var u = stage.unit_at(c)
 	if u:
 		_draw_unit(u, Vector2(304 if right else 6, 196))
@@ -242,10 +240,10 @@ func _draw_unit(u, p: Vector2) -> void:  # 只放名字、等級、體力；其�
 	G.panel(self, Rect2(p, Vector2(202, 46)))
 	G.text(self, p + Vector2(10, 7), u.uname, 16, name_col(u))
 	G.text(self, p + Vector2(18 + G.width(u.uname, 16), 11), DB.CHAR[u.id].cls, 11, G.DIM)
-	G.text(self, p + Vector2(156, 11), "LV %d" % u.lv, 11)
-	G.text(self, p + Vector2(10, 28), "HP", 11, G.DIM)
+	G.text(self, p + Vector2(156, 11), "LV·%02d" % u.lv, 11, G.LAB)
+	G.text(self, p + Vector2(10, 28), "HP", 11, G.LAB)
 	G.bar(self, Rect2(p + Vector2(30, 31), Vector2(106, 6)), u.hp, u.hp_max)
-	G.text(self, p + Vector2(144, 28), "%d/%d" % [u.hp, u.hp_max])
+	G.text(self, p + Vector2(144, 28), "%03d/%03d" % [u.hp, u.hp_max])
 
 
 func name_col(u) -> Color:
@@ -275,35 +273,31 @@ func _draw_status() -> void:
 	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.03, 0.55))
 	G.panel(self, Rect2(8, 6, 144, 144))  # 左上：頭像；沒有頭像的小兵放大地圖上的樣子（都畫在高清層）
 	G.panel(self, Rect2(155, 6, 349, 144))
-	G.text(self, Vector2(168, 16), u.uname, 16, name_col(u))
-	G.text(self, Vector2(176 + G.width(u.uname, 16), 16), d.cls, 16, G.DIM)
-	G.text(self, Vector2(444, 16), "LV %d" % u.lv, 16, G.GOLD)
-	G.text(self, Vector2(168, 40), "體力", 16, G.DIM)
-	G.bar(self, Rect2(210, 44, 196, 8), u.hp, u.hp_max)
-	G.text(self, Vector2(418, 40), "%d / %d" % [u.hp, u.hp_max], 16)
-	if u.side == 0:
-		G.text(self, Vector2(168, 62), "經驗", 16, G.DIM)
-		G.bar(self, Rect2(210, 66, 196, 8), u.xp, 100, Color8(48, 44, 52))
-		G.text(self, Vector2(418, 62), "%d / 100" % u.xp, 16)
-	draw_rect(Rect2(168, 86, 322, 1), G.BRONZE_D)
-	var n := [["攻擊", u.ap], ["防禦", u.dp], ["移動", u.mv], ["命中", u.hit + u.dx], ["閃避", u.dx], ["射程", "%d～%d" % u.rng if u.rng[1] > 1 else "1"]]
-	for i in 6:
-		var p := Vector2(168 + i % 3 * 112, 96 + i / 3 * 25)
-		G.text(self, p, n[i][0], 16, G.DIM)
-		G.text(self, p + Vector2(46, 0), str(n[i][1]), 16)
+	G.text(self, Vector2(168, 14), u.uname, 16, name_col(u))
+	G.text(self, Vector2(168, 14), d.cls, 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 322)
+	draw_rect(Rect2(168, 34, 322, 1), G.BRONZE_D)
+	var n := [["LV", "%02d" % u.lv], ["EX", "%02d" % u.xp if u.side == 0 else "--"], ["DX", "%03d" % u.dx], ["MV", "%02d" % u.mv],
+		["HIT", "%03d" % (u.hit + u.dx)], ["AP", "%03d" % u.ap], ["EV", "%03d" % u.dx], ["DP", "%03d" % u.dp]]
+	for i in 8:
+		G.stat(self, 194 + i % 2 * 68, 42 + i / 2 * 25, n[i][0], n[i][1])
+	for k in [["HP", u.hp, u.hp_max, 42, Color8(110, 20, 18)], ["MP", 0, 0, 80, Color8(110, 20, 18)]]:
+		G.stat(self, 344, k[3], k[0], "")
+		G.bar(self, Rect2(354, k[3] + 4, 136, 8), k[1], maxi(1, k[2]), k[4])
+		G.text(self, Vector2(354, k[3] + 15), "%03d/%03d" % [k[1], k[2]], 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 136)
+	G.stat(self, 352, 117, "RNG", "%d~%d" % u.rng if u.rng[1] > 1 else "1")
 	G.panel(self, Rect2(8, 153, 496, 114))
-	G.text(self, Vector2(20, 159), "兵器與道具", 11, G.GOLD)
-	var rows: Array = [[d.ic, d.wpn, "隔一格也能攻擊" if u.rng == [1, 2] else "只能遠射，不能貼身" if u.rng[0] > 1 else "近戰"]]
-	for it in u.items:
-		rows.append([DB.ITEM[it].ic, DB.ITEM[it].name, "體力 +%d" % DB.ITEM[it].heal])
-	for i in mini(rows.size(), 9):
-		var p := Vector2(18 + i % 3 * 162, 179 + i / 3 * 29)
-		draw_rect(Rect2(p, Vector2(28, 28)), G.BRONZE_D)
-		draw_rect(Rect2(p + Vector2(1, 1), Vector2(26, 26)), Color8(64, 40, 28))
-		draw_texture_rect(G.tex("ui/ic_%s" % rows[i][0]), Rect2(p + Vector2(1, 1), Vector2(26, 26)), false)
-		G.text(self, p + Vector2(34, -1), rows[i][1], 16)
-		G.text(self, p + Vector2(34, 16), rows[i][2], 11, G.DIM)
+	_draw_item(Vector2(20, 159), d.ic, d.wpn, "AP", d.wap)  # 左上兵器、左二防具，其餘是道具；先排左欄再排右欄
+	_draw_item(Vector2(20, 185), "armor", d.arm, "DP", d.adp)
+	for i in mini(u.items.size(), 6):
+		var it: Dictionary = DB.ITEM[u.items[i]]
+		_draw_item(Vector2(20 + (i + 2) / 4 * 244, 159 + (i + 2) % 4 * 26), it.ic, it.name, "HP", it.heal)
 	G.text(self, Vector2(0, 272), "方向鍵看其他人　　確定或 Esc 關閉", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 512)
+
+
+func _draw_item(p: Vector2, ic: String, s: String, lab: String, v: int) -> void:
+	draw_texture(G.tex("ui/ic_" + ic), p)
+	G.text(self, p + Vector2(36, 5), s, 16)
+	G.effect(self, p + Vector2(130, 5), lab, v)
 
 
 func _paint_hd(c: Node2D) -> void:
@@ -332,7 +326,7 @@ func _draw_forecast() -> void:
 		var u = q[0]
 		var p: Vector2 = r.position + Vector2(12 + q[2], 8)
 		G.text(self, p, u.uname, 16, Color8(160, 200, 240) if u.side == 0 else Color8(240, 150, 120))
-		G.text(self, p + Vector2(98, 4), "HP %d" % u.hp, 11)
+		G.text(self, p + Vector2(98, 4), "HP·%03d" % u.hp, 11, G.LAB)
 		G.bar(self, Rect2(p + Vector2(0, 21), Vector2(144, 5)), u.hp, u.hp_max)
 		if q[2] and not DB.in_range(t, d):
 			G.text(self, p + Vector2(0, 36), "無法反擊", 16, G.GREEN)
@@ -341,7 +335,7 @@ func _draw_forecast() -> void:
 		var kill: bool = m[0] >= q[1].hp
 		G.text(self, p + Vector2(0, 38), "反擊" if q[2] else "攻擊", 11, G.DIM)
 		G.text(self, p + Vector2(30, 33), "%d～%d" % m if m[0] != m[1] else str(m[0]), 16, G.GOLD if kill else G.PAPER)
-		G.text(self, p + Vector2(90, 38), "命中 %d%%" % DB.hit_rate(u, q[1], stage.terrain(q[1].cell)), 11)
+		G.text(self, p + Vector2(90, 38), "HIT·%d%%" % DB.hit_rate(u, q[1], stage.terrain(q[1].cell)), 11, G.LAB)
 	draw_rect(Rect2(r.position + Vector2(169, 10), Vector2(1, 54)), G.BRONZE_D)
 	G.text(self, r.position + Vector2(0, 76), "再點一次目標，或按確定鍵攻擊", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
 
@@ -350,12 +344,11 @@ func _draw_lv() -> void:
 	var u = lv.u
 	G.panel(self, Rect2(106, 56, 300, 164))
 	G.panel(self, Rect2(115, 87, 102, 102))
-	G.text(self, Vector2(106, 66), "%s　升到 LV %d" % [u.uname, u.lv], 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 300)
+	G.text(self, Vector2(106, 66), "%s　LV·%02d" % [u.uname, u.lv], 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 300)
 	var i := 0
-	for k in [["體力", "hp", u.hp_max], ["攻擊", "ap", u.ap], ["防禦", "dp", u.dp], ["速度", "dx", u.dx]]:
+	for k in [["HP", "hp", u.hp_max], ["AP", "ap", u.ap], ["DP", "dp", u.dp], ["DX", "dx", u.dx]]:
 		var y := 94 + i * 24
-		G.text(self, Vector2(232, y), k[0], 16, G.DIM)
-		G.text(self, Vector2(286, y), str(k[2]), 16)
+		G.stat(self, 260, y, k[0], "%03d" % k[2])
 		G.text(self, Vector2(332, y), "+%d" % lv.d[k[1]], 16, G.GREEN)
 		i += 1
 

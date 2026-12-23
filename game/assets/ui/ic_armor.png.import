@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://56vxf38ijgyi"
-path="res://.godot/imported/ic_heart.png-6d72fb740a7d24766a96acfd75845246.ctex"
+uid="uid://pmvwh51qdn4m"
+path="res://.godot/imported/ic_armor.png-a6c3dd65f667730c36c485b62cef8964.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ic_heart.png"
-dest_files=["res://.godot/imported/ic_heart.png-6d72fb740a7d24766a96acfd75845246.ctex"]
+source_file="res://assets/ui/ic_armor.png"
+dest_files=["res://.godot/imported/ic_armor.png-a6c3dd65f667730c36c485b62cef8964.ctex"]
 
 [params]
 

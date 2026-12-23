@@ -714,7 +714,7 @@ func attack(a, t) -> void:
 			await hud.toast("%s 得到了%s" % [ally.uname, DB.ITEM[foe.items[0]].name])
 		var e := DB.exp_gain(ally, foe, mini(dealt, hp0[1]), dead == foe)
 		var up: Dictionary = ally.gain(e)
-		await hud.toast("%s 得到 %d 點經驗" % [ally.uname, e])
+		await hud.toast("%s　EX +%d" % [ally.uname, e])
 		if not up.is_empty():
 			G.sfx("levelup")
 			await hud.levelup(ally, up)
