@@ -9,5 +9,5 @@
 
 注意：CC-BY 4.0 不允許用技術手段（DRM）限制他人使用該素材。上 Steam 時不要對含此素材的檔案加 DRM 外殼；若要加，先取得作者另外同意。
 
-- 雜兵小人物（bandit、archer、bowman、guard、knight、merc、heavy、mage、monk）：以本專案自有角色為底，用 PixelLab 產生後再加工。
+- 雜兵小人物（bandit、archer、bowman、guard、knight、merc、heavy、mage、monk、friar）：以本專案自有角色為底，用 PixelLab 產生後再加工。
 - 音效與配樂（assets/audio）：本專案程式合成，無外部素材。
