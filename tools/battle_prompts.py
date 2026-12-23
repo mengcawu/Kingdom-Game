@@ -99,7 +99,7 @@ BIG = {"neo","guard","brugg","heavy"}  # 長兵器／大動作：人物縮小
 
 def still(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
-    he,his,him,He,His = PR[p]; bn,hx = BG[bg]; h = 48 if i in BIG else 55; top = 38 if i in BIG else 30
+    he,his,him,He,His = PR[p]; bn,hx = BG[bg]; h = 45 if i in BIG else 52; top = 42 if i in BIG else 35
     if v == "back":
         view = f"""VIEWPOINT: seen from BEHIND, a back three-quarter view from slightly above, exactly like the FIRST image. {He} faces AWAY from the viewer, toward the UPPER-LEFT, where an unseen enemy stands. We see the back of {his} head, {his} back and the backs of {his} legs. {His} face is NOT visible.
 LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT side of the image and {his} RIGHT hand is on the RIGHT side of the image."""
@@ -108,11 +108,10 @@ LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT s
         view = f"""VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. {He} is an ENEMY standing on the left side of a battle scene: {his} chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. {His} front is clearly visible. NOT a side profile, NOT seen from behind.
 LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LEFT side of the image and {his} LEFT hand is on the RIGHT side of the image."""
         comp = f"slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty."
-    design = ("from the SECOND image (character design sheet)" if ref == "sheet" else
-      f"from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw {him} with NORMAL adult proportions; do NOT copy the big head or the short legs")
+    design = "from the SECOND image (character design sheet)" if ref == "sheet" else "(described in words)"
     return f"""Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: {who}.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN {design}:
 {look}
@@ -122,17 +121,18 @@ DESIGN {design}:
 POSE, a ready stance just before an attack: {pose}
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
 - {His} full height from head to soles is about {h}% of the image height. Feet near the bottom edge, both feet fully visible.
 - {He} stands {comp}
-- The top {top}% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of {his} head is no higher than {top}% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid {bn} {hx}, one single colour edge to edge. No {bg} light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 """
@@ -178,12 +178,12 @@ def main():
     for ch in (1,2,3,4):
         cards.append(f"<h2>第 {ch} 章</h2>")
         for c in [c for c in C if c[2]==ch]:
-            r2 = f"{c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else f"{c[0]}_ref.png"
+            r2 = f"{c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else None; r1 = "style_lorn.png" if c[3]=="back" else "style_enemy.png"; r2t = f"　② {r2}" if r2 else "　（只放這一張，不要放 Q 版小人物）"
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), video(c)
-            md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① style_lorn.png　② {r2}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
+            md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
             def box(t, txt): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=7>{html.escape(txt)}</textarea></div>"
-            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p><p>參考圖：① style_lorn.png　② {r2}</p><p>存檔名：{c[0]}_still.png、{c[0]}_atk.mp4</p></div></header>{box('1. 站姿（FLOW，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v)}</section>")
+            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p><p>參考圖：① {r1}{r2t}</p><p>存檔名：{c[0]}_still.png、{c[0]}_atk.mp4</p></div></header>{box('1. 站姿（FLOW，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v)}</section>")
     open(O+"PROMPTS.md","w").write("\n".join(md))
     page = """<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰鬥圖提示詞 第1-4章</title><style>
 :root{color-scheme:light dark}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;background:light-dark(#f6f3ec,#1b1917);color:light-dark(#26211b,#ece6da)}
@@ -191,7 +191,7 @@ h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。先做<b>山賊</b>一隻，確認正面角度對了再量產。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。<b>山賊</b>站姿已完成，直接用 bandit_still.png 做影片（第 2 段）。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))

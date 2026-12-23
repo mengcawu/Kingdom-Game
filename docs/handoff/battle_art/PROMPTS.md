@@ -9,7 +9,7 @@
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the young lancer.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 short wine-red Caesar haircut, a small silver earring on his left ear, a long deep-maroon coat worn open with a very tall stand-up collar and thin silver trim, a slim brown belt, white trousers, dark-brown boots. From behind, the maroon coat covers his back. He is on foot: no horse.
@@ -20,17 +20,18 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Feet apart, knees slightly bent. A long lance with a plain steel tip is held in both hands across his body at waist height, the tip pointing toward the upper-left, the butt behind him toward the lower-right.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 48% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 45% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 38% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 42% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -62,7 +63,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the veteran heavy knight.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 short messy wine-red hair with grey at the temples, a short full wine-red beard (only its edge may show), heavy dark-steel plate armour with big round shoulder plates, a short dark wine-red tabard at the waist, steel boots. No cape, no helmet.
@@ -73,17 +74,18 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Feet wide, very solid. A dark-steel kite shield with a wine-red border on his LEFT arm (LEFT side of the image), raised in front of him. A broadsword in his RIGHT hand (RIGHT side of the image), blade upright beside his shoulder.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -109,15 +111,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 1 章｜山賊｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the mountain bandit.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, dark-brown shoes. Very baggy trousers tucked into cloth-wrapped shins, the vest thick and hanging loose, a broad chest. A rough, dangerous man in his thirties, not a boy.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -126,17 +128,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -162,15 +165,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 1 章｜山賊弓手｜正面・朝右下
 
-參考圖：① style_lorn.png　② archer_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the bandit archer.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a dark-green hood and short scarf over messy brown hair, face visible, a worn brown leather vest, bare forearms, tan trousers, brown boots, a brown quiver on his back with a few arrows.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -179,17 +182,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart, body turned a little sideways. A wooden bow in his LEFT hand (RIGHT side of the image), held upright and pointing toward the lower-right. His right hand holds one arrow on the string, not drawn yet.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure magenta #FF00FF, one single colour edge to edge. No magenta light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -215,13 +219,13 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 1 章｜布魯格｜正面・朝右下
 
-參考圖：① style_lorn.png　② 布魯格的一般比例三視圖（你雲端那張）
+參考圖：① style_enemy.png　② 布魯格的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the bandit chief.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 a completely bald head, heavy black eyebrows, a short thick black beard, a scar across his LEFT eyebrow, an orange-red bandana tied around his neck, a thick brown fur mantle over both shoulders, a sleeveless dark-brown studded leather vest, huge bare muscular arms, a wide black belt, baggy dark-grey trousers, brown boots.
@@ -232,17 +236,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet wide, a huge heavy man. One big battle axe held in both hands diagonally in front of his chest, the axe head at the upper-left of the image. An arrogant grin.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 48% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 45% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 38% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 42% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -274,7 +279,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the young archer girl.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 honey-blonde hair in a HIGH PONYTAIL tied with a mustard-yellow ribbon, a cream-white shirt with rolled sleeves, a mustard-yellow scarf, a brown leather vest, a brown belt, dark-olive shorts, brown boots, a brown quiver crossing her back diagonally with arrow tips behind her RIGHT shoulder.
@@ -285,17 +290,18 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Feet apart, light on her feet. A small wooden short bow in her LEFT hand (LEFT side of the image), held upright and pointing toward the upper-left. Her right hand holds one arrow on the string, not drawn yet.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- Her full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- Her full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of her head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure magenta #FF00FF, one single colour edge to edge. No magenta light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -321,15 +327,15 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 2 章｜城衛兵（長槍兵）｜正面・朝右下
 
-參考圖：① style_lorn.png　② guard_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the city guard spearman.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short white cloth below the belt, dark-brown boots.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -338,17 +344,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 48% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 45% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 38% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 42% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -374,15 +381,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 2 章｜王國騎士｜正面・朝右下
 
-參考圖：① style_lorn.png　② knight_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the kingdom knight.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, steel boots. The face is never visible.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -391,17 +398,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -433,7 +441,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the young thief.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 an olive-green hood that is always UP with a thin brass trim line, a short olive hooded cloak to the waist, a dark-charcoal jacket, a brown belt with small pouches and an empty dagger sheath across the back of the belt, dark-brown trousers, dark-brown boots. Slim and short.
@@ -444,17 +452,18 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Low crouch, heels light, ready to spring. One short dagger in his RIGHT hand (RIGHT side of the image), held in a reverse grip near his hip. His left hand is forward for balance.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure magenta #FF00FF, one single colour edge to edge. No magenta light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -480,15 +489,15 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 3 章｜僧侶（大地色）｜正面・朝右下
 
-參考圖：① style_lorn.png　② friar_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the hooded friar.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a flat wide-brimmed brown cap with ONE round yellow gem in the centre of the band, worn over a brown cloth hood that covers only the head and the tops of the shoulders; the face is completely black shadow with only two small warm glowing eyes; a plain light-tan monk's robe with wide sleeves and a brown rope belt with a hanging end; dark-brown shoes. Earth tones only. No beard, no visible skin on the face, no weapon.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -497,17 +506,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -533,13 +543,13 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 3 章｜薇拉（敵方・正面）｜正面・朝右下
 
-參考圖：① style_lorn.png　② 薇拉的一般比例三視圖（你雲端那張）
+參考圖：① style_enemy.png　② 薇拉的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the kingdom knight captain.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 long dark-brown wavy hair, side-parted and falling over her LEFT shoulder, dark-brown eyes, polished silver plate armour with round shoulder plates and thin gold edging, an emerald-green tabard over the chest with a tiny gold lion, a short emerald-green cape, silver boots, an empty dark-green scabbard at her LEFT hip. On foot: no horse, no helmet.
@@ -550,17 +560,18 @@ LEFT / RIGHT: because we see her from the front, her RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart, elegant fencing stance, chin up, determined eyes. A straight steel longsword in her RIGHT hand (LEFT side of the image), the blade pointing up and toward the lower-right enemy. Her left hand is held back for balance.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- Her full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- Her full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - She stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of her head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure magenta #FF00FF, one single colour edge to edge. No magenta light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -592,7 +603,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the kingdom knight captain.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 long dark-brown wavy hair falling over her LEFT shoulder, polished silver plate armour with round shoulder plates and thin gold edging, a short emerald-green cape covering her upper back, silver boots, an empty dark-green scabbard at her LEFT hip (LEFT side of the image). On foot: no horse, no helmet.
@@ -603,17 +614,18 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Feet apart, elegant fencing stance. A straight steel longsword in her RIGHT hand (RIGHT side of the image), the blade pointing up and toward the upper-left. Her left hand is held back for balance.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- Her full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- Her full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of her head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure magenta #FF00FF, one single colour edge to edge. No magenta light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -645,7 +657,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the young cleric.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 very long straight silver-lavender hair covering most of her back, a thin braid on her LEFT side with a tiny white ribbon, a long white cleric's robe with a lavender sash and thin gold trim, a short white capelet, white boots.
@@ -656,17 +668,18 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 POSE, a ready stance just before an attack: Standing upright, calm, feet close together. A slim white staff topped with a small pale-violet crystal in her RIGHT hand (RIGHT side of the image), held upright. Her left hand rests on her chest.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- Her full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- Her full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of her head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -692,15 +705,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜私兵（彎刀傭兵）｜正面・朝右下
 
-參考圖：① style_lorn.png　② merc_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the hired swordsman.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 short spiky jet-black hair, sharp dark eyes, a small scar on one cheek, a dark-purple scarf and a short dark-purple cape, small grey steel shoulder plates, fitted black leather armour, a brown belt pouch, black trousers and boots.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -709,17 +722,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -745,15 +759,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜重甲兵｜正面・朝右下
 
-參考圖：① style_lorn.png　② heavy_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the heavy armoured soldier.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a closed black iron helmet with two short curved horns and a thin glowing-red eye slit, thick matt-black plate armour, a short dark-red cloth at the waist, black iron boots. The face is never visible. Very broad and heavy.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -762,17 +776,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Feet wide, like a wall. A large square-headed iron war hammer in his RIGHT hand (LEFT side of the image), raised beside his head. A tall black shield with a red border on his LEFT arm (RIGHT side of the image) covering half his body.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 48% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 45% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 38% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 42% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -798,15 +813,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜法師｜正面・朝右下
 
-參考圖：① style_lorn.png　② mage_ref.png
+參考圖：① style_enemy.png　（只放這一張，不要放 Q 版小人物）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the hooded mage.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
-DESIGN from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw him with NORMAL adult proportions; do NOT copy the big head or the short legs:
+DESIGN (described in words):
 a big dark-violet pointed hood; the face is completely black shadow with only two small glowing pale-yellow eyes; a long dark-violet robe with gold trim on the edges and cuffs, a short burgundy collar piece over the shoulders with a gold lower edge, a crimson inner robe visible at the open front, a small gold clasp at the neck, black gloves. Simple large shapes. No weapon, no staff.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -815,17 +830,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
@@ -851,13 +867,13 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜盧西安｜正面・朝右下
 
-參考圖：① style_lorn.png　② 盧西安的一般比例三視圖（你雲端那張）
+參考圖：① style_enemy.png　② 盧西安的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: the enemy commander.
 
-STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
 
 DESIGN from the SECOND image (character design sheet):
 dark-brown hair slicked back with one loose strand over the forehead, cold grey eyes, a small dark goatee, glossy black armour with angular shoulder plates and dark-purple trim, a tiny silver crescent emblem on the chest, a long black cape with purple lining, black boots, an empty scabbard at his LEFT hip.
@@ -868,17 +884,18 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 POSE, a ready stance just before an attack: Upright and arrogant, feet slightly apart. A slim sabre in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back.
 
 LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
 - Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
 - Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
 - Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
 - Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
 - Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- His full height from head to soles is about 55% of the image height. Feet near the bottom edge, both feet fully visible.
+- His full height from head to soles is about 52% of the image height. Feet near the bottom edge, both feet fully visible.
 - He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty.
-- The top 30% of the image is completely empty. Weapon, hair and cloth are far away from every image edge.
+- Leave a LOT of empty space above: the top of his head is no higher than 35% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
 
 BACKGROUND: completely flat solid pure green #00FF00, one single colour edge to edge. No green light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
 ```
