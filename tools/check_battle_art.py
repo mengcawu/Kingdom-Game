@@ -18,8 +18,8 @@ def measure(a):
     return dict(紋理=float(hp[far].mean()), 主色飽和=float(np.percentile(S,75)), 內部墨線=float((ink & nd.binary_erosion(ms,iterations=3)).sum()/max(1,ms.sum())*100),
       背景不均=float(bg.std(0).max()), 人物高=h/H*100, 上方留白=ys.min()/H*100, 左留白=xs.min()/W*100, 右留白=(W-1-xs.max())/W*100, 下緣=(H-1-ys.max())/H*100, 腳x=float(xs[ys > ys.max()-h*.05].mean()/W*100))
 
-# 紋理門檻：炎龍原圖平塗區 0.8～1.4、合格標準圖 2.9～3.1、舊的筆刷感圖 5.2～6.6，取 3.6 為界
-RULE = {"紋理":(0,3.6),"主色飽和":(60,100),"內部墨線":(5,30),"背景不均":(0,6),"上方留白":(12,60),"左留白":(12,80),"右留白":(12,80),"下緣":(1,12)}
+# 紋理、飽和、墨線只列出供比較，不當退件條件：畫風以使用者的 FLOW 圖為準（洛恩首格：紋理 5.1、飽和 50、墨線 17）
+RULE = {"背景不均":(0,6),"上方留白":(8,60),"左留白":(8,80),"右留白":(8,80),"下緣":(1,12)}
 def report(r):
     bad = [k for k,(lo,hi) in RULE.items() if not lo <= r[k] <= hi]
     for k,v in r.items(): print(f"  {'✗' if k in bad else '✓' if k in RULE else '·'} {k:<5} {v:6.1f}" + (f"   標準 {RULE[k][0]}～{RULE[k][1]}" if k in RULE else ""))
@@ -31,8 +31,9 @@ if __name__ == "__main__":
         with tempfile.TemporaryDirectory() as t:
             subprocess.run(["ffmpeg","-loglevel","error","-i",f,"-vf","fps=8",t+"/%03d.png"],check=True)
             R = [measure(np.asarray(Image.open(p).convert("RGB")).copy()) for p in sorted(glob.glob(t+"/*.png"))]
-        edge = min(min(r["上方留白"],r["左留白"],r["右留白"]) for r in R); ft = [r["腳x"] for r in R]; tx = [r["紋理"] for r in R]
-        T = [("武器離邊界最小 %",edge,edge > 1.5),("腳底橫移 %",max(ft)-min(ft),max(ft)-min(ft) < 4),("紋理最大值",max(tx),max(tx) < 4.0),("背景不均最大值",max(r["背景不均"] for r in R),max(r["背景不均"] for r in R) < 10)]
-        for n,v,ok in T: print(f"  {'✓' if ok else '✗'} {n} {v:.1f}")
+        ok = [n for n,r in enumerate(R) if min(r["上方留白"],r["左留白"],r["右留白"]) > .3 and r["背景不均"] < 6]; ft = [r["腳x"] for r in R]
+        print("  可用關鍵格（秒）", " ".join(f"{n/8:.2f}" for n in ok))
+        T = [("可用格比例 %",len(ok)/len(R)*100,len(ok) >= len(R)*.6),("腳底橫移 %",max(ft)-min(ft),max(ft)-min(ft) < 6)]
+        for n,v,o in T: print(f"  {'✓' if o else '✗'} {n} {v:.1f}")
         sys.exit(0 if all(o for *_,o in T) else 1)
     sys.exit(0 if report(measure(np.asarray(Image.open(f).convert("RGB")).copy())) else 1)

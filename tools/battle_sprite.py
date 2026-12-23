@@ -1,4 +1,4 @@
-"""戰鬥圖後製：只做去背、縮小、限色、1px 外框。禁止在這裡重畫明暗或線條（會糊）。
+"""戰鬥圖後製：只做去背、縮小、統一加深彩度、限色、1px 外框。禁止在這裡重畫明暗或線條（會糊）。
 單張：battle_sprite.py 輸入 輸出 [角色高=222]；動畫用 sequence()，全段共用縮放與色盤。"""
 import sys
 import cv2
@@ -18,6 +18,7 @@ def shrink(a, box, k):
     else: rim = m & ~nd.binary_erosion(m, iterations=3); lim = a[...,1].astype(int)+30; [a.__setitem__((rim,i), np.minimum(a[rim,i],lim[rim])) for i in (0,2)]
     a[~m] = 0; w,h = round((x1-x0)/k),round((y1-y0)/k); S = lambda v: cv2.resize(v.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA)
     al = S(m); c = S(a)/np.maximum(al,.05)[...,None]; c = c+(c-cv2.GaussianBlur(c,(0,0),.9))*.4
+    y = c.mean(-1,keepdims=True); c = (y+(c-y)*1.3-12)*1.05  # 全角色同一組調色，讓敵我色調一致
     return np.clip(c,0,255).astype(np.uint8), al > .5
 
 def _lab(p): return cv2.cvtColor(p.reshape(1,-1,3), cv2.COLOR_RGB2LAB)[0].astype(np.float32)*np.float32([1,1.5,1.5])
