@@ -1,6 +1,6 @@
-"""遊戲畫面用的雜項素材。用法：stage_assets.py [圖示資料夾 標題字型.ttc 標題]，不給參數只做戰鬥底圖
+"""遊戲畫面用的雜項素材。用法：stage_assets.py [- 標題字型.ttc 標題]，不給參數只做戰鬥底圖
 battle_bg/<場景>_{base,ped,blur}.webp：戰鬥底圖、加上我方圓台、弓箭橫移鏡頭用的拉線背景。
-ui/：影子、指令圖示、營火四格、標題字。"""
+ui/：影子、營火四格、標題字（指令與兵器圖示在 icons.py）。"""
 import sys, os, glob, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -15,7 +15,7 @@ for n, i in (("field", 10), ("forest", 1), ("city", 9), ("fort", 8)):
     b = Image.new("RGB", (640 * K, 360 * K), (8, 7, 10)); b.paste(src.crop((0, 0, 640 * K, 250 * K)), (0, 50 * K)); b.save(G + f"battle_bg/{n}_base.webp", quality=92)
     def el(w, h):
         q = Image.new("L", (w * 4, h * 4), 0); ImageDraw.Draw(q).ellipse((0, 0, w * 4 - 1, h * 4 - 1), fill=255); return q.resize((w, h), Image.LANCZOS)
-    p = b.copy(); q = el(300 * K, 64 * K); p.paste((44, 46, 24), (326 * K, 302 * K), q); p.paste(src.crop((180 * K, 180 * K, 480 * K, 244 * K)), (326 * K, 290 * K), q); p.save(G + f"battle_bg/{n}_ped.webp", quality=92)
+    p = b.copy(); q = el(300 * K, 64 * K); p.paste((44, 46, 24) if n in ("field", "forest") else (30, 26, 34), (326 * K, 302 * K), q); p.paste(src.crop((180 * K, 180 * K, 480 * K, 244 * K)), (326 * K, 290 * K), q); p.save(G + f"battle_bg/{n}_ped.webp", quality=92)
     a = np.asarray(b.resize((640, 360), Image.LANCZOS)); W = np.concatenate([a, a[:, ::-1], a], 1)
     Image.fromarray(W).resize((80, 360), Image.BOX).resize((1920, 360), Image.BILINEAR).save(G + f"battle_bg/{n}_blur.webp", quality=90)
 for n, rx, ry in (("shadow_ally", 112, 15), ("shadow_enemy", 98, 13)):
@@ -47,4 +47,4 @@ def logo(txt, px, fn, gap=4):
     for y in range(H): o[y, m[y]] = (*ramp[min(4, int((y - 3) / (H - 8) * 5))], 255)
     hi = m & ~sh(m, 1, 0); o[hi] = (255, 253, 236, 255); lo = m & ~sh(m, -1, 0); o[lo] = (96, 58, 30, 255)
     Image.fromarray(o).save(U + fn); print(fn, W, H)
-logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("完", 58, "fin.png")
+logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("第二章", 34, "ch2.png"); logo("完", 58, "fin.png")

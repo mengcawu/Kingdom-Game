@@ -10,14 +10,20 @@ const CHAR := {
 	"bandit": {"name": "山賊", "cls": "斧兵", "wpn": "手斧", "ic": "axe", "wap": 10, "arm": "皮背心", "adp": 3, "hp": 30, "ap": 20, "dp": 8, "dx": 4, "mv": 4, "hit": 88, "rng": [1, 1], "grow": [6, 3, 2, 1], "lv": 1},
 	"archer": {"name": "山賊弓手", "cls": "弓手", "wpn": "短弓", "ic": "bow", "wap": 10, "arm": "獵裝皮衣", "adp": 2, "hp": 24, "ap": 20, "dp": 5, "dx": 6, "mv": 4, "hit": 88, "rng": [2, 3], "grow": [5, 3, 1, 1], "lv": 1},
 	"brugg": {"name": "布魯格", "cls": "山賊頭目", "wpn": "開山斧", "ic": "bigaxe", "wap": 16, "arm": "獸皮鎧", "adp": 6, "hp": 76, "ap": 30, "dp": 13, "dx": 5, "mv": 4, "hit": 90, "rng": [1, 1], "grow": [10, 4, 3, 1], "lv": 4, "boss": true},
+	"nicole": {"name": "妮可", "cls": "弓手", "wpn": "獵弓", "ic": "bow", "wap": 13, "arm": "皮背心", "adp": 6, "hp": 44, "ap": 28, "dp": 14, "dx": 12, "mv": 5, "hit": 92, "rng": [2, 3], "grow": [5, 4, 1, 2], "lv": 3},
+	"guard": {"name": "城衛兵", "cls": "長槍兵", "wpn": "長槍", "ic": "lance", "wap": 13, "arm": "鎖子甲", "adp": 7, "hp": 40, "ap": 28, "dp": 12, "dx": 6, "mv": 4, "hit": 88, "rng": [1, 1], "grow": [6, 3, 2, 1], "lv": 3},
+	"bowman": {"name": "王國弓兵", "cls": "弓手", "wpn": "長弓", "ic": "bow", "wap": 13, "arm": "皮甲", "adp": 4, "hp": 30, "ap": 26, "dp": 8, "dx": 8, "mv": 4, "hit": 88, "rng": [2, 3], "grow": [5, 3, 1, 1], "lv": 3},
+	"knight": {"name": "王國騎士", "cls": "騎士", "wpn": "騎士劍", "ic": "sword", "wap": 16, "arm": "騎士板甲", "adp": 11, "hp": 60, "ap": 34, "dp": 18, "dx": 7, "mv": 5, "hit": 90, "rng": [1, 1], "grow": [8, 3, 3, 1], "lv": 5},
 }
-const ITEM := {"potion": {"name": "傷藥", "ic": "potion", "heal": 30}}
+## 只在劇情出現的人
+const NPC := {"king": "艾德溫四世", "duke": "奧德蘭公爵", "masked": "黑衣人", "dora": "朵拉", "ted": "老德"}
+const ITEM := {"potion": {"name": "傷藥", "ic": "potion", "heal": 30}, "potion2": {"name": "上等傷藥", "ic": "potion", "heal": 60}}
 
 # 名稱、移動耗費（-1 不能走）、攻擊修正、防禦修正、閃避加成
 const TERRAIN := {
-	"grass": ["草地", 1, 0.05, 0.0, 0], "road": ["山道", 1, 0.05, 0.0, 0], "forest": ["樹林", 2, -0.05, 0.10, 12],
+	"grass": ["草地", 1, 0.05, 0.0, 0], "road": ["山道", 1, 0.05, 0.0, 0], "street": ["街道", 1, 0.05, 0.0, 0], "gate": ["城門", 1, 0.0, 0.05, 0], "forest": ["樹林", 2, -0.05, 0.10, 12],
 	"cliff": ["懸崖", -1, 0.0, 0.0, 0], "wall": ["無法通行", -1, 0.0, 0.0, 0], "water": ["水面", -1, 0.0, 0.0, 0]}
-const TCHAR := {".": "grass", "=": "road", ",": "road", "d": "road", "c": "road", "~": "water", "r": "cliff", "R": "cliff",
+const TCHAR := {".": "grass", "=": "road", ",": "street", "G": "gate", "d": "road", "c": "road", "~": "water", "r": "cliff", "R": "cliff",
 	"P": "forest", "u": "forest", "Q": "forest", "f": "forest", "p": "forest", "o": "forest"}
 
 

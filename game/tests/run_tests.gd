@@ -85,6 +85,8 @@ func _run() -> void:
 	st.queue_free()
 	s2.queue_free()
 
+	await _ch2(DBS)
+
 	var used: Rect2i = load("res://assets/units/lorn/lorn_walk_front_1.png").get_image().get_used_rect()
 	var foot: float = (used.end.y - 9) / 40.0
 	check(foot > 0.70 and foot < 0.80, "腳踩在格子約 3/4 高處（%.2f）" % foot)
@@ -113,3 +115,61 @@ func _run() -> void:
 
 	print("\n%d failure(s)" % failures)
 	quit(1 if failures > 0 else 0)
+
+
+func _ch2(DBS) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch2.gd").new()
+	ch.st = st
+	st.chapter = ch
+	var team := {"lorn": {"id": "lorn", "side": 0, "x": 0, "y": 0, "hp": 71, "hp_max": 71, "ap": 40, "dp": 20, "dx": 11, "lv": 5, "xp": 30, "items": ["potion2"], "awake": true, "hold": false},
+		"gray": {"id": "gray", "side": 0, "x": 0, "y": 0, "hp": 70, "hp_max": 70, "ap": 33, "dp": 21, "dx": 4, "lv": 6, "xp": 0, "items": [], "awake": true, "hold": false}}
+	ch.setup(team)
+	var lorn = st.find("lorn")
+	var nicole = st.find("nicole")
+	check(lorn.lv == 5 and lorn.ap == 40 and lorn.items == ["potion2"], "第二章：洛恩帶著第一章的等級與道具")
+	check(nicole != null and st.find("gray") == null, "第二章：妮可加入，葛雷還沒到")
+	var ok: bool = st.terrain(st.chests[0].cell)[1] > 0
+	for u in st.units:
+		ok = ok and st.terrain(u.cell)[1] > 0
+	var f: Dictionary = st.flow(lorn.cell, false)
+	check(ok and f.has(Vector2i(1, 10)) and f.has(st.chests[0].cell), "第二章：站位合法，走得到城門與寶箱")
+	nicole.place_at(Vector2i(13, 9))
+	await ch.on_act(nicole)
+	check(st.story.has("mask") and st.result == "", "妮可停在噴水池旁，撿到蒙面布")
+	var n0: int = st.side(1).size()
+	await ch.on_turn(2)
+	check(st.side(1).size() == n0 + 1, "第 2 回合敵方援兵一名")
+	await ch.on_turn(2)
+	check(st.side(1).size() == n0 + 1, "同一回合讀檔不會重複來援兵")
+	var snap: Dictionary = JSON.parse_string(JSON.stringify(st.snapshot()))
+	await ch.on_turn(3)
+	var gray = st.find("gray")
+	check(gray != null and gray.lv == 6 and gray.cell == Vector2i(16, 18), "第 3 回合葛雷從南街趕到，等級不變")
+	var s2 = load("res://scripts/stage.gd").new()
+	root.add_child(s2)
+	var c2 = load("res://scripts/ch2.gd").new()
+	c2.st = s2
+	s2.chapter = c2
+	s2.load_map("ch2")
+	c2.dress()
+	s2.restore(snap)
+	await c2.on_turn(3)
+	check(s2.find("gray") != null and s2.find("gray").lv == 6 and s2.story.has("mask") and s2.goal_cells.size() == 4, "第二章讀檔後葛雷照樣趕到、旗標與城門都在")
+	st.find("neo").place_at(Vector2i(1, 10))
+	await ch.on_act(st.find("neo"))
+	check(st.result == "", "尼奧到城門不算過關")
+	lorn.place_at(Vector2i(1, 11))
+	await ch.on_act(lorn)
+	check(st.result == "win", "洛恩抵達城門就過關")
+	st.find("neo").hp = 1
+	st.fallen["neo"] = st.find("neo").to_dict()
+	var p: Dictionary = st.party()
+	check(p.size() == 4 and p.neo.hp == p.neo.hp_max, "四人都帶到下一章，體力補滿")
+	s2.result = ""
+	c2.on_down(s2.find("nicole"), null)
+	check(s2.result == "lose", "妮可倒下就失敗")
+	check(DBS.in_range(nicole, 2) and DBS.in_range(nicole, 3) and not DBS.in_range(nicole, 1), "妮可打兩、三格，不能打相鄰")
+	st.queue_free()
+	s2.queue_free()

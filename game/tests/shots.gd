@@ -50,8 +50,16 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90}[part]
-	if part == "title":
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180}[part]
+	if part in ["day", "night", "fight2", "out2"]:
+		await _ch2(part)
+	elif part == "ttl":
+		var t = load("res://scripts/title.gd").new()
+		t.has = true
+		root.add_child(t)
+		await sec(1.2)
+		await shot("title")
+	elif part == "title":
 		G.clear_save()
 		await _title()
 	else:
@@ -215,3 +223,84 @@ func _stage(part: String) -> void:
 	st.cam = st.center_of(Vector2i(8, 6))
 	await sec(0.3)
 	await shot("chest")
+
+
+## 第二章：day 慶典、night 深夜到開戰、fight2 戰鬥中各事件、out2 城外
+func _ch2(part: String) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch2.gd").new()
+	ch.st = st
+	st.chapter = ch
+	match part:
+		"day":
+			ch.prologue()
+			for i in 34:
+				await sec(1.0)
+				if i % 3 == 0:
+					await shot("day")
+				await ok()
+				await ok()
+		"night":
+			st.dlg.black = 1.0
+			st.dlg.skippable = true
+			var f := func():
+				await ch._night()
+				ch.setup()
+				await ch.intro()
+			f.call()
+			for i in 38:
+				await sec(1.0)
+				if i % 3 == 0:
+					await shot("night")
+				await ok()
+				await ok()
+		"fight2":
+			ch.setup()
+			st.cam = st.center_of(Vector2i(5, 9))
+			await sec(0.5)
+			await shot("gate")
+			st.find("nicole").place_at(Vector2i(16, 9))
+			st.find("lorn").place_at(Vector2i(16, 8))
+			st.cam = st.center_of(Vector2i(15, 9))
+			G.bot = false
+			ch.on_act(st.find("nicole"))
+			await sec(1.6)
+			await shot("mask")
+			await sec(2.4)
+			await talk(2)
+			ch.on_turn(3)
+			await sec(2.0)
+			await shot("gray")
+			await talk(2)
+			await sec(0.3)
+			seed(4)
+			st.find("nicole").place_at(Vector2i(17, 11))
+			var g = st.find("guard")
+			st.attack(st.find("nicole"), g)
+			for i in 5:
+				await sec(0.5)
+				await shot("nic")
+			await sec(3.0)
+			g.place_at(Vector2i(17, 8))
+			st.attack(g, st.find("lorn"))
+			for i in 6:
+				await sec(0.22)
+				await shot("grd")
+			await sec(3.5)
+			st.attack(st.find("bowman"), st.find("lorn"))
+			await sec(0.5)
+			await shot("bowman")
+			await sec(4.0)
+			st.run()
+			await sec(1.8)
+			await ok(st.screen(st.find("nicole").cell))
+			await shot("range")
+		"out2":
+			st.story["mask"] = true
+			ch.epilogue()
+			await sec(4.5)
+			for i in 6:
+				await shot("out")
+				await talk(3)
+				await sec(0.6)

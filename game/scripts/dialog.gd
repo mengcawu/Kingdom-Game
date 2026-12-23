@@ -138,10 +138,14 @@ func _draw() -> void:
 	if black > 0:
 		draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.018, 0.03, black))
 	if phase == 3:
+		if black < 1.0:  # 地圖還在的時候：中間鋪一條暗帶，字才讀得清楚
+			draw_rect(Rect2(0, 72, 512, 132), Color(0.03, 0.025, 0.05, 0.88 * card_a))
+			for y in [72, 203]:
+				draw_rect(Rect2(0, y, 512, 1), Color(G.BRONZE, card_a))
 		draw_set_transform(Vector2.ZERO)
 		var y := 136 - card_s.size() * 13
 		if card_tex:
-			draw_texture(card_tex, Vector2((512 - card_tex.get_width()) / 2, y - 40), Color(1, 1, 1, card_a))
+			draw_texture(card_tex, Vector2((512 - card_tex.get_width()) / 2, y + 2 - card_tex.get_height()), Color(1, 1, 1, card_a))
 			y += 24
 		for s in card_s:
 			draw_string(G.f16, Vector2(0, y + 16), s, HORIZONTAL_ALIGNMENT_CENTER, 512, 16, Color(G.PAPER, card_a))

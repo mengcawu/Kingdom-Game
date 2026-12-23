@@ -34,6 +34,9 @@ save("chest", cat([dec(sweep(f, f, .08, .3), 8) for f in (392, 523, 659)] + [dec
 save("levelup", cat([dec(sweep(f, f, d, .3), 5) for f, d in ((523, .09), (523, .09), (523, .09), (698, .2), (659, .09), (698, .09), (784, .45))]), .2)
 save("bell", sum(dec(np.sin(2 * np.pi * f * t_(2.2)), p) * a for f, p, a in ((220, 1.6, 1), (553, 2.4, .6), (883, 3.4, .4), (1320, 5, .25))), .35)
 
+t = t_(1.7); f = np.where(t < .32, 196., 294.) * (1 + .005 * np.sin(2 * np.pi * 5 * t) * (t > .6)); ph = np.cumsum(f) / R  # 遠處的號角：兩個音
+save("horn", sum(np.sin(2 * np.pi * k * ph) / k for k in range(1, 7)) * np.minimum(1, t * 18) * np.where(t < .32, 1, np.exp(-(t - .32) * 1.1)) * env(len(t), .02, .5), .26)
+
 N = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
 def hz(n):
     k = N[n[:-1]] + 12 * (int(n[-1]) + 1); return 440 * 2 ** ((k - 69) / 12)
@@ -107,3 +110,17 @@ song("bgm_oath", 100, 8,
      "D5:1.5 C#5:.5 B4:1 A4:1 B4:1 D5:1 G5:2 F#5:1 E5:1 D5:1 C#5:1 D5:4",
      "D3/F#3/A3/D4 G3/B3/D4/G4 B3/D4/F#4/B4 A3/C#4/E4/A4 B3/D4/F#4/B4 G3/B3/D4/G4 A3/C#4/E4/A4 D3/F#3/A3/D4",
      "D2 G2 B2 A2 B2 G2 A2 D2", P8, (1, 1, 1, 1), "k...s...k.k.s...")
+
+song("bgm_festival", 126, 8,
+     "G4:.5 B4:.5 D5:.5 B4:.5 G5:1 D5:1 E5:.5 D5:.5 C5:.5 B4:.5 A4:1 D4:1 B4:.5 C5:.5 D5:.5 B4:.5 E5:1 C5:1 A4:.5 B4:.5 A4:.5 F#4:.5 G4:2 "
+     "G4:.5 B4:.5 D5:.5 B4:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:.5 E5:.5 D5:1 B4:1 C5:.5 E5:.5 D5:.5 C5:.5 B4:1 A4:1 G4:1.5 A4:.5 G4:1 r:1",
+     "G3/B3/D4/G4 A3/C4/E4/A4 C4/E4/G4/C5 D3/F#3/A3/D4 G3/B3/D4/G4 C4/E4/G4/C5 D3/F#3/A3/D4 G3/B3/D4/G4",
+     "G2 A2 C2 D2 G2 C2 D2 G2", P8, (1, 1, 1, 1), "k.h.s.h.k.h.s.h.")
+song("bgm_escape", 144, 16,
+     "A4:.5 A4:.5 C5:.5 A4:.5 E5:1.5 D5:.5 C5:.5 B4:.5 A4:.5 B4:.5 G4:2 F4:.5 G4:.5 A4:.5 C5:.5 D5:1.5 C5:.5 B4:.5 C5:.5 B4:.5 G#4:.5 E4:2 "
+     "A4:.5 A4:.5 C5:.5 A4:.5 E5:1.5 F5:.5 E5:.5 D5:.5 C5:.5 D5:.5 E5:1 G5:1 F5:1 E5:.5 D5:.5 C5:1 B4:1 A4:3 r:1 "
+     "C5:1.5 D5:.5 E5:1 G5:1 F5:1.5 E5:.5 D5:2 B4:1.5 C5:.5 D5:1 F5:1 E5:1.5 D5:.5 C5:2 "
+     "A4:1 B4:1 C5:1 D5:1 E5:1 D5:.5 C5:.5 B4:1 G4:1 F4:1 A4:1 G#4:1 B4:1 A4:3 r:1",
+     "A3/C4/E4/A4 G3/B3/D4/G4 F3/A3/C4/F4 E3/G#3/B3/E4 A3/C4/E4/A4 C4/E4/G4/C5 D3/F3/B3/D4 A3/C4/E4/A4 "
+     "C4/E4/G4/C5 D3/F3/A3/D4 G3/B3/D4/G4 C4/E4/G4/C5 F3/A3/C4/F4 E3/G3/B3/E4 E3/G#3/B3/E4 A3/C4/E4/A4",
+     "A2 G2 F2 E2 A2 C2 E2 A2 C2 D2 G2 C2 F2 E2 E2 A2", P8, (.5,) * 8, "k.hhs.hkk.hhs.hh")

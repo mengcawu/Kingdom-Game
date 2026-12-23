@@ -65,12 +65,12 @@ p....pP...====...r.......P
 .f.....~~~~~~~...r..pPuPPP
 pP...~~~~~~~~~~.....PPPPPP
 PPu.~~~~~~~~~~~~..pPPuPPPP""")),
-    "ch2": dict(seed=5, build=[("manor", 3, 0, 9, "roof"), ("temple", 18, 0, 9, "roofb"), ("house", 3, 6, 4, "roofb"), ("house", 8, 6, 4, "roof"),
+    "ch2": dict(seed=5, flags=[(12, 3, 17, 3), (12, 11, 18, 11), (12, 15, 17, 14), (18, 11, 24, 12)], build=[("manor", 3, 0, 9, "roof"), ("temple", 18, 0, 9, "roofb"), ("house", 3, 6, 4, "roofb"), ("house", 8, 6, 4, "roof"),
                                ("house", 20, 6, 4, "roof"), ("house", 25, 6, 4, "roofg"), ("manor", 3, 12, 8, "roof"), ("house", 20, 12, 4, "roofb"),
                                ("house", 25, 12, 4, "roof"), ("shed", 17, 13, 2, "wood")],
                 rows=plan(30, 20, (",", 2, 4, 28, 2), (",", 2, 9, 28, 3), (",", 2, 16, 28, 2), (",", 13, 0, 4, 20), (",", 12, 7, 7, 5), (",", 12, 6, 1, 1),
                           ("V", 1, 0, 1, 20), ("=", 0, 10, 1, 2), ("G", 1, 10, 1, 2), ("O", 14, 8, 2, 2),
-                          ("l", 12, 3, 1, 1), ("l", 17, 3, 1, 1), ("l", 12, 11, 1, 1), ("l", 18, 11, 1, 1), ("l", 2, 9, 1, 1), ("l", 2, 12, 1, 1), ("l", 12, 15, 1, 1), ("l", 24, 15, 1, 1),
+                          ("l", 12, 3, 1, 1), ("l", 17, 3, 1, 1), ("l", 12, 11, 1, 1), ("l", 18, 11, 1, 1), ("l", 2, 9, 1, 1), ("l", 12, 15, 1, 1), ("l", 24, 15, 1, 1), ("l", 24, 12, 1, 1),
                           ("s", 12, 7, 1, 1), ("s", 17, 7, 1, 1), ("s", 18, 9, 1, 1), ("x", 24, 8, 1, 1), ("b", 11, 14, 1, 1),
                           ("o", 2, 6, 1, 1), ("u", 2, 7, 1, 1), ("o", 24, 6, 1, 1), ("u", 29, 7, 1, 1), ("o", 12, 13, 1, 1), ("u", 19, 14, 1, 1), ("o", 19, 13, 1, 1),
                           ("o", 28, 1, 1, 1), ("u", 28, 3, 1, 1), ("p", 29, 2, 1, 1), ("o", 29, 13, 1, 1), ("u", 2, 14, 1, 1), ("o", 2, 13, 1, 1),
@@ -236,6 +236,28 @@ class CBaker(Baker):
                 elif c == "t":
                     self.rect(X0, Y0, X1, Y0 + T, "stone", lambda a, b: .80 - (b % 8) * .07 - (b // 8) * .035)
                 x = e
+        # 南北向城牆上的城門：上下各一座突出的門塔，掛王國藍旗，門板往城內敞開
+        for y, r in enumerate(self.g):
+            for x, c in enumerate(r):
+                if c == "G" and y > 1 and self.g[y - 1][x] == "V":
+                    n = 1
+                    while self.g[y + n][x] == "G": n += 1
+                    X0, a, b = x * T - 5, y * T, (y + n) * T
+                    for top, bot in ((a - 58, a + 2), (b - 6, b + 54)):
+                        k = self.img.copy()
+                        self.blocks(X0, top, X0 + 50, top + 20, lum=.74, bh=10, bw=17, top=True)
+                        self.blocks(X0, top + 20, X0 + 50, bot, lum=.66, bh=10, bw=17)
+                        for q in range(X0, X0 + 48, 12): self.rect(q, top - 5, q + 8, top + 4, "stone", lambda i, j: .92 - j * .05 - i * .02)
+                        for j in range(26):
+                            for i in range(16):
+                                if j > 20 and abs(i - 7.5) < (j - 20): continue
+                                e = i in (0, 15) or j == 0
+                                self.put(X0 + 17 + i, top + 25 + j, RAMP["gold"][3] if e or (8 < j < 17 and abs(i - 7.5) < 4 - abs(j - 12.5)) else RAMP["roofb"][3 if i < 11 else 2])
+                        self.img[top - 5:bot, X0:X0 + 50] += .3  # 和原本城牆同色的磚也算塔身，描邊才不會破
+                        self.ink(k)
+                    self.img[a + 2:a + 9, X0:X0 + 50] *= .6
+                    for yy in (a + 3, b - 15):
+                        k = self.img.copy(); self.rect(X0 + 46, yy, X0 + 74, yy + 9, "wood", lambda i, j: .55 - (i % 7 == 0) * .25 - j * .03); self.ink(k)
         # 垂直方向的石門洞（第 4 章：牆面中的大門）
         for y, r in enumerate(self.g):
             for x, c in enumerate(r):
@@ -523,6 +545,20 @@ class CBaker(Baker):
         self.rect(cx - 8, by - 61, cx + 9, by - 57, "stone", lambda a, q: .3 + 0 * a)
         self.ink(b)
 
+    def bunting(self, x0, y0, x1, y1):
+        """慶典彩旗：兩根路燈的燈頂之間拉一條下垂的繩子，掛三角旗。畫在前景，人從底下走過。"""
+        ax, ay, bx, by = x0 * T + 28, y0 * T + 37 - 52, x1 * T + 12, y1 * T + 37 - 52
+        b = self.img.copy(); n = int(bx - ax)
+        yy = lambda i: int(ay + (by - ay) * i / n + np.sin(i / n * np.pi) * (5 + n * .035))
+        for i in range(n + 1): self.put(ax + i, yy(i), RAMP["wood"][1])
+        for k, i in enumerate(range(6, n - 10, 13)):
+            r = RAMP[("cloth", "gold", "roofb", "canvasw", "leaf")[k % 5]]
+            for j in range(9):
+                w = 4 - j // 2
+                for q in range(-w, w + 1): self.put(ax + i + 4 + q, yy(i + 4) + 1 + j, r[int(np.clip(len(r) - 2 - (q > 1) - j // 4, 0, len(r) - 1))])
+        self.ink(b)
+        for r in sorted({y0, y1}): self.own(r, b)
+
     def stall(self, X, by):
         self.shadow(X + 24, by - 2, 24, 8)
         b = self.img.copy()
@@ -642,6 +678,7 @@ def make(name, out):
     assert len({len(r) for r in rows}) == 1, (name, [len(r) for r in rows])
     b = CBaker(rows, d["seed"]); b.tentc = d.get("tent", "canvasb")
     b.build(d["build"])
+    for f in d.get("flags", []): b.bunting(*f)
     im = b.image()
     im.save(f"{out}/{name}.png")
     ov = b.over(im)

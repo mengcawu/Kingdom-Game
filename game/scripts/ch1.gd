@@ -1,14 +1,15 @@
-extends RefCounted
+extends "res://scripts/chapter.gd"
 ## 第一章：山道
 
-const ID := "ch1"
-const GOAL := ["勝利：擊敗頭目布魯格", "失敗：洛恩倒下", "山道旁有一只寶箱"]
-var st
 
 
-func _say(a: Array) -> void:
-	for l in a:
-		await st.say(l[0], l[1], l[2] if l.size() > 2 else "")
+func _init() -> void:
+	ID = "ch1"
+	NEXT = "ch2"
+	GOAL = ["勝利：擊敗頭目布魯格", "失敗：洛恩倒下", "山道旁有一只寶箱"]
+	TITLE = "第一章　山道"
+	LOST = "灰鷹的旗，倒在了山道上……"
+	NEXT_TITLE = "第二章　王都，慶典之夜"
 
 
 # ---- 開場：公會門前 ----
@@ -44,16 +45,8 @@ func prologue() -> void:
 	st.scene_end()
 
 
-func _line(a: Vector2i, b: Vector2i) -> Array:
-	var out: Array = []
-	while a != b:
-		a += Vector2i(signi(b.x - a.x), 0) if a.x != b.x else Vector2i(0, signi(b.y - a.y))
-		out.append(a)
-	return out
-
-
 # ---- 戰鬥 ----
-func setup() -> void:
+func setup(_team := {}) -> void:
 	st.load_map("ch1")
 	for a in [["lorn", 3, 12], ["neo", 2, 13], ["gray", 4, 13]]:
 		st.add_unit(a[0], Vector2i(a[1], a[2])).items = ["potion"]
@@ -209,40 +202,3 @@ func epilogue() -> void:
 	await st.dlg.fade(1.0, 1.2)
 	st.scene_end()
 	st.tint.color = Color.WHITE
-
-
-func _campfire(c: Vector2i) -> void:
-	var f := AnimatedSprite2D.new()
-	f.sprite_frames = SpriteFrames.new()
-	f.sprite_frames.set_animation_speed("default", 7)
-	for i in 4:
-		f.sprite_frames.add_frame("default", G.tex("ui/fire_%d" % i))
-	f.centered = false
-	f.position = Vector2(c * 40) + Vector2(8, -6)
-	f.z_index = 11 + c.y * 2
-	f.light_mask = 0
-	f.material = CanvasItemMaterial.new()
-	f.material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	st.world.add_child(f)
-	f.play()
-	var g := GradientTexture2D.new()
-	g.fill = GradientTexture2D.FILL_RADIAL
-	g.fill_from = Vector2(0.5, 0.5)
-	g.fill_to = Vector2(0.5, 0.0)
-	g.width = 420
-	g.height = 420
-	var gr := Gradient.new()
-	gr.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT  # 分階光圈，和像素畫風一致
-	gr.offsets = PackedFloat32Array([0.0, 0.22, 0.4, 0.58, 0.76, 0.98])
-	gr.colors = PackedColorArray([Color(1, 1, 1), Color(0.8, 0.8, 0.8), Color(0.58, 0.58, 0.58), Color(0.36, 0.36, 0.36), Color(0.16, 0.16, 0.16), Color(0, 0, 0)])
-	g.gradient = gr
-	var l := PointLight2D.new()
-	l.texture = g
-	l.color = Color(1.0, 0.62, 0.30)
-	l.energy = 1.0
-	l.position = Vector2(c * 40) + Vector2(20, 22)
-	l.range_z_max = 200
-	st.world.add_child(l)
-	var tw := l.create_tween().set_loops()
-	for e in [0.92, 1.04, 0.96, 1.08]:
-		tw.tween_property(l, "energy", e, 0.16)

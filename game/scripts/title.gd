@@ -16,7 +16,6 @@ func _ready() -> void:
 	hd.scale = Vector2(0.8, 0.8)
 	add_child(c)
 	c.draw.connect(_paint)
-	has = not G.load_save().is_empty()
 	i = 1 if has else 0
 	var j: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/battle.json"))
 	for n in ["lorn", "neo", "gray"]:
@@ -32,28 +31,32 @@ func _process(d: float) -> void:
 
 
 func _rect(k: int) -> Rect2:
-	return Rect2(48, 170 + k * 36, 150, 32)
+	return Rect2(48, 146 + k * 38, 150, 32)
 
 
-func pick() -> bool:
+## 回傳 0 從頭開始、1 繼續遊戲、2 從第二章開始
+func pick() -> int:
 	while true:
 		var e: Dictionary = await G.inp
 		var h := -1
 		if e.has("pos"):
-			for k in 2:
-				if _rect(k).has_point(e.pos) and (k == 0 or has):
+			for k in 3:
+				if _rect(k).has_point(e.pos) and (k != 1 or has):
 					h = k
 		if e.k == "hover" and h >= 0:
 			i = h
-		elif e.k == "dir" and has:
-			i = 1 - i
+		elif e.k == "dir":
+			var s := 1 if e.dir.x + e.dir.y > 0 else 2
+			i = (i + s) % 3
+			if i == 1 and not has:
+				i = (i + s) % 3
 			G.sfx("cursor")
 		elif e.k == "ok" and (not e.mouse or h >= 0):
 			if e.mouse:
 				i = h
 			G.sfx("ok")
-			return i == 1
-	return false
+			return i
+	return 0
 
 
 func _paint_hd(c: Node2D) -> void:
@@ -70,12 +73,12 @@ func _paint() -> void:
 	c.draw_rect(Rect2(0, 0, 512, 16), Color8(8, 7, 10))
 	c.draw_rect(Rect2(0, 270, 512, 18), Color8(8, 7, 10))
 	c.draw_texture(G.tex("ui/logo"), Vector2(20, 36))
-	G.text(c, Vector2(28, 112), "第一章試玩版", 16, G.DIM)
-	for k in 2:
+	G.text(c, Vector2(28, 112), "第一、二章試玩版", 16, G.DIM)
+	for k in 3:
 		var r := _rect(k)
-		var on: bool = k == 0 or has
+		var on: bool = k != 1 or has
 		G.panel(c, r, Color8(84, 52, 26) if k == i else G.INK)
-		G.text(c, r.position + Vector2(0, 8), ["從頭開始", "繼續遊戲"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		G.text(c, r.position + Vector2(0, 8), ["從頭開始", "繼續遊戲", "從第二章開始"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	G.text(c, Vector2(0, 273), "點選行動　拖曳看地圖　右鍵／Esc 換人或取消　按住確定快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	if fade > 0:
 		c.draw_rect(Rect2(0, 0, 512, 288), Color(0, 0, 0, fade))

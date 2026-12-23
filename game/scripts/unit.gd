@@ -173,6 +173,18 @@ func gain(e: int) -> Dictionary:  # 回傳升級增加的數值；沒升級為�
 	return r
 
 
+## 不經戰鬥直接升到某一級（從後面的章節開始玩時用）：取成長的平均值
+func train(to: int) -> void:
+	var g: Array = DB.CHAR[id].grow
+	var n := maxi(0, to - lv)
+	hp_max += n * (g[0] + 1)
+	ap += n * g[1] + n / 2
+	dp += n * g[2]
+	dx += n * g[3]
+	lv += n
+	hp = hp_max
+
+
 func to_dict() -> Dictionary:
 	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold}
 

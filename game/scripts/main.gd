@@ -2,10 +2,12 @@ extends Node
 ## 標題與章節流程
 
 const Stage := preload("res://scripts/stage.gd")
-const Ch1 := preload("res://scripts/ch1.gd")
+const CH := {"ch1": preload("res://scripts/ch1.gd"), "ch2": preload("res://scripts/ch2.gd")}
 const Title := preload("res://scripts/title.gd")
 
 var stage
+var loop_once := false  # 測試用：玩到回標題就停
+var done := false
 
 
 func _ready() -> void:
@@ -16,42 +18,58 @@ func _ready() -> void:
 func loop() -> void:
 	while true:
 		var t := Title.new()
+		t.has = CH.has(G.load_save().get("chapter", ""))
 		add_child(t)
-		var load_it: bool = await t.pick()
+		var m: int = await t.pick()
 		t.queue_free()
-		await play(G.load_save() if load_it else {})
+		var d: Dictionary = [{"chapter": "ch1", "start": true}, G.load_save(), {"chapter": "ch2", "start": true}][m]
+		while CH.has(d.get("chapter", "")):
+			d = await play(d)
+		if loop_once:
+			done = true
+			return
 
 
-func play(save: Dictionary) -> String:
+## 玩一章。存檔有兩種：章節開頭（start＝true，帶著隊伍與劇情旗標）和戰鬥中途。回傳下一章的開頭存檔；沒過關回傳空的
+func play(save: Dictionary) -> Dictionary:
 	stage = Stage.new()
 	add_child(stage)
-	var ch := Ch1.new()
+	var ch = CH[save.chapter].new()
 	ch.st = stage
 	stage.chapter = ch
-	if save.is_empty():
+	if save.get("start", false):
+		stage.story = save.get("story", {})
 		await ch.prologue()
-		ch.setup()
+		ch.setup(save.get("party", {}))
 		await ch.intro()
 	else:
-		stage.load_map("ch1")
+		stage.load_map(save.chapter)
+		ch.dress()
 		stage.restore(save)
 		stage.cam = stage.center_of(stage.find("lorn").cell)
 		stage.resume_acted = save.get("acted", [])
 	var r: String = await stage.run()
+	var next := {}
 	if r == "win":
+		var team: Dictionary = stage.party()  # 結尾劇情會換地圖，先把隊伍收起來
 		await ch.epilogue()
-		G.clear_save()
-		await ending(ch)
+		next = {"chapter": ch.NEXT, "start": true, "party": team, "story": stage.story}
+		G.save(next)
+		await ending(ch, CH.has(ch.NEXT))
 	else:  # 回標題；「繼續遊戲」會從這一回合開頭再來
 		G.bgm("")
 		await stage.dlg.fade(1.0, 1.0)
-		await stage.dlg.card(["灰鷹的旗，倒在了山道上……", "", "選「繼續遊戲」，可以從這一回合重新來過"], null, 2.4)
+		await stage.dlg.card([ch.LOST, "", "選「繼續遊戲」，可以從這一回合重新來過"], null, 2.4)
 	stage.queue_free()
-	return r
+	return next
 
 
-func ending(_ch) -> void:
+func ending(ch, more: bool) -> void:
 	G.bgm("oath")
 	var s: Dictionary = stage.stats
-	await stage.dlg.card(["第一章　山道　完", "%d 回合　擊倒 %d 人　%s" % [stage.turn, s.kill, "全員平安" if s.lost == 0 else "撤退 %d 人" % s.lost], "", "下一章：王都，慶典之夜"], G.tex("ui/fin"), 5.0)
+	var a := [ch.TITLE + "　完", "%d 回合　擊倒 %d 人　%s" % [stage.turn, s.kill, "全員平安" if s.lost == 0 else "撤退 %d 人" % s.lost]]
+	if more:
+		await stage.dlg.card(a, null, 2.6)
+	else:
+		await stage.dlg.card(a + ["", "試玩版到此為止。隊伍已經存檔，%s做好後可以接著玩" % ch.NEXT_TITLE], G.tex("ui/fin"), 5.0)
 	G.bgm("")

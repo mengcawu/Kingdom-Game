@@ -35,6 +35,11 @@ var turn := 1
 var flags := {}
 var result := ""  # win / lose
 var stats := {"kill": 0, "lost": 0}
+var goal_cells: Dictionary = {}  # 要抵達的格子（金色）
+var story := {}  # 跨章節的劇情旗標
+var fallen := {}  # 撤退的同伴：下一章帶著原本的等級回來
+var reserve := {}  # 還沒到場的同伴
+var turn_cap := 0  # 測試用
 var resume_acted: Array = []  # 讀中途存檔時，已經行動過的人
 
 
@@ -42,6 +47,8 @@ func _ready() -> void:
 	add_child(world)
 	add_child(tint)
 	marks.z_index = 1
+	marks.material = CanvasItemMaterial.new()
+	marks.material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED  # 選取框與範圍不受夜色影響
 	marks.draw.connect(_draw_marks)
 	for d in [[hud, 10], [dlg, 15]]:
 		var l := CanvasLayer.new()
@@ -71,6 +78,7 @@ func load_map(id: String) -> void:
 			c.queue_free()
 	units.clear()
 	chests.clear()
+	goal_cells.clear()
 	rows = JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/%s.json" % id))
 	H = rows.size()
 	W = rows[0].length()
@@ -202,6 +210,10 @@ func _hover(p: Vector2) -> void:
 
 func _draw_marks() -> void:
 	var a := 0.30 + 0.12 * sin(Time.get_ticks_msec() / 1000.0 * 4.5)
+	for c in goal_cells:
+		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(1.0, 0.76, 0.20, a + 0.06))
+	for c in goal_cells:
+		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color(1.0, 0.84, 0.36, 0.5 + a), false, 2.0)
 	for c in range_cells:
 		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(1.0, 0.98, 0.86, a))
 	for c in hit_cells:
@@ -313,7 +325,7 @@ func say(who: String, s: String, label := "") -> void:
 		if follow == null and not Rect2(60, 50, 210, 120).has_point(screen(u.cell)):
 			await pan_xy(_clamp(p))
 		o = screen(u.cell)
-	await dlg.say(who, s, label if label != "" else DB.CHAR[who].name if DB.CHAR.has(who) else "", o)
+	await dlg.say(who, s, label if label != "" else DB.CHAR[who].name if DB.CHAR.has(who) else DB.NPC.get(who, ""), o)
 
 
 func scene_begin() -> void:
@@ -336,6 +348,8 @@ func run() -> String:
 			break
 		await _phase(1)
 		turn += 1
+		if turn_cap > 0 and turn > turn_cap and result == "":
+			result = "lose"
 	free_cam = false
 	show_cursor = false
 	hud.hint = ""
@@ -343,7 +357,7 @@ func run() -> String:
 
 
 func snapshot() -> Dictionary:
-	return {"chapter": chapter.ID, "turn": turn, "flags": flags, "stats": stats, "units": units.map(func(u): return u.to_dict()),
+	return {"chapter": chapter.ID, "turn": turn, "flags": flags, "stats": stats, "story": story, "fallen": fallen, "reserve": reserve, "units": units.map(func(u): return u.to_dict()),
 		"chests": chests.map(func(c): return {"x": c.cell.x, "y": c.cell.y, "items": c.items, "open": c.open})}
 
 
@@ -351,6 +365,9 @@ func restore(d: Dictionary) -> void:
 	turn = int(d.turn)
 	flags = d.flags
 	stats = d.stats
+	story = d.get("story", {})
+	fallen = d.get("fallen", {})
+	reserve = d.get("reserve", {})
 	for q in d.units:
 		add_unit(q.id, Vector2i(q.x, q.y), int(q.side)).from_dict(q)
 	for q in d.chests:
@@ -366,7 +383,7 @@ func _phase(s: int) -> void:
 		await chapter.on_turn(turn)
 		if result != "":
 			return
-	G.bgm("player" if s == 0 else "enemy")
+	G.bgm(chapter.MUSIC[s])
 	await hud.banner("第 %d 回合　我方行動" % turn if s == 0 else "敵方行動", s)
 	for i in resume_acted.size():
 		units[i].acted = resume_acted[i]
@@ -524,7 +541,9 @@ func _command(u) -> void:
 		if await _action(u, strike):
 			u.acted = true
 			await _open_chest(u)
-			_next(u)
+			await chapter.on_act(u)
+			if result == "":
+				_next(u)
 			return
 		u.place_at(home)  # 取消：回到出發點重選
 		cursor = home
@@ -689,7 +708,7 @@ func attack(a, t) -> void:
 		blows.append(b)
 	hud.hide_all = true
 	if G.anim:
-		await battle.play(ally, foe, blows, "forest" if DB.TCHAR.get(rows[foe.cell.y][foe.cell.x], "") == "forest" else "field", hp0)
+		await battle.play(ally, foe, blows, chapter.battle_bg(foe.cell), hp0)
 	else:
 		for b in blows:
 			var v = foe if b.side == 0 else ally
@@ -706,6 +725,9 @@ func attack(a, t) -> void:
 			await chapter.last_words(dead)
 		await dead.vanish()
 		units.erase(dead)
+		if dead.side == 0:
+			dead.hp = dead.hp_max
+			fallen[dead.id] = dead.to_dict()
 		stats["kill" if dead.side == 1 else "lost"] += 1
 	if ally.hp > 0 and dealt > 0:
 		if dead == foe and not foe.items.is_empty() and ally.items.size() < 8:
@@ -749,7 +771,8 @@ func _ai(u) -> void:
 	var r := reach(u)
 	var st := stops(u, r)
 	var foes := side(1 - u.side)
-	if foes.is_empty():
+	var home: Dictionary = chapter.bot_flow(u) if u.side == 0 else {}  # 測試用：我方要去的地方
+	if foes.is_empty() and home.is_empty():
 		return
 	if u.side == 0 and u.hp < u.hp_max * 0.45 and not u.items.is_empty():
 		await use_item(u, u, 0)
@@ -773,20 +796,28 @@ func _ai(u) -> void:
 				if u.rng[0] > 1 and dist(c, o.cell) == 1:
 					v -= 6
 			v -= dist(c, u.cell) * 0.05
+			v -= home.get(c, 0) * 1.2
 			if v > best:
 				best = v
 				to = c
 				tgt = t
-	if tgt == null:
-		var near: int = foes.map(func(t): return dist(t.cell, u.cell)).min()
+	for c in st:  # 測試用：能走到目的地就先走
+		if u.id == "lorn" and home.get(c, 1) == 0:
+			to = c
+			tgt = null
+			best = 999.0
+	if tgt == null and best < 999.0:
+		var near: int = foes.map(func(t): return dist(t.cell, u.cell)).min() if not foes.is_empty() else 0
 		if not u.awake and u.side == 1 and near > u.mv + 4 or u.hold:
 			return
 		u.awake = true
-		var goal = foes[0]
-		for t in foes:
-			if dist(t.cell, u.cell) < dist(goal.cell, u.cell):
-				goal = t
-		var f := flow(goal.cell, u.horse, u.fly)
+		var f := home
+		if f.is_empty():
+			var goal = foes[0]
+			for t in foes:
+				if dist(t.cell, u.cell) < dist(goal.cell, u.cell):
+					goal = t
+			f = flow(goal.cell, u.horse, u.fly)
 		for c in st:
 			if f.get(c, 999) < f.get(to, 999):
 				to = c
@@ -805,3 +836,28 @@ func _ai(u) -> void:
 		u.acted = true
 		if u.side == 0:
 			await _open_chest(u)
+			await chapter.on_act(u)
+
+
+## 下一章的隊伍：在場的、撤退的、還沒到場的，都補滿體力帶走
+func party() -> Dictionary:
+	var out := {}
+	out.merge(fallen)
+	out.merge(reserve)
+	for u in side(0):
+		u.hp = u.hp_max
+		out[u.id] = u.to_dict()
+	return out
+
+
+## 把隊伍名單裡的人放上地圖；名單裡沒有就用新的
+func add_ally(id: String, c: Vector2i, team: Dictionary, lv: int) -> Unit:
+	var u := add_unit(id, c)
+	if team.has(id):
+		u.from_dict(team[id])
+	else:
+		u.train(lv)
+		u.items = ["potion"]
+	u.awake = false
+	u.hold = false
+	return u
