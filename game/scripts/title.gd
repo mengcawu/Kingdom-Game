@@ -1,0 +1,75 @@
+extends CanvasLayer
+## 標題畫面：黃昏山道上的三人背影
+
+var c := Node2D.new()
+var i := 0
+var has := false
+var fade := 1.0
+var t := 0.0
+var art := {}
+
+
+func _ready() -> void:
+	layer = 5
+	add_child(c)
+	c.draw.connect(_paint)
+	has = not G.load_save().is_empty()
+	i = 1 if has else 0
+	var j: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/battle.json"))
+	for n in ["lorn", "neo", "gray"]:
+		art[n] = [G.tex("battle/%s/0" % n), Vector2(j[n].foot[0], j[n].foot[1])]
+	G.bgm("oath")
+
+
+func _process(d: float) -> void:
+	t += d
+	fade = maxf(0, fade - d * 1.6)
+	c.queue_redraw()
+
+
+func _rect(k: int) -> Rect2:
+	return Rect2(64, 214 + k * 34, 150, 30)
+
+
+func pick() -> bool:
+	while true:
+		var e: Dictionary = await G.inp
+		var h := -1
+		if e.has("pos"):
+			for k in 2:
+				if _rect(k).has_point(e.pos) and (k == 0 or has):
+					h = k
+		if e.k == "hover" and h >= 0:
+			i = h
+		elif e.k == "dir" and has:
+			i = 1 - i
+			G.sfx("cursor")
+		elif e.k == "ok" and (not e.mouse or h >= 0):
+			if e.mouse:
+				i = h
+			G.sfx("ok")
+			return i == 1
+	return false
+
+
+func _paint() -> void:
+	var bg: Texture2D = G.tex("battle_bg/forest")
+	c.draw_texture_rect_region(bg, Rect2(0, 20, 640, 320), Rect2(0, 0, 500, 250), Color(0.86, 0.68, 0.60))
+	for k in 12:  # 天色由上往下，分階不用漸層
+		c.draw_rect(Rect2(0, 20 + k * 12, 640, 12), Color(0.30, 0.10, 0.12, 0.42 * (1 - k / 12.0)))
+	for n in [["gray", Vector2(560, 336)], ["neo", Vector2(378, 338)], ["lorn", Vector2(474, 350)]]:
+		var a: Array = art[n[0]]
+		c.draw_texture(G.tex("ui/shadow_ally"), n[1] - Vector2(112, 26))
+		c.draw_texture(a[0], n[1] - a[1], Color(1.0, 0.90, 0.84))
+	c.draw_rect(Rect2(0, 0, 640, 20), Color8(8, 7, 10))
+	c.draw_rect(Rect2(0, 340, 640, 20), Color8(8, 7, 10))
+	c.draw_texture(G.tex("ui/logo"), Vector2(34, 66))
+	G.text(c, Vector2(40, 140), "第一章試玩版", 16, G.DIM)
+	for k in 2:
+		var r := _rect(k)
+		var on: bool = k == 0 or has
+		G.panel(c, r, Color8(84, 52, 26) if k == i else G.INK)
+		G.text(c, r.position + Vector2(0, 7), ["從頭開始", "繼續遊戲"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	G.text(c, Vector2(0, 344), "滑鼠／觸控：點選　拖曳移動地圖　右鍵取消　　鍵盤：方向鍵、Enter、Esc　　按住確定可快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 640)
+	if fade > 0:
+		c.draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, fade))

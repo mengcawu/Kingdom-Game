@@ -1,0 +1,199 @@
+extends Node
+## 全域（autoload 名稱 G）：字型、音效、輸入、畫框、存檔。
+
+signal inp(e: Dictionary)  # {k: ok/back/dir/hover, pos: Vector2, dir: Vector2i, mouse: bool}
+
+const SAVE := "user://save.json"
+const INK := Color8(24, 22, 30)
+const BRONZE := Color8(150, 112, 62)
+const BRONZE_D := Color8(70, 54, 38)
+const PAPER := Color8(240, 228, 200)
+const DIM := Color8(200, 186, 156)
+const GOLD := Color8(246, 206, 110)
+const RED := Color8(226, 92, 70)
+const GREEN := Color8(148, 206, 110)
+
+var f16: Font = load("res://assets/fonts/unifont.otf")
+var f11: Font = load("res://assets/fonts/Cubic_11_1.100_R.ttf")
+var music := true
+var anim := true
+var bot := false  # 測試用：我方也由電腦操作
+var speed := 1.0  # 測試用：整體加速
+var turbo := false  # 測試用：所有等待立即結束、對話自動略過
+var fast_ok := true  # 按住確定鍵是否快轉
+var _bgm := AudioStreamPlayer.new()
+var _bgm_name := ""
+var _sfx: Array[AudioStreamPlayer] = []
+var _press := Vector2.ZERO
+var _down := false
+var _drag := false
+var _held := 0.0
+var drag_cb: Callable  # 拖曳地圖時呼叫（位移）
+
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	add_child(_bgm)
+	_bgm.volume_db = -9
+	for i in 6:
+		var p := AudioStreamPlayer.new()
+		p.volume_db = -4
+		add_child(p)
+		_sfx.append(p)
+	get_window().size_changed.connect(_fit)
+	_fit()
+	var keys := {
+		"ok": [KEY_ENTER, KEY_SPACE, KEY_Z, KEY_KP_ENTER], "back": [KEY_ESCAPE, KEY_X, KEY_BACKSPACE],
+		"left": [KEY_LEFT, KEY_A], "right": [KEY_RIGHT, KEY_D], "up": [KEY_UP, KEY_W], "down": [KEY_DOWN, KEY_S]}
+	var pad := {"ok": JOY_BUTTON_A, "back": JOY_BUTTON_B, "left": JOY_BUTTON_DPAD_LEFT, "right": JOY_BUTTON_DPAD_RIGHT, "up": JOY_BUTTON_DPAD_UP, "down": JOY_BUTTON_DPAD_DOWN}
+	for a in keys:
+		InputMap.add_action(a)
+		for k in keys[a]:
+			var e := InputEventKey.new()
+			e.physical_keycode = k
+			InputMap.action_add_event(a, e)
+		var j := InputEventJoypadButton.new()
+		j.button_index = pad[a]
+		InputMap.action_add_event(a, j)
+
+
+## 能整數倍放大就整數倍（像素最整齊）；視窗太小、會浪費太多畫面時才用小數倍
+func _fit() -> void:
+	var w := get_window()
+	var k := minf(w.size.x / 640.0, w.size.y / 360.0)
+	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if k >= 1 and floorf(k) / k > 0.84 else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion:
+		if _down and not _drag and e.position.distance_to(_press) > 10:
+			_drag = true
+		if _drag and drag_cb.is_valid():
+			drag_cb.call(e.relative)
+		elif not _down:
+			inp.emit({"k": "hover", "pos": e.position, "mouse": true})
+		return
+	if e is InputEventMouseButton:
+		if e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				_press = e.position
+				_down = true
+				_drag = false
+				_held = 0.0
+			elif _down:
+				_down = false
+				if not _drag and _held < 0.6:
+					inp.emit({"k": "ok", "pos": e.position, "mouse": true})
+				_drag = false
+		elif e.button_index == MOUSE_BUTTON_RIGHT and e.pressed:
+			inp.emit({"k": "back", "pos": e.position, "mouse": true})
+		return
+	if e.is_action_pressed("ok"):
+		_held = 0.0
+		inp.emit({"k": "ok", "mouse": false})
+	elif e.is_action_pressed("back"):
+		inp.emit({"k": "back", "mouse": false})
+	else:
+		for a in {"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN}:
+			if e.is_action_pressed(a, true):
+				inp.emit({"k": "dir", "dir": {"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN}[a], "mouse": false})
+
+
+func _process(delta: float) -> void:
+	var holding := Input.is_action_pressed("ok") or (_down and not _drag)
+	_held = _held + delta / Engine.time_scale if holding else 0.0
+	if not turbo:
+		Engine.time_scale = 4.0 if holding and _held > 0.35 and fast_ok else speed
+
+
+func wait(t: float) -> void:
+	if not turbo:
+		await get_tree().create_timer(t).timeout
+
+
+func bgm(n: String) -> void:
+	if n == _bgm_name:
+		return
+	_bgm_name = n
+	if n == "" or not music:
+		_bgm.stop()
+		return
+	var s: AudioStream = load("res://assets/audio/bgm_%s.ogg" % n)
+	s.loop = true
+	_bgm.stream = s
+	_bgm.play()
+
+
+func toggle_music() -> void:
+	music = not music
+	var n := _bgm_name
+	_bgm_name = "-"
+	bgm(n)
+
+
+func sfx(n: String) -> void:
+	if turbo:
+		return
+	for p in _sfx:
+		if not p.playing:
+			p.stream = load("res://assets/audio/%s.wav" % n)
+			p.play()
+			return
+
+
+var _tex := {}
+
+
+## 圖要留在快取裡：在 _draw 裡臨時 load 的圖用完就被釋放，會畫成白塊
+func tex(p: String) -> Texture2D:
+	if not _tex.has(p):
+		_tex[p] = load("res://assets/%s.png" % p)
+	return _tex[p]
+
+
+# ---- 繪圖輔助 ----
+func panel(c: CanvasItem, r: Rect2, fill := INK) -> void:
+	c.draw_rect(r, Color8(8, 7, 10))
+	c.draw_rect(r.grow(-1), BRONZE)
+	c.draw_rect(r.grow(-2), BRONZE_D)
+	c.draw_rect(r.grow(-3), fill)
+	for p in [r.position, r.position + Vector2(r.size.x - 4, 0), r.position + Vector2(0, r.size.y - 4), r.end - Vector2(4, 4)]:
+		c.draw_rect(Rect2(p, Vector2(4, 4)), Color8(8, 7, 10))
+		c.draw_rect(Rect2(p + Vector2(1, 1), Vector2(2, 2)), GOLD)
+
+
+func text(c: CanvasItem, p: Vector2, s: String, size := 11, col := PAPER, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
+	var f := f16 if size == 16 else f11
+	var b := (p + Vector2(0, f.get_ascent(size))).round()
+	c.draw_string(f, b + Vector2(1, 1), s, align, w, size, Color(0.03, 0.02, 0.04))
+	c.draw_string(f, b, s, align, w, size, col)
+
+
+func width(s: String, size := 11) -> float:
+	return (f16 if size == 16 else f11).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+
+
+func bar(c: CanvasItem, r: Rect2, v: float, m: float) -> void:
+	c.draw_rect(r.grow(1), Color8(8, 7, 10))
+	c.draw_rect(r, Color8(110, 20, 18))
+	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), r.size.y)), Color8(238, 186, 62))
+	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), 1)), Color8(255, 228, 140))
+
+
+# ---- 存檔 ----
+func save(d: Dictionary) -> void:
+	var f := FileAccess.open(SAVE, FileAccess.WRITE)
+	f.store_string(JSON.stringify(d))
+	f.close()
+
+
+func load_save() -> Dictionary:
+	if not FileAccess.file_exists(SAVE):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	return d if d is Dictionary else {}
+
+
+func clear_save() -> void:
+	if FileAccess.file_exists(SAVE):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE))

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>灰鷹傭兵團 第一章</title>
+<meta name="claude:search" content="2D 像素戰棋遊戲第一章試玩版。玩家指揮三名傭兵在山道上移動、攻擊，打倒山賊頭目；有對話、戰鬥演出與自動存檔。A pixel-art tactical RPG demo in Traditional Chinese, playable in the browser with mouse, touch or keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+html{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#08070a;color:#f0e4c8;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;touch-action:none}
+canvas{position:fixed;inset:0;display:block;outline:0;image-rendering:pixelated}
+#o{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:16px;text-align:center;background:#12100f}
+#o img{width:min(640px,86vw);image-rendering:pixelated}
+#o p{margin:0;color:#c8ba9c;max-width:34em}
+#b{width:min(420px,76vw);height:14px;border:2px solid #96703e;background:#3a0f0d}
+#b i{display:block;height:100%;width:0;background:#eeba3e}
+#g{display:none;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 28px;color:#f6ce6e;background:#543419;border:2px solid #96703e;cursor:pointer}
+button+button{background:#18161e;color:#f0e4c8}
+button:focus-visible{outline:3px solid #f6ce6e;outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">您的瀏覽器不支援 canvas</canvas>
+<div id="o">
+<img src="$GODOT_SPLASH" alt="灰鷹傭兵團">
+<p id="s" role="status">載入中</p>
+<div id="b"><i></i></div>
+<div id="g"><button id="p">開始</button><button id="f">全螢幕開始</button></div>
+<p>點選人物後點地圖移動，按住拖曳可看地圖。手機請橫放。</p>
+</div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const $=i=>document.getElementById(i),C=$GODOT_CONFIG,bar=document.querySelector('#b i');
+// 引擎檔壓縮後存成 index.wasm.gz（原檔超過單檔上限），下載時邊收邊解壓
+const F=window.fetch;
+window.fetch=async(u,o)=>{
+  const s=String(u.url||u);
+  if(!/index\.wasm$/.test(s))return F(u,o);
+  const r=await F(s+'.gz',o);
+  if(!r.ok)return r;
+  const b=new Uint8Array(await r.arrayBuffer());
+  const body=b[0]===0x1f&&b[1]===0x8b?new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')):b;
+  return new Response(body,{headers:{'Content-Type':'application/wasm'}});
+};
+const fail=e=>{$('s').textContent='載入失敗：'+(e&&e.message||e)+'。請重新整理，或改用新版 Chrome、Edge、Safari。';$('b').style.display='none';console.error(e)};
+const go=()=>{$('o').remove();$('canvas').focus()};
+$('p').onclick=go;
+$('f').onclick=()=>{const q=document.documentElement.requestFullscreen;if(q)Promise.resolve(q.call(document.documentElement)).catch(()=>{});go()};
+const miss=Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
+if(miss.length)fail('瀏覽器缺少 '+miss.join('、'));
+else new Engine(C).startGame({onProgress(a,t){if(t>0)bar.style.width=Math.min(100,a/t*100)+'%'}}).then(()=>{$('s').textContent='準備好了';$('b').style.display='none';$('g').style.display='flex';$('p').focus()},fail);
+}
+</script>
+</body>
+</html>

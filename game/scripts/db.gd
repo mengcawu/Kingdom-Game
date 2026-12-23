@@ -1,0 +1,48 @@
+class_name DB
+## 角色、兵器、地形的數值與戰鬥公式。
+
+# hit=武器命中 rng=攻擊距離 grow=每級成長 [HP,AP,DP,DX]
+const CHAR := {
+	"lorn": {"name": "洛恩", "cls": "劍士", "wpn": "父親的長劍", "ic": "sword", "hp": 50, "ap": 26, "dp": 13, "dx": 8, "mv": 5, "hit": 95, "rng": [1, 1], "grow": [7, 4, 2, 1], "lv": 2},
+	"neo": {"name": "尼奧", "cls": "騎兵", "wpn": "騎槍", "ic": "lance", "hp": 42, "ap": 26, "dp": 10, "dx": 10, "mv": 7, "hit": 88, "rng": [1, 1], "grow": [6, 4, 2, 2], "lv": 2, "horse": true},
+	"gray": {"name": "葛雷", "cls": "重甲騎士", "wpn": "重劍", "ic": "greatsword", "hp": 62, "ap": 29, "dp": 18, "dx": 3, "mv": 4, "hit": 90, "rng": [1, 1], "grow": [8, 3, 3, 1], "lv": 5},
+	"bandit": {"name": "山賊", "cls": "斧兵", "wpn": "手斧", "ic": "axe", "hp": 30, "ap": 20, "dp": 8, "dx": 4, "mv": 4, "hit": 88, "rng": [1, 1], "grow": [6, 3, 2, 1], "lv": 1},
+	"archer": {"name": "山賊弓手", "cls": "弓手", "wpn": "短弓", "ic": "bow", "hp": 24, "ap": 20, "dp": 5, "dx": 6, "mv": 4, "hit": 88, "rng": [2, 3], "grow": [5, 3, 1, 1], "lv": 1},
+	"brugg": {"name": "布魯格", "cls": "山賊頭目", "wpn": "開山斧", "ic": "bigaxe", "hp": 76, "ap": 30, "dp": 13, "dx": 5, "mv": 4, "hit": 90, "rng": [1, 1], "grow": [10, 4, 3, 1], "lv": 4, "boss": true},
+}
+const ITEM := {"potion": {"name": "傷藥", "ic": "potion", "heal": 30, "desc": "回復 30 點體力，自己或相鄰同伴"}}
+
+# 名稱、移動耗費（-1 不能走）、攻擊修正、防禦修正、閃避加成
+const TERRAIN := {
+	"grass": ["草地", 1, 0.05, 0.0, 0], "road": ["山道", 1, 0.05, 0.0, 0], "forest": ["樹林", 2, -0.05, 0.10, 12],
+	"rock": ["碎石堆", 2, 0.0, 0.05, 5], "wall": ["無法通行", -1, 0.0, 0.0, 0], "water": ["水面", -1, 0.0, 0.0, 0]}
+const TCHAR := {".": "grass", "=": "road", ",": "road", "d": "road", "c": "road", "r": "rock", "~": "water",
+	"P": "forest", "u": "forest", "Q": "forest", "f": "forest", "p": "forest", "o": "forest"}
+
+
+static func terrain(c: String) -> Array:
+	return TERRAIN[TCHAR.get(c, "wall")]
+
+
+static func cost(c: String, horse: bool) -> int:
+	var v: int = terrain(c)[1]
+	return 3 if horse and v == 2 else v
+
+
+## 傷害範圍 [最小, 最大]
+static func damage(a, t, ta: Array, tt: Array) -> Array:
+	var v: float = a.ap * (1.0 + ta[2]) - t.dp * (1.0 + tt[3])
+	return [maxi(1, roundi(v * 0.9)), maxi(1, roundi(v))]
+
+
+static func hit_rate(a, t, tt: Array) -> int:
+	return clampi(a.hit + a.dx - t.dx - tt[4], 5, 100)
+
+
+static func in_range(a, d: int) -> bool:
+	return d >= a.rng[0] and d <= a.rng[1]
+
+
+static func exp_gain(a, t, dmg: int, killed: bool) -> int:
+	var v: float = (225.0 if t.boss else 90.0) * t.lv / a.lv
+	return maxi(1, int(v)) if killed else maxi(1, int(v * 0.5 * dmg / t.hp_max))

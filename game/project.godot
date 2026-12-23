@@ -2,15 +2,23 @@
 config_version=5
 
 [application]
-config/name="Kingdom SRPG"
+config/name="灰鷹傭兵團"
 run/main_scene="res://scenes/main.tscn"
+boot_splash/bg_color=Color(0.071, 0.063, 0.059, 1)
+boot_splash/image="res://assets/ui/logo.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=false
+config/icon="res://assets/portraits/lorn.png"
 config/features=PackedStringArray("4.4")
+
+[autoload]
+G="*res://scripts/game.gd"
 
 [display]
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/window_width_override=1920
-window/size/window_height_override=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
