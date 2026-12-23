@@ -89,7 +89,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, cloth-wrapped shins, dark-brown shoes.
 
-NEW POSE: Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -127,7 +127,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a dark-green hood and short scarf over messy brown hair, face visible, a worn brown leather vest, bare forearms, tan trousers, brown boots, a brown quiver on his back with a few arrows.
 
-NEW POSE: Feet apart, body turned a little sideways. A wooden bow in his LEFT hand (RIGHT side of the image), held upright and pointing toward the lower-right. His right hand holds one arrow on the string, not drawn yet. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart, body turned a little sideways. A wooden bow in his LEFT hand (RIGHT side of the image), held upright and pointing toward the lower-right. His right hand holds one arrow on the string, not drawn yet. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -165,7 +165,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the FRONT view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. Do not copy its pose, its white background or its drawing style. a completely bald head, heavy black eyebrows, a short thick black beard, a scar across his LEFT eyebrow, an orange-red bandana tied around his neck, a thick brown fur mantle over both shoulders, a sleeveless dark-brown studded leather vest, huge bare muscular arms, a wide black belt, baggy dark-grey trousers, brown boots.
 
-NEW POSE: Feet wide, a huge heavy man. One big battle axe held in both hands diagonally in front of his chest, the axe head at the upper-left of the image. An arrogant grin. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet wide, a huge heavy man. One big battle axe held in both hands diagonally in front of his chest, the axe head at the upper-left of the image. An arrogant grin. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -241,7 +241,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short grey chain-mail apron below the belt, dark-brown boots.
 
-NEW POSE: Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -279,7 +279,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, open down the middle at the front, a brown leather belt with a light-brown buckle, steel boots. The face is never visible.
 
-NEW POSE: Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -355,7 +355,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a flat wide-brimmed brown cap with ONE round yellow gem in the centre of the band, worn over a brown cloth hood that covers only the head and the tops of the shoulders; the face is completely black shadow with only two small warm glowing eyes; a plain light-tan monk's robe with wide sleeves and a brown rope belt with a hanging end; dark-brown shoes. Earth tones only. No beard, no visible skin on the face, no weapon.
 
-NEW POSE: Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -393,7 +393,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the FRONT view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. Do not copy its pose, its white background or its drawing style. long dark-brown wavy hair, pulled back at the sides with a braid around the back of the head and falling in waves over her LEFT shoulder, dark-brown eyes. Thin gold edging on the armour, polished silver plate armour with round shoulder plates and raised neck guards, layered upper-arm plates, elbow plates, silver gauntlets, a silver neck guard with a gold rim. A bright emerald-green tabard with a thin gold edge down the front of the body, from the chest to the knees, with ONE LARGE golden standing lion on the chest. Two crossed brown leather belts. A grey chain-mail skirt to mid-thigh with steel hip plates over it. A short emerald-green cape behind her, ending at the hips. Silver knee plates, shin plates and pointed steel boots. An EMPTY dark-green scabbard with a gold tip at her LEFT hip (RIGHT side of the image). On foot: no horse, no helmet.
 
-NEW POSE: Feet apart, elegant fencing stance, chin up, determined eyes. A straight steel longsword with a golden cross-guard, brown grip and golden pommel in her RIGHT hand (LEFT side of the image), the blade pointing up and toward the lower-right enemy. Her left hand is held back for balance. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. Her RIGHT hand is on the LEFT side of the image, her LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart, elegant fencing stance, chin up, determined eyes. A straight steel longsword with a golden cross-guard, brown grip and golden pommel in her RIGHT hand (LEFT side of the image), the blade pointing up and toward the lower-right enemy. Her left hand is held back for balance. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. Her RIGHT hand is on the LEFT side of the image, her LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -507,7 +507,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: short spiky jet-black hair, BOTH sharp dark eyes open and clearly visible (no eyepatch, no hair covering an eye), a thin short scar on the cheek only, a dark-purple scarf and a short dark-purple cape, small grey steel shoulder plates, fitted black leather armour, a thin brown belt with a small steel buckle and NO pouch at the front, black trousers and boots.
 
-NEW POSE: Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -545,7 +545,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a closed black iron helmet with two short curved horns and a thin glowing-red eye slit, thick matt-black plate armour, a short dark-red cloth at the waist, black iron boots. The face is never visible. Very broad and heavy.
 
-NEW POSE: Feet wide, like a wall. A large square-headed iron war hammer in his RIGHT hand (LEFT side of the image), raised beside his head. A tall black shield with a red border on his LEFT arm (RIGHT side of the image) covering half his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Standing TALL and UPRIGHT like a fortress wall: both legs almost straight, feet only shoulder-width apart, back straight, chin down. The tall black shield with a red border is PLANTED upright in front of him, its lower point at the level of his feet, covering the body from the chest down to the shins; his LEFT hand (RIGHT side of the image) rests on the top edge of the shield. The large square-headed iron war hammer rests on his RIGHT shoulder (LEFT side of the image): his RIGHT hand holds the handle in front of his chest, the hammer head lies behind and above the shoulder. Calm, immovable, no crouch. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -558,15 +558,15 @@ An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a chi
 
 Exact timing:
 0.0-0.4s HOLD: exactly the stance of the first frame, still.
-0.4-1.7s WIND-UP: he lifts the hammer slowly high above his head, leaning back, the shield staying in front.
-1.7-2.0s HIT: he smashes the hammer down FAST toward the lower-right.
-2.0-2.6s FREEZE: he stays bent with the hammer head low, a heavy pause.
-2.6-3.4s RECOVER: he drags the hammer back up to the ready position.
+0.4-1.7s WIND-UP: he slowly heaves the hammer off his right shoulder with his RIGHT arm and swings it up behind his helmet, leaning back; the planted shield does not move.
+1.7-2.0s HIT: he smashes the hammer down FAST over the top of the shield toward the lower-right, his whole upper body bending forward over the shield.
+2.0-2.6s FREEZE: he stays bent over the shield with the hammer head low at the lower-right, a heavy pause.
+2.6-3.4s RECOVER: he slowly drags the hammer back up the same way and lays it on his right shoulder again, standing upright.
 3.4-4.0s HOLD: exactly the same stance and position as the first frame.
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: The shield stays planted in the same spot in every frame, his LEFT hand always on its top edge. Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -583,7 +583,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: a big dark-violet pointed hood; the face is completely black shadow with only two small glowing pale-yellow eyes; a long dark-violet robe with gold trim on the edges and cuffs, a short burgundy collar piece over the shoulders with a gold lower edge, a crimson inner robe visible at the open front, a small gold clasp at the neck, black gloves. Simple large shapes. No weapon, no staff.
 
-NEW POSE: Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
@@ -621,7 +621,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the FRONT view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. Do not copy its pose, its white background or its drawing style. dark-brown hair slicked back with one or two loose strands over the forehead, cold grey eyes, a thin dark moustache and a small pointed goatee. Glossy black plate armour, every plate edged with a thin dark-purple line: a high black steel collar, round shoulder plates, layered upper-arm plates, elbow plates, hip plates, knee plates, shin plates, black steel boots. A dark-purple cloth shirt shows at the neck and the upper arms. One small silver anchor-shaped emblem at the top of the chest plate. Two brown leather belts. A long cape, BLACK outside and DARK PURPLE inside, falling behind him to the calves. An EMPTY slim black scabbard with a silver tip at his LEFT hip (RIGHT side of the image).
 
-NEW POSE: Upright and arrogant, feet slightly apart. A slim STRAIGHT sword with a silver cross-guard, brown grip and silver pommel in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+NEW POSE: Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. Upright and arrogant, feet slightly apart. A slim STRAIGHT sword with a silver cross-guard, brown grip and silver pommel in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
 REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 

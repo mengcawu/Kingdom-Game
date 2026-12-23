@@ -79,9 +79,9 @@ C = [
  "Exactly one curved sabre, always the same length."),
 ("heavy","重甲兵",4,"front","green","sprite","he","the heavy armoured soldier",
  "a closed black iron helmet with two short curved horns and a thin glowing-red eye slit, thick matt-black plate armour, a short dark-red cloth at the waist, black iron boots. The face is never visible. Very broad and heavy.",
- "Feet wide, like a wall. A large square-headed iron war hammer in his RIGHT hand (LEFT side of the image), raised beside his head. A tall black shield with a red border on his LEFT arm (RIGHT side of the image) covering half his body.",
- ("lifts the hammer slowly high above his head, leaning back, the shield staying in front","smashes the hammer down FAST toward the lower-right","stays bent with the hammer head low, a heavy pause","drags the hammer back up to the ready position"),
- "Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit."),
+ "Standing TALL and UPRIGHT like a fortress wall: both legs almost straight, feet only shoulder-width apart, back straight, chin down. The tall black shield with a red border is PLANTED upright in front of him, its lower point at the level of his feet, covering the body from the chest down to the shins; his LEFT hand (RIGHT side of the image) rests on the top edge of the shield. The large square-headed iron war hammer rests on his RIGHT shoulder (LEFT side of the image): his RIGHT hand holds the handle in front of his chest, the hammer head lies behind and above the shoulder. Calm, immovable, no crouch.",
+ ("slowly heaves the hammer off his right shoulder with his RIGHT arm and swings it up behind his helmet, leaning back; the planted shield does not move","smashes the hammer down FAST over the top of the shield toward the lower-right, his whole upper body bending forward over the shield","stays bent over the shield with the hammer head low at the lower-right, a heavy pause","slowly drags the hammer back up the same way and lays it on his right shoulder again, standing upright"),
+ "The shield stays planted in the same spot in every frame, his LEFT hand always on its top edge. Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit."),
 ("mage","法師",4,"front","green","sprite","he","the hooded mage",
  "a big dark-violet pointed hood; the face is completely black shadow with only two small glowing pale-yellow eyes; a long dark-violet robe with gold trim on the edges and cuffs, a short burgundy collar piece over the shoulders with a gold lower edge, a crimson inner robe visible at the open front, a small gold clasp at the neck, black gloves. Simple large shapes. No weapon, no staff.",
  "Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open.",
@@ -127,7 +127,7 @@ KEEP EXACTLY as in the FIRST image: the head size, the body height, the long leg
 
 NEW CHARACTER:{sheet} {look}
 
-NEW POSE: {pose} Viewpoint unchanged: {view}
+NEW POSE: {"" if v=='back' else "Do NOT reuse the legs, arms or crouch of the FIRST image; draw this new pose. "}{pose} Viewpoint unchanged: {view}
 
 REMOVE everything that belonged to the old character: {OLD[v]}.
 
