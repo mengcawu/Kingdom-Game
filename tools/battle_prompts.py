@@ -92,6 +92,19 @@ C = [
  "Upright and arrogant, feet slightly apart. A slim STRAIGHT sword with a silver cross-guard, brown grip and silver pommel in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back.",
  ("raises the sword slowly to a salute in front of his face, then draws it back","cuts FAST in one wide clean stroke toward the lower-right, his left hand still behind his back","holds the end pose, cape flaring, cold expression","lowers the sword back to the ready stance"),
  "Exactly one slim straight sword. Cold and controlled, only one arm attacks."),
+# 只會被攻擊的角色：只要站姿，不做影片（被打由程式做：紅色剪影＋後退）
+("king","艾德溫四世（國王）",5,"back","magenta","sheet","he","the old king",
+ "shoulder-length wavy white hair with a plain golden circlet around the head, a long white beard (from behind only its edge at the jaw may show). A big deep-green royal cloak covering the whole back down to the ankles, with a white fur band across the shoulders and a white fur hem at the bottom. Under it, visible at the right arm and below the cloak, a cream-white robe with wide sleeves and broad gold embroidered bands on cuff and hem. Brown leather shoes.",
+ "Old but dignified, standing guarded: body turned to the left like in the FIRST image, left foot half a step forward toward the LEFT edge, shoulders a little stooped. A golden sceptre staff as tall as his chin, topped with a golden lion head, in his RIGHT hand (RIGHT side of the image), held upright with its foot on the floor level. His left arm is hidden under the cloak.",
+ None,""),
+("ted","老德",5,"back","green","sheet","he","the old wandering merchant",
+ "a wide-brimmed dark-brown felt hat with a dark band and one small blue-grey feather on its LEFT side, short messy grey hair under it, short grey stubble (only its edge may show). A long worn slate-blue cloak with a folded-down hood, covering the back down to the calves, with a few brown dirt stains at the hem. One brown leather strap runs diagonally over the cloak from his RIGHT shoulder to a brown leather satchel at his LEFT hip. An ochre-brown sleeve shows at the right arm. Dark-brown trousers, brown boots with wide folded cuffs.",
+ "Wary, ready to back away: body turned to the left like in the FIRST image, knees slightly bent, left foot half a step forward toward the LEFT edge. A crooked wooden walking stick as tall as his shoulder in his RIGHT hand (RIGHT side of the image), held upright with its foot on the floor level. His left hand is hidden in front of his body. No weapon.",
+ None,""),
+("dora","朵拉",5,"back","green","sheet","she","the innkeeper, a sturdy middle-aged woman",
+ "brown hair in a messy round bun on top of the head with loose strands at the neck, a small wooden pencil behind her LEFT ear. A dark-red checked neckerchief lying as a triangle on the upper back. A cream-white blouse with sleeves rolled up to the elbows, a brown bodice laced up the back, a white apron tied at the back of the waist in a big bow with two hanging ends, a wide brick-red skirt to the calves, brown laced ankle boots.",
+ "Frightened but standing her ground: body turned to the left like in the FIRST image, left foot half a step forward toward the LEFT edge, shoulders raised. She holds a round wooden serving tray with both hands in front of her chest like a small shield; from behind only its edge is visible at the LEFT side of the body. No beer mugs, no weapon.",
+ None,""),
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
@@ -106,7 +119,7 @@ def still(c):
     else:
         view = f"seen from the FRONT, turned slightly toward the LOWER-RIGHT. {His} RIGHT hand is on the LEFT side of the image, {his} LEFT hand on the RIGHT side."
     sheet = f" Copy the face, hair and the COMPLETE outfit from the {'BACK view' if v=='back' else 'FRONT view'} of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. {"The sheet shows a flat, straight back view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. " if v=='back' else ""}Do not copy its pose, its white background or its drawing style." if ref == "sheet" else ""
-    build = {"heavy":" The armour makes the body wider, but NOT the head bigger.","brugg":" The body is wider and heavier, but the head stays the same size."}.get(i, " The body is slimmer and feminine, but the head size and body height stay the same." if p == "she" else "")
+    build = {"heavy":" The armour makes the body wider, but NOT the head bigger.","dora":" The body is sturdy and a little plump, but the head size and body height stay the same.","brugg":" The body is wider and heavier, but the head stays the same size."}.get(i, " The body is slimmer and feminine, but the head size and body height stay the same." if p == "she" else "")
     back = "Keep the flat pure green #00FF00 background." if bg == "green" else f"Change the background to completely flat {bn} {hx}."
     return f"""Edit the FIRST image: replace the character with {who}.
 
@@ -120,7 +133,7 @@ REMOVE everything that belonged to the old character: {OLD[v]}.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. {back} No ground, no shadow, no effects, no text.
 """
-OLD = {"back":"the brown hair, the navy vest, the blue cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard", "front":"the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe"}
+OLD = {"back":"the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard", "front":"the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe"}
 
 T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
 KIND = {"gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
@@ -155,17 +168,17 @@ def thumb(i, v):
 def main():
     os.makedirs(O+"ref", exist_ok=True)
     md = ["# 第 1～4 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）\n"]; cards = []
-    for ch in (1,2,3,4):
-        cards.append(f"<h2>第 {ch} 章</h2>")
+    for ch in (1,2,3,4,5):
+        T1 = f"第 {ch} 章" if ch<5 else "只會被攻擊的角色（只要站姿，不做影片）"; cards.append(f"<h2>{T1}</h2>")
         for c in [c for c in C if c[2]==ch]:
             r1 = "base_back.png" if c[3]=="back" else "bandit_still.png"
             r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
             done = c[0] in DONE
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
-            s,v = still(c), video(c)
-            md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
+            s,v = still(c), (video(c) if c[10] else None)
+            md += [f"\n## {T1}｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n" if v else ""]
             def box(t, txt): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=7>{html.escape(txt)}</textarea></div>"
-            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p>{"" if done else f"<p>參考圖：① {r1}{r2t}</p>"}<p>存檔名：{c[0]}_still.png、{c[0]}_atk.mp4</p></div></header>{"<p>站姿已完成（你的 FLOW 圖）："+c[0]+"_still.png，直接做影片。</p>" if done else box('1. 站姿（FLOW 編輯圖片，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v)}</section>")
+            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p>{"" if done else f"<p>參考圖：① {r1}{r2t}</p>"}<p>存檔名：{c[0]}_still.png{f'、{c[0]}_atk.mp4' if v else ''}</p></div></header>{"<p>站姿已完成（你的 FLOW 圖）："+c[0]+"_still.png，直接做影片。</p>" if done else box('1. 站姿（FLOW 編輯圖片，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v) if v else ''}</section>")
     open(O+"PROMPTS.md","w").write("\n".join(md))
     page = """<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰鬥圖提示詞 第1-4章</title><style>
 :root{color-scheme:light dark}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;background:light-dark(#f6f3ec,#1b1917);color:light-dark(#26211b,#ece6da)}
@@ -176,5 +189,5 @@ textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;b
 <h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先在 FLOW 用「編輯圖片」換角色，再把結果當第一格放進 MUSE。第一張參考圖是<b>底圖</b>，順序不能對調。正面角色底圖是 bandit_still.png，背面角色底圖是 base_back.png。山賊站姿已完成，直接做影片；洛恩全部完成，不在清單內。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
-    print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))
+    print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C if c[10]))
 main()
