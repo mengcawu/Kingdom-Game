@@ -52,7 +52,7 @@ func _run() -> void:
 	var used: Rect2i = lorn.sprite.sprite_frames.get_frame_texture("down", 0).get_image().get_used_rect()
 	var foot: float = (used.end.y + lorn.sprite.offset.y) / float(map.TILE)
 	check(foot > 0.70 and foot < 0.80, "腳踩在格子約 3/4 高處（%.2f）" % foot)
-	var ids := ["lorn", "neo", "gray", "nicole", "chip", "serene", "vera", "brugg", "lucian", "duke", "king", "masked", "dora", "ted", "bandit", "archer", "guard", "knight", "merc", "heavy"]
+	var ids := ["lorn", "neo", "gray", "nicole", "chip", "serene", "vera", "brugg", "lucian", "duke", "king", "masked", "dora", "ted", "bandit", "archer", "guard", "knight", "merc", "heavy", "mage", "monk", "bowman"]
 	for id in ids:
 		var good := true
 		for dir in ["front", "side", "back", "right"]:
