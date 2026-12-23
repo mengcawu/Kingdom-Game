@@ -18,7 +18,7 @@ C = [
  ("lifts the broadsword slowly high above his right shoulder, the shield staying in front, his weight sinking","chops the sword down hard and FAST toward the lower-left","stays low with the blade down, heavy and still","raises the sword back to the ready position"),
  "Exactly one sword and one shield; the shield never leaves his left arm. Heavy armour, slow wind-up, hard hit."),
 ("bandit","山賊",1,"front","green","sprite","he","the mountain bandit",
- "messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, dark-brown shoes. An ordinary rough man, lean, not a giant.",
+ "messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, dark-brown shoes. Very baggy trousers tucked into cloth-wrapped shins, the vest thick and hanging loose, a broad chest. A rough, dangerous man in his thirties, not a boy.",
  "Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him.",
  ("pulls the axe up and back behind his head","chops the axe down FAST toward the lower-right","holds the bent-over end pose","straightens up and returns to the ready stance"),
  "Exactly one small axe, always in his right hand."),
@@ -112,7 +112,7 @@ LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LE
       f"from the SECOND image, a tiny chibi map sprite. Use it ONLY for the clothes, colours and equipment. Redraw {him} with NORMAL adult proportions; do NOT copy the big head or the short legs")
     return f"""Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: {who}.
 
-STYLE from the FIRST image: copy its drawing style, line thickness, level of detail, shading and body proportions exactly. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
+STYLE from the FIRST image: copy its line thickness, camera angle and body proportions. Do NOT copy that person's face, hair, clothes, cape or sword. Do NOT copy how large he is in the frame, or his background colour.
 
 DESIGN {design}:
 {look}
@@ -121,7 +121,13 @@ DESIGN {design}:
 
 POSE, a ready stance just before an attack: {pose}
 
-About 6 heads tall, NOT chibi. Clean dark outlines, hard-edged cel shading in 2-3 flat tones, limited palette, crisp edges, no blur, no soft gradients.
+LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
+- Bulky, heavy silhouette, about 6 heads tall, NOT chibi: broad shoulders, thick forearms, big hands, the head a little small and slightly lowered.
+- Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
+- Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
+- Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
+- Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
+- Thin solid black outlines around every big shape.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
 - {His} full height from head to soles is about {h}% of the image height. Feet near the bottom edge, both feet fully visible.
