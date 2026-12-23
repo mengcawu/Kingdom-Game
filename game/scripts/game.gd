@@ -43,7 +43,7 @@ func _ready() -> void:
 	get_window().size_changed.connect(_fit)
 	_fit()
 	var keys := {
-		"ok": [KEY_ENTER, KEY_SPACE, KEY_Z, KEY_KP_ENTER], "back": [KEY_ESCAPE, KEY_X, KEY_BACKSPACE],
+		"ok": [KEY_ENTER, KEY_SPACE, KEY_Z, KEY_KP_ENTER], "back": [KEY_ESCAPE, KEY_X, KEY_BACKSPACE, KEY_TAB],
 		"left": [KEY_LEFT, KEY_A], "right": [KEY_RIGHT, KEY_D], "up": [KEY_UP, KEY_W], "down": [KEY_DOWN, KEY_S]}
 	var pad := {"ok": JOY_BUTTON_A, "back": JOY_BUTTON_B, "left": JOY_BUTTON_DPAD_LEFT, "right": JOY_BUTTON_DPAD_RIGHT, "up": JOY_BUTTON_DPAD_UP, "down": JOY_BUTTON_DPAD_DOWN}
 	for a in keys:
@@ -147,11 +147,21 @@ var _tex := {}
 ## 圖要留在快取裡：在 _draw 裡臨時 load 的圖用完就被釋放，會畫成白塊
 func tex(p: String) -> Texture2D:
 	if not _tex.has(p):
-		_tex[p] = load("res://assets/%s.png" % p)
+		var f := "res://assets/%s.png" % p
+		_tex[p] = load(f if ResourceLoader.exists(f) else "res://assets/%s.webp" % p)
 	return _tex[p]
 
 
 # ---- 繪圖輔助 ----
+## 高清圖專用的子節點（平滑縮放）；像素圖一律維持最近鄰
+func hd_layer(parent: Node, paint: Callable) -> Node2D:
+	var n := Node2D.new()
+	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	parent.add_child(n)
+	n.draw.connect(paint.bind(n))
+	return n
+
+
 func panel(c: CanvasItem, r: Rect2, fill := INK) -> void:
 	c.draw_rect(r, Color8(8, 7, 10))
 	c.draw_rect(r.grow(-1), BRONZE)
@@ -173,9 +183,9 @@ func width(s: String, size := 11) -> float:
 	return (f16 if size == 16 else f11).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
 
-func bar(c: CanvasItem, r: Rect2, v: float, m: float) -> void:
+func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 18)) -> void:
 	c.draw_rect(r.grow(1), Color8(8, 7, 10))
-	c.draw_rect(r, Color8(110, 20, 18))
+	c.draw_rect(r, empty)
 	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), r.size.y)), Color8(238, 186, 62))
 	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), 1)), Color8(255, 228, 140))
 

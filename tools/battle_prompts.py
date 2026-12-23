@@ -114,7 +114,7 @@ C = [
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
-DONE = {c[0] for c in C} - {"guard", "duke", "ted"}  # 使用者已定案的站姿
+DONE = {c[0] for c in C} - {"duke", "ted"}  # 使用者已定案的站姿
 
 # 全部用「編輯底圖」，不從零生成：底圖已有正確比例與畫風。規則見 docs/handoff/BATTLE_ART_RULES.md
 def still(c):

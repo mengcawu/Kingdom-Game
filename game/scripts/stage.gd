@@ -22,6 +22,7 @@ var hud := Hud.new()
 var dlg := Dialog.new()
 var battle := Battle.new()
 var cam := Vector2.ZERO
+var _pan: Tween
 var follow: Node2D = null
 var cursor := Vector2i.ZERO
 var show_cursor := false
@@ -49,7 +50,11 @@ func _ready() -> void:
 		l.add_child(d[0])
 	hud.stage = self
 	add_child(battle)
-	G.drag_cb = func(rel: Vector2): if free_cam: cam = _clamp(cam - rel)
+	G.drag_cb = func(rel: Vector2):
+		if free_cam:
+			if _pan:
+				_pan.kill()
+			cam = _clamp(cam - rel)
 
 
 func _notification(what: int) -> void:
@@ -152,7 +157,10 @@ func pan_to(c: Vector2i, force := false) -> void:
 	if G.turbo or not force and Rect2(120, 80, 400, 190).has_point(p):
 		return
 	var to := center_of(c)
+	if _pan:
+		_pan.kill()
 	var tw := create_tween()
+	_pan = tw
 	tw.tween_property(self, "cam", to, clampf(cam.distance_to(to) / 900.0, 0.12, 0.7)).set_trans(Tween.TRANS_SINE)
 	await tw.finished
 
@@ -206,6 +214,12 @@ func _draw_marks() -> void:
 # ---- 尋路 ----
 ## 回傳 {格子: 前一格}；可穿過自己人，不能停在別人身上
 func reach(u) -> Dictionary:
+	var r := _reach(u, true)
+	r.merge(_reach(u, false), true)  # 繞得過去就繞，不從同伴身上穿過
+	return r
+
+
+func _reach(u, through: bool) -> Dictionary:
 	var best := {u.cell: 0}
 	var prev := {u.cell: u.cell}
 	var occ := {}
@@ -223,7 +237,7 @@ func reach(u) -> Dictionary:
 				if not inside(n):
 					continue
 				var k := DB.cost(rows[n.y][n.x], u.horse)
-				if k < 0 or d + k > u.mv or occ.has(n) and occ[n].side != u.side:
+				if k < 0 or d + k > u.mv or occ.has(n) and (not through or occ[n].side != u.side):
 					continue
 				if not best.has(n) or d + k < best[n]:
 					best[n] = d + k
@@ -374,6 +388,7 @@ func _player() -> void:
 	while result == "" and not ready_units().is_empty():
 		hud.hint = chapter.hint(null) if turn <= 2 else ""
 		free_cam = true
+		show_cursor = true  # 劇情對話會把選取框關掉，每次都要打開
 		var e: Dictionary = await G.inp
 		_nav(e)
 		if e.k == "ok":
@@ -383,7 +398,10 @@ func _player() -> void:
 			if u and u.side == 0 and not u.acted:
 				G.sfx("ok")
 				await _command(u)
-			elif u and u.side == 1:
+			elif u and u.side == 0:
+				G.sfx("ok")
+				await hud.status(u, side(0))
+			elif u:
 				G.sfx("cursor")
 				await _inspect(u)
 			else:
@@ -391,17 +409,24 @@ func _player() -> void:
 				if await _system():
 					break
 		elif e.k == "back":  # 跳到下一位還沒行動的同伴
-			var r := ready_units()
-			var i := 0
-			for k in r.size():
-				if r[k].cell == cursor:
-					i = k + 1
-			cursor = r[i % r.size()].cell
 			G.sfx("cursor")
-			await pan_to(cursor)
+			_next()
 	free_cam = false
 	show_cursor = false
 	hud.hint = ""
+
+
+## 選取框跳到下一位還沒行動的同伴（從目前這位往後輪）
+func _next(from = null) -> void:
+	var al := side(0)
+	var i := al.find(from if from else unit_at(cursor))
+	for k in al.size():
+		var u = al[(i + 1 + k + al.size()) % al.size()]
+		if not u.acted:
+			mouse = Vector2(-1, -1)  # 滑鼠沒動之前不要貼邊捲動、也不要把選取框拉回去
+			cursor = u.cell
+			pan_to(cursor)  # 不等鏡頭：連按 Esc 才不會漏掉
+			return
 
 
 func _nav(e: Dictionary) -> void:
@@ -428,6 +453,9 @@ func _inspect(u) -> void:
 		var e: Dictionary = await G.inp
 		_nav(e)
 		if e.k in ["ok", "back"]:
+			if e.k == "ok" and (cell_at(e.pos) if e.mouse else cursor) == u.cell:  # 再點一次：看狀態
+				G.sfx("ok")
+				await hud.status(u, side(1))
 			break
 	range_cells = {}
 	hit_cells = {}
@@ -448,6 +476,7 @@ func _command(u) -> void:
 				hit_cells[o.cell] = true
 		hud.hint = chapter.hint(u) if turn <= 2 else ""
 		var to := Vector2i(-1, -1)
+		var skip := false
 		while true:
 			var e: Dictionary = await G.inp
 			_nav(e)
@@ -458,9 +487,14 @@ func _command(u) -> void:
 					to = cursor
 				break
 			if e.k == "back":
+				skip = true
 				break
 		range_cells = {}
 		hit_cells = {}
+		if skip:  # Esc／右鍵：直接換下一位
+			G.sfx("cursor")
+			_next(u)
+			return
 		if to.x < 0:
 			G.sfx("cancel")
 			cursor = u.cell
@@ -478,6 +512,7 @@ func _command(u) -> void:
 		if await _action(u):
 			u.acted = true
 			await _open_chest(u)
+			_next(u)
 			return
 		u.place_at(home)  # 取消：回到出發點重選
 		cursor = home
@@ -493,7 +528,7 @@ func _action(u) -> bool:
 		var foes := targets(u)
 		hud.hint = "選擇指令。按右鍵、Esc 或點選單外面可以取消移動" if turn <= 2 else ""
 		var m: int = await hud.cross(screen(u.cell), [
-			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "skill", "s": "特技", "on": false},
+			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "skill", "s": "狀態", "on": true},
 			{"ic": "item", "s": "道具", "on": not u.items.is_empty()}, {"ic": "wait", "s": "待機", "on": true}], 3 if foes.is_empty() else 0)
 		match m:
 			-1:
@@ -503,6 +538,8 @@ func _action(u) -> bool:
 				if t:
 					await attack(u, t)
 					return true
+			1:
+				await hud.status(u, [u])
 			2:
 				var k: int = await hud.choose(u.items)
 				if k >= 0:

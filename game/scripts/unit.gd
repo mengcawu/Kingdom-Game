@@ -2,6 +2,7 @@ extends Node2D
 ## 地圖單位：四方向踏步圖（每方向 4 格）與戰鬥數值。待機也原地踏步，全體共用同一個時鐘。
 
 const DIRS := {"down": "front", "up": "back", "left": "side", "right": "right"}
+# 著色器裡 COLOR 進來時已經乘過貼圖，不可以再乘一次（會整個變暗）；0.9 是統一微調亮
 const IDLE_BEAT := 0.28
 const WALK_BEAT := 0.15
 const STEP := 0.30  # 每走一格的秒數
@@ -56,8 +57,8 @@ func _ready() -> void:
 	if _mat == null:
 		_mat = Shader.new()
 		_mat.code = "shader_type canvas_item; uniform float grey=0.0; uniform vec4 flash:source_color=vec4(1.0,1.0,1.0,0.0); uniform float cut=0.0;
-void fragment(){ vec4 c=texture(TEXTURE,UV); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
-ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%16)/16.0; if(th<cut) c.a=0.0; COLOR=c*COLOR; }"
+void fragment(){ vec4 c=COLOR; c.rgb=pow(c.rgb,vec3(0.9)); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
+ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%16)/16.0; if(th<cut) c.a=0.0; COLOR=c; }"
 	sprite.material = ShaderMaterial.new()
 	sprite.material.shader = _mat
 	sprite.centered = false

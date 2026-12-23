@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## 戰鬥畫面：依 assets/battle/battle.json 的關鍵格與時間表演出一個回合。流程與 tools/battle_sim.py 相同。
+## 圖檔是高清：人物存 3 倍、底圖與影子存 2 倍，座標一律用 640×360。
 
 const LIGHT := Color8(255, 251, 224)
 const AMBER := Color8(244, 176, 56)
@@ -31,11 +32,14 @@ func _ready() -> void:
 	if info.is_empty():
 		info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/battle.json"))
 	back.centered = false
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(back)
 	var code := Shader.new()
 	code.code = "shader_type canvas_item; uniform bool red=false; void fragment(){ vec4 c=texture(TEXTURE,UV); if(red) c.rgb=vec3(0.667,0.055,0.04); COLOR=c; }"
 	for k in [1, 0]:
 		sh[k] = Sprite2D.new()
+		sh[k].texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		sh[k].scale = Vector2(0.5, 0.5)
 		sh[k].texture = G.tex("ui/shadow_%s" % ["ally", "enemy"][k])
 		add_child(sh[k])
 	add_child(pan)
@@ -43,6 +47,8 @@ func _ready() -> void:
 	for k in [1, 0]:
 		spr[k] = Sprite2D.new()
 		spr[k].centered = false
+		spr[k].texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		spr[k].scale = Vector2.ONE / 3
 		spr[k].material = ShaderMaterial.new()
 		spr[k].material.shader = code
 		add_child(spr[k])
@@ -70,6 +76,7 @@ func _show(s: Dictionary) -> void:
 	cur = s
 	var solo = s.get("only", -1)
 	back.region_enabled = s.has("blur")
+	back.scale = Vector2.ONE if s.has("blur") else Vector2(0.5, 0.5)
 	if s.has("blur"):
 		back.texture = G.tex("battle_bg/%s_blur" % bg)
 		back.region_rect = Rect2(s.blur, 0, 640, 360)
@@ -126,7 +133,7 @@ func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
 		var j: Dictionary = info[u.id]
 		var fr: Array = []
 		var i := 0
-		while ResourceLoader.exists("res://assets/battle/%s/%d.png" % [u.id, i]):
+		while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.id, i]):
 			fr.append(G.tex("battle/%s/%d" % [u.id, i]))
 			i += 1
 		who[k] = {"name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": [ALLY_POS, ENEMY_POS][k] - Vector2(j.foot[0], j.foot[1])}

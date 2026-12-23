@@ -1,19 +1,27 @@
-"""遊戲畫面用的雜項素材。用法：stage_assets.py 圖示資料夾 標題字型.ttc 標題
-battle_bg/<場景>_{base,ped,blur}.png：戰鬥底圖、加上我方圓台、弓箭橫移鏡頭用的拉線背景。
+"""遊戲畫面用的雜項素材。用法：stage_assets.py [圖示資料夾 標題字型.ttc 標題]，不給參數只做戰鬥底圖
+battle_bg/<場景>_{base,ped,blur}.webp：戰鬥底圖、加上我方圓台、弓箭橫移鏡頭用的拉線背景。
 ui/：影子、指令圖示、營火四格、標題字。"""
 import sys, os, glob, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../game/assets/"); U = G + "ui/"; os.makedirs(U, exist_ok=True)
-for n in ("field", "forest", "city", "fort"):
-    src = Image.open(G + f"battle_bg/{n}.png").convert("RGB"); b = Image.new("RGB", (640, 360), (8, 7, 10)); b.paste(src.crop((0, 0, 640, 250)), (0, 50))
-    b.quantize(256, dither=0).save(G + f"battle_bg/{n}_base.png")
-    p = b.copy(); q = Image.new("L", (300, 64), 0); ImageDraw.Draw(q).ellipse((0, 0, 299, 63), fill=255)
-    ImageDraw.Draw(p).ellipse((326, 302, 626, 366), fill=(44, 46, 24)); p.paste(src.crop((180, 180, 480, 244)), (326, 290), q); p.quantize(256, dither=0).save(G + f"battle_bg/{n}_ped.png")
-    a = np.asarray(b); W = np.concatenate([a, a[:, ::-1], a], 1)
-    Image.fromarray(W).resize((80, 360), Image.BOX).resize((1920, 360), Image.BILINEAR).quantize(64, dither=0).save(G + f"battle_bg/{n}_blur.png")
+K = 2  # 戰鬥底圖存 2 倍（原圖寬 1104，再大沒有意義）
+for n, i in (("field", 10), ("forest", 1), ("city", 9), ("fort", 8)):
+    # 色調沿用 640×260 的 <場景>.png：每張求一組線性轉換，套回高清原圖
+    ref = np.asarray(Image.open(G + f"battle_bg/{n}.png").convert("RGB").resize((64, 26))).reshape(-1, 3).astype(float)
+    hi = Image.open(G + f"battle_bg/source/battleback{i}.png").convert("RGB"); lo = np.asarray(hi.resize((640, 360)).crop((0, 40, 640, 300)).resize((64, 26))).reshape(-1, 3)
+    M = np.linalg.lstsq(np.c_[lo, np.ones(len(lo))], ref, rcond=None)[0]; h = np.asarray(hi.resize((640 * K, 360 * K), Image.LANCZOS)).astype(float)
+    src = Image.fromarray(np.clip(np.dstack([h, np.ones(h.shape[:2])]) @ M, 0, 255).astype("uint8")).crop((0, 40 * K, 640 * K, 300 * K))
+    b = Image.new("RGB", (640 * K, 360 * K), (8, 7, 10)); b.paste(src.crop((0, 0, 640 * K, 250 * K)), (0, 50 * K)); b.save(G + f"battle_bg/{n}_base.webp", quality=92)
+    def el(w, h):
+        q = Image.new("L", (w * 4, h * 4), 0); ImageDraw.Draw(q).ellipse((0, 0, w * 4 - 1, h * 4 - 1), fill=255); return q.resize((w, h), Image.LANCZOS)
+    p = b.copy(); q = el(300 * K, 64 * K); p.paste((44, 46, 24), (326 * K, 302 * K), q); p.paste(src.crop((180 * K, 180 * K, 480 * K, 244 * K)), (326 * K, 290 * K), q); p.save(G + f"battle_bg/{n}_ped.webp", quality=92)
+    a = np.asarray(b.resize((640, 360), Image.LANCZOS)); W = np.concatenate([a, a[:, ::-1], a], 1)
+    Image.fromarray(W).resize((80, 360), Image.BOX).resize((1920, 360), Image.BILINEAR).save(G + f"battle_bg/{n}_blur.webp", quality=90)
 for n, rx, ry in (("shadow_ally", 112, 15), ("shadow_enemy", 98, 13)):
-    y, x = np.mgrid[-ry:ry, -rx:rx]; m = ((x / rx) ** 2 + (y / ry) ** 2 < 1) & ((x + y) % 2 == 0); o = np.zeros((*m.shape, 4), "uint8"); o[m] = (30, 28, 26, 255); Image.fromarray(o).save(U + n + ".png")
+    y, x = np.mgrid[-ry * K:ry * K, -rx * K:rx * K] / K; d = np.sqrt((x / rx) ** 2 + (y / ry) ** 2); o = np.zeros((*d.shape, 4), "uint8"); o[..., :3] = (18, 18, 16); o[..., 3] = np.clip((1 - d) * 2.4, 0, 1) * 150
+    Image.fromarray(o).save(U + n + ".png")
+if len(sys.argv) < 4: sys.exit()
 IC = dict(atk="W_Sword006", skill="W_Book02", item="P_Red01", wait="S_Wind07", end="I_Clock", goal="I_Map", save="W_Book06", config="I_Key03", potion="P_Red01", chest="I_Chest01", chest_open="I_Chest02",
           sword="W_Sword003", lance="W_Spear004", greatsword="W_Sword012", axe="W_Axe001", bow="W_Bow02", bigaxe="W_Axe014", shield="E_Wood03", boot="A_Shoes01", heart="S_Holy01")
 for k, v in IC.items():

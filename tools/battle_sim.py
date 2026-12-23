@@ -7,9 +7,10 @@ NAME=dict(lorn='洛恩',gray='葛雷',nicole='妮可',chip='奇普',vera_back='�
 ALLY={'lorn','gray','nicole','chip','vera_back','serene','neo','king','dora'}
 def bgd(n):
     b=Image.open(G+f'battle_bg/{n}.png').convert('RGB');c=Image.new('RGB',(640,360),(8,7,10));c.paste(b.crop((0,0,640,250)),(0,50));return b,c
+def small(f): im=Image.open(f).convert("RGBA");return im.resize((round(im.width/3),round(im.height/3)),Image.LANCZOS)
 class U:
     def __init__(s,n):
-        s.n=n;s.f=[Image.open(f'{G}battle/{n}/{i}.png') for i in range(len(glob.glob(f'{G}battle/{n}/*.png')))];s.al=n in ALLY
+        s.n=n;s.f=[small(f'{G}battle/{n}/{i}.webp') for i in range(len(glob.glob(f'{G}battle/{n}/*.webp')))];s.al=n in ALLY
         s.x,s.y=(478,345) if s.al else (142,292);s.x-=J[n]['foot'][0];s.y-=J[n]['foot'][1]
     def pt(s,p): return (s.x+p[0],s.y+p[1])
 def shadow(c,cx,cy,rx,ry):

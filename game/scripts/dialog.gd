@@ -9,6 +9,7 @@ var body: PackedStringArray = []
 var shown := 0.0
 var total := 0
 var por: Texture2D
+var _pic: Node2D
 var phase := 0  # 0 關 1 展開中 2 顯示中 3 字卡
 var skip := false  # 本段劇情略過
 var top := false
@@ -21,6 +22,16 @@ var black := 0.0  # 整個畫面的黑幕
 var skippable := false
 
 
+func _ready() -> void:
+	_pic = G.hd_layer(self, func(c):
+		if phase == 2 and por:
+			c.draw_texture_rect(por, Rect2(_por_pos(), Vector2(96, 96)), false))
+
+
+func _por_pos() -> Vector2:
+	return win.position + Vector2(10, 4 if top else -4)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if phase == 2 and shown < total:
@@ -29,6 +40,7 @@ func _process(delta: float) -> void:
 			_tick = int(shown / 2)
 			G.sfx("text")
 	queue_redraw()
+	_pic.queue_redraw()
 
 
 func _wrap(s: String, cols: int) -> PackedStringArray:
@@ -48,8 +60,7 @@ func _wrap(s: String, cols: int) -> PackedStringArray:
 func say(who: String, s: String, label: String, origin := Vector2(-1, -1)) -> void:
 	if skip or G.turbo:
 		return
-	var path := "res://assets/portraits/%s.png" % who
-	por = load(path) if ResourceLoader.exists(path) else null
+	por = G.tex("portraits/" + who) if ResourceLoader.exists("res://assets/portraits/%s.webp" % who) else null
 	name_s = label
 	body = _wrap(s, 28 if por else 34)
 	total = s.replace("\n", "").length()
@@ -135,9 +146,7 @@ func _draw() -> void:
 		return
 	var x := win.position.x + 16
 	if por:
-		var p := win.position + Vector2(10, -4 if not top else 4)
-		G.panel(self, Rect2(p - Vector2(3, 3), Vector2(102, 102)))
-		draw_texture(por, p)
+		G.panel(self, Rect2(_por_pos() - Vector2(3, 3), Vector2(102, 102)))
 		x += 112
 	if name_s != "":
 		var w := G.width(name_s, 16) + 20

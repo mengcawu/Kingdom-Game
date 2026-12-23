@@ -4,7 +4,7 @@ class_name DB
 # hit=武器命中 rng=攻擊距離 grow=每級成長 [HP,AP,DP,DX]
 const CHAR := {
 	"lorn": {"name": "洛恩", "cls": "劍士", "wpn": "父親的長劍", "ic": "sword", "hp": 50, "ap": 26, "dp": 13, "dx": 8, "mv": 5, "hit": 95, "rng": [1, 1], "grow": [7, 4, 2, 1], "lv": 2},
-	"neo": {"name": "尼奧", "cls": "騎兵", "wpn": "騎槍", "ic": "lance", "hp": 42, "ap": 26, "dp": 10, "dx": 10, "mv": 7, "hit": 88, "rng": [1, 1], "grow": [6, 4, 2, 2], "lv": 2, "horse": true},
+	"neo": {"name": "尼奧", "cls": "騎兵", "wpn": "騎槍", "ic": "lance", "hp": 42, "ap": 26, "dp": 10, "dx": 10, "mv": 7, "hit": 88, "rng": [1, 2], "grow": [6, 4, 2, 2], "lv": 2, "horse": true},
 	"gray": {"name": "葛雷", "cls": "重甲騎士", "wpn": "重劍", "ic": "greatsword", "hp": 62, "ap": 29, "dp": 18, "dx": 3, "mv": 4, "hit": 90, "rng": [1, 1], "grow": [8, 3, 3, 1], "lv": 5},
 	"bandit": {"name": "山賊", "cls": "斧兵", "wpn": "手斧", "ic": "axe", "hp": 30, "ap": 20, "dp": 8, "dx": 4, "mv": 4, "hit": 88, "rng": [1, 1], "grow": [6, 3, 2, 1], "lv": 1},
 	"archer": {"name": "山賊弓手", "cls": "弓手", "wpn": "短弓", "ic": "bow", "hp": 24, "ap": 20, "dp": 5, "dx": 6, "mv": 4, "hit": 88, "rng": [2, 3], "grow": [5, 3, 1, 1], "lv": 1},

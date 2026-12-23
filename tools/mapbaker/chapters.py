@@ -13,8 +13,15 @@ from bake import Baker, RAMP, T, hexs, ramp
 
 RAMP["stone"] = hexs("25242a 3a3a42 52525a 6b6a70 858388 a19e9f bebab6")
 RAMP["cobble"] = hexs("2b2724 433d38 5a524b 70675d 877c70 a09586 b8ad9c")
-RAMP["roofb"] = hexs("171c2c 25304a 344565 465b80 5f7699 8094ad")
-RAMP["roofg"] = hexs("1d2215 313a20 47522c 5f6b3a 7b8650 9aa36c")
+RAMP["roof"] = hexs("3a120c 6a2214 943620 b64e2c cf6c40 e6966a")
+RAMP["roofb"] = hexs("131c40 20336c 2f4a92 4365b4 6386cc 93afe2")
+RAMP["roofg"] = hexs("182612 2a401c 406028 587e38 789c50 a2bc78")
+RAMP["thatch"] = hexs("3a2812 64481f 8c6a34 ae8c4c ccae6e e6d09a")
+RAMP["plaster"] = hexs("4a3622 7c5f3e a5835a c4a276 d8bc90 ead6ae")
+RAMP["plinth"] = hexs("1c2224 2f3a3c 47565a 647478")
+RAMP["canvasb"] = hexs("1c2848 2f4478 4a66a4 6c8ac4 98b0dc")
+RAMP["canvasr"] = hexs("3a1210 662420 923a2e b45a44 d08a6c")
+RAMP["canvasw"] = hexs("4c4a4c 7c7a78 aca89e d2ccba f0ead6")
 RAMP["cloth"] = hexs("3b1014 641a1c 922a26 b8443a d0705a e2a184")
 RAMP["gold"] = hexs("3a2410 6b4716 9c6c1e c4952f e0bd58 f2dd94")
 RAMP["fire"] = hexs("7a1c08 b83c0c e4701a f6a52c fbd45c fff3b4")
@@ -39,7 +46,7 @@ def art(w, text):
 
 # 建築：(種類, 左上格 x, y, 寬, 屋頂色)。house 高 3 格、manor 與 temple 高 4 格、shed 寬 2 高 2
 MAPS = {
-    "ch1": dict(seed=11, build=[("shed", 21, 3, 2, "wood")], rows=art(26, """
+    "ch1": dict(seed=11, tent="canvasr", build=[("shed", 21, 3, 2, "wood")], rows=art(26, """
 PPpPu....RRRRRRRR...oPuPPP
 PuP...f..RRRRRRRR.....oPPP
 Pp.......RRRRRR...iiii.pPP
@@ -275,88 +282,172 @@ class CBaker(Baker):
         v = .70 - y * .30 / max(h, 1) - r * .045 + (n - .5) * .24
         return .10 if r == 5 else v - .22 if q == 0 else v
 
-    def gable(self, cx, by, w, wh, rise, name, door, star=False):
-        """正面山牆：五邊形灰泥牆、兩側斜屋簷、木骨架。"""
-        half = w // 2; top = by - wh - rise
-        for y in range(top - 7, by + 1):
-            k = (y - top) / rise
-            lim = half if y >= by - wh else k * half
-            for x in range(-half - 6, half + 7):
-                ax = abs(x)
-                if y < by - wh + 6 and lim - 1 <= ax <= lim + 6 and (y >= by - wh or ax <= lim + 6):
-                    if y > by - wh + 3 and ax < half: continue
-                    self.put(cx + x, y, RAMP[name][int(np.clip((4 if x < 0 else 2) + (y % 5 == 0) * -1 - (ax > lim + 4) * 2, 0, 5))]); continue
-                if ax < lim and y >= top:
-                    v = .80 - max(0, 1 - (y - (by - wh)) / 10) * .12 - (x + half) / w * .16 + (self.px[y % self.h, (cx + x) % self.w] - .5) * .10
-                    if ax < 2 and y < by - wh: self.put(cx + x, y, RAMP["wood"][2]); continue
-                    if y in (by - wh, by - wh + 1) or ax > lim - 4 and y >= by - wh: self.put(cx + x, y, RAMP["wood"][3 if x < 0 else 2]); continue
-                    if y > by - 7: self.put(cx + x, y, RAMP["stone"][4 - (y - by + 7) // 3 - ((x + y // 4 * 5) % 9 == 0)]); continue
-                    self.put(cx + x, y, RAMP["wall"][int(np.clip(round(v * 4), 0, 4))])
-        ry = by - wh - rise // 3 + (4 if not star else 0)
-        R = 7 if star else 5
-        for j in range(-R, R + 1):  # 彩繪圓窗
-            for i in range(-R, R + 1):
-                d = i * i + j * j
-                if d <= R * R:
-                    self.put(cx + i, ry + j, self.INK if d > (R - 1.6) ** 2 else RAMP[("cloth", "gold", "water", "leaf")[(i > 0) + 2 * (j > 0)]][4 if (i + j) % 3 else 5])
-        if door:  # 拱門
-            H = 46
-            for y in range(by - H, by + 1):
-                hw = 13 if y > by - H + 11 else int(13 * np.sqrt(max(0, 1 - ((by - H + 11 - y) / 11.5) ** 2)))
-                for x in range(-hw - 2, hw + 3):
-                    self.put(cx + x, y, RAMP["stone"][4 if x < 0 else 3] if abs(x) > hw else RAMP["wood"][0 if abs(x) < 1 or y < by - H + 3 else 2 if x % 5 else 1])
-            self.put(cx + 3, by - 18, RAMP["gold"][4]); self.put(cx - 3, by - 18, RAMP["gold"][4])
-        else:
-            for y in range(24):
-                for x in range(-9, 10):
-                    e = abs(x) > 7 or y < 2 or y > 21 or x == 0 or y == 11
-                    self.put(cx + x, by - 38 + y, RAMP["wood"][1] if e else RAMP["water"][4 - y // 8])
-            for x in range(-11, 12):  # 窗下花台
-                self.put(cx + x, by - 13, RAMP["wood"][3]); self.put(cx + x, by - 12, RAMP["wood"][1])
-                if x % 3 == 0: self.put(cx + x, by - 15, RAMP["cloth"][4]); self.put(cx + x, by - 14, RAMP["leaf"][4])
+    # ---- 房屋：正面斜頂翼樓＋大片瓦頂。翼樓屋頂左亮右暗、牆面素淨、屋頂飽和 ----
+    def dot(self, x, y, name, v):
+        r = RAMP[name]; self.put(x, y, r[int(np.clip(round(v * (len(r) - 1)), 0, len(r) - 1))])
+
+    def shingle(self, u, d, v):
+        """瓦片：u 沿簷方向，d 往屋脊方向的距離。每排 5px、每片 6px，隔排錯開。"""
+        row, r = d // 5, d % 5; q = (u + (row % 2) * 3) % 6; n = ((u + (row % 2) * 3) // 6 * 37 + row * 91) % 17 / 17
+        return v + (n - .5) * .10 + (.09 if r == 4 else -.17 if r == 0 else 0) - (.08 if q == 0 else 0)
+
+    def slab(self, x0, x1, y0, y1, name):
+        """主屋頂：正面看到的整片瓦，上緣亮脊、下緣暗簷。"""
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                v = self.shingle(x - x0, y1 - y, .70 - (y - y0) / (y1 - y0) * .16)
+                if y < y0 + 3: v = .98 - (y - y0) * .12
+                if y >= y1 - 2: v = .06
+                if x < x0 + 2: v += .14
+                if x >= x1 - 3: v -= .28
+                self.dot(x, y, name, v)
+
+    def wall(self, x0, x1, y0, y1, wood=False):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                v = .78 - (x - x0) / (x1 - x0) * .14 - max(0, 1 - (y - y0) / 9) * .42 + (self.px[y % self.h, x % self.w] - .5) * .07
+                if x == x0: v += .10
+                if x >= x1 - 2: v -= .22
+                if wood: self.dot(x, y, "thatch", v - .12 - ((x - x0) % 5 == 0) * .3 - ((x * 3 + y) % 23 == 0) * .12); continue
+                if y >= y1 - 7: self.dot(x, y, "plinth", .85 - (y - y1 + 7) * .10 - ((x + (y - y1 + 7) // 4 * 5) % 10 == 0) * .3)
+                else: self.dot(x, y, "plaster", v)
+
+    def arch(self, cx, by, w, h, door=False):
+        """拱門：木框，內部全黑；door=True 是關著的木門。"""
+        hw = w // 2; R = hw + 1
+        for y in range(by - h - 3, by + 1):
+            for x in range(-hw - 3, hw + 4):
+                t = by - h + R - y
+                d = np.hypot(x, max(0, t)); 
+                if d > hw + 3: continue
+                if d > hw: self.dot(cx + x, y, "wood", .62 if x < 0 else .38); continue
+                if not door: self.put(cx + x, y, np.array([14, 11, 14.]) if y < by - 5 else np.array([30, 23, 20.])); continue
+                v = .52 - (x % 5 == 0) * .24 - (x + hw) / w * .12
+                if y in (by - h + 13, by - h + 14, by - 11, by - 10): v = .16
+                self.dot(cx + x, y, "wood", v)
+        if door: self.put(cx + hw - 4, by - h // 2 + 3, RAMP["gold"][5]); self.put(cx + hw - 4, by - h // 2 + 4, RAMP["gold"][3])
+        self.rect(cx - hw - 5, by - 2, cx + hw + 6, by + 3, "stone", lambda a, b: .72 - b * .12)
+
+    def awning(self, cx, y, name):
+        """雨篷窗：半圓雨篷、暗窗、木窗台。"""
+        self.rect(cx - 10, y + 3, cx + 11, y + 19, "wood", lambda a, b: np.where((a < 2) | (a > 18) | (b > 13), .5, .04))
+        for i in (-4, 1): self.rect(cx + i, y + 11, cx + i + 4, y + 17, "gold", lambda a, b: .62 - b * .06)
+        for j in range(10):
+            w = int(13 * np.sqrt(1 - ((9 - j) / 10) ** 2)) + 1
+            for i in range(-w, w + 1): self.dot(cx + i, y - 4 + j, name, .12 if j == 9 else .86 - (i + 13) / 26 * .42 - j * .02)
+        self.rect(cx - 12, y + 19, cx + 13, y + 22, "wood", lambda a, b: .72 - b * .2)
+
+    def window(self, cx, y, w=11, h=15):
+        self.rect(cx - w // 2 - 2, y - 2, cx + w // 2 + 3, y + h + 2, "wood", lambda a, b: .30 + (a == 0) * .3)
+        self.rect(cx - w // 2, y, cx + w // 2 + 1, y + h, "fire", lambda a, b: np.where((a == w // 2) | (b % 6 == 5), .0, .56 + ((a // 3 + b // 3) % 2) * .14 - b * .012))
+
+    def rose(self, cx, cy, R=8):
+        """彩繪圓窗。"""
+        for j in range(-R - 2, R + 3):
+            for i in range(-R - 2, R + 3):
+                d = np.hypot(i, j)
+                if d > R + 1.6: continue
+                if d > R - .4: self.dot(cx + i, cy + j, "stone", .75 if i + j < 0 else .4); continue
+                k = int((np.arctan2(j, i) + np.pi) / (np.pi / 4)) % 4
+                self.put(cx + i, cy + j, self.INK if d < 2 or abs(d - R * .55) < .6 or i == 0 or j == 0 else RAMP[("fire", "roofb", "gold", "cloth")[k]][4])
+
+    def dormer(self, cx, by, name):
+        for y in range(17):
+            w = int(y * .62)
+            for x in range(-w - 2, w + 3):
+                if abs(x) >= w - 1: self.dot(cx + x, by - 17 + y, name, .92 if x < 0 else .30)
+                elif y > 6: self.dot(cx + x, by - 17 + y, "wood", .04 if y < 15 and abs(x) > 0 else .6)
+        for x in range(12, 17):  # 落在主屋頂上的影子
+            for y in range(12): 
+                if x - 12 < y / 3: self.img[by - 12 + y, cx + x - 2] *= .7
+
+    def wing(self, cx, by, w, wh, rise, L, name, wood=False):
+        """朝正面突出的翼樓。屋頂沿山牆斜邊整片往後推 L 像素。回傳山牆尖的 y。"""
+        h = w // 2; top = by - wh - rise; o = 4
+        edge = lambda ax: top + rise * ax / h
+        for x in range(h + 1, h + 9):  # 右側落影
+            for y in range(by - wh - L // 2, by + 1): self.img[y, min(cx + x, self.w - 1)] *= .74
+        self.wall(cx - h, cx + h, by - wh, by + 1, wood)
+        for x in range(-h, h):
+            for y in range(int(edge(abs(x))), by - wh):
+                v = .74 - (x + h) / w * .14 - ((x % 5 == 0) * .3 if wood else 0)
+                self.dot(cx + x, y, "thatch" if wood else "plaster", v)
+        for x in range(-h - o, h + o + 1):
+            ax = abs(x); f = edge(ax); base = .80 if x < 0 else .40
+            for y in range(int(f) - L, int(f) + 9):
+                d = int(f) - y
+                if d >= 0:
+                    v = self.shingle(ax + (0 if x < 0 else 3), d, base - d / L * (.02 if x < 0 else -.08))
+                    if ax >= h + o - 1: v = base - .22
+                    if d < 2: v = base + .20
+                    if d > L - 3: v = base + .14
+                    if ax < 2: v = .98
+                    self.dot(cx + x, y, name, v)
+                elif d >= -3: self.dot(cx + x, y, "wood", (.62, .34, .10)[-d - 1])
+                elif ax < h: self.img[y, cx + x] *= .55 + .05 * -d
+        return top
+
+    def finial(self, cx, y):
+        """屋脊飾：小銅球與風向旗。"""
+        self.rect(cx - 1, y - 13, cx + 1, y, "stone", lambda a, b: .75 - a * .3)
+        for j in range(-3, 4):
+            for i in range(-3, 4):
+                if i * i + j * j <= 10: self.dot(cx + i, y - 4 + j, "gold", .85 - (i + j) * .08)
+        for j in range(7):
+            for i in range(10 - abs(j - 3)): self.dot(cx + 1 + i, y - 14 + j, "gold", .75 - i * .03)
+
+    def shade(self, X0, X1, y0, by):
+        self.img[by:min(by + 9, self.h), X0 + 6:X1 + 8] *= .58
+        self.img[y0 + 20:by, X1:X1 + 10] *= .62
+
+    def house(self, cx0, cy0, wt=4, name="roof"):
+        """民宅，高 3 格：瓦頂主屋＋一座翼樓。翼樓與雨篷窗左右依位置交換。"""
+        X0, X1, by = cx0 * T + 3, (cx0 + wt) * T - 3, (cy0 + 3) * T - 3
+        flip = (cx0 + cy0) % 2; self.shade(X0, X1, by - 100, by); before = self.img.copy()
+        y1 = by - 42; self.slab(X0, X1, y1 - 58, y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 3)
+        for x in range(X0 + 4, X1 - 4): self.img[y1:y1 + 4, x] *= .62
+        a, b = cx0 * T + 60, cx0 * T + wt * T - 34
+        if flip: a, b = 2 * cx0 * T + wt * T - a, 2 * cx0 * T + wt * T - b
+        self.rect(b - 7, y1 - 70, b + 8, y1 - 44, "stone", lambda p, q: np.where(q < 5, .9, .62 - p * .02 - ((q % 6 == 5) | ((p + q // 6 * 4) % 8 == 0)) * .25))
+        self.rect(b - 4, y1 - 69, b + 5, y1 - 66, "stone", lambda p, q: 0. * p)
+        self.awning(b, by - 34, name); self.dormer(b, y1 - 12, name)
+        self.wing(a, by, 66, 44, 30, 38, name); self.arch(a, by - 1, 26, 40, door=(cx0 % 3 != 0))
+        for k in (-1, 1): self.rect(a + k * 23 - 3, by - 36, a + k * 23 + 4, by - 22, "wood", lambda p, q: np.where((p < 1) | (p > 5) | (q < 1) | (q > 12), .55, .05))
+        self.ink(before)
 
     def manor(self, cx0, cy0, w, name, temple=False):
-        """大型建築：長屋頂加數個突出的山牆，高 4 格。"""
-        X0, X1, by = cx0 * T + 2, (cx0 + w) * T - 2, (cy0 + 4) * T - 3
-        self.img[by:min(by + 8, self.h), X0 + 5:X1 + 7] *= .55
-        self.img[by - 90:by, X1:X1 + 9] *= .62
-        before = self.img.copy()
-        WH, RH = 48, 62
-        self.rect(X0 + 4, by - WH, X1 - 4, by + 1, "wall", lambda x, y: .74 - np.clip(1 - y / 9, 0, 1) * .6 - x / (X1 - X0) * .08)
-        for bx in range(X0 + 4, X1 - 6, 34): self.rect(bx, by - WH, bx + 4, by, "wood", lambda x, y: .5 - x * .08)
-        self.rect(X0 + 4, by - 6, X1 - 4, by + 1, "stone", lambda x, y: .6 - y * .05 - ((x + y // 3 * 5) % 10 == 0) * .3)
-        for y in range(RH):
-            ins = int(max(0, 12 - y * .3))
-            for x in range(X0 - 3 + ins, X1 + 3 - ins):
-                v = self.tiles(x, y, RH, name)
-                if y < 4: v = .9 - y * .12
-                self.put(x, by - WH - RH + 4 + y, RAMP[name][int(np.clip(round(v * 5), 0, 5))])
-        n = max(2, w // 3) | 1 if temple else max(2, w // 3)
-        for i in range(n):
-            gx = int(X0 + (X1 - X0) * (i + .5) / n)
-            mid = temple and i == n // 2
-            if mid:
-                self.gable(gx, by + 2, 76, 74, 50, name, True, True)
-                self.rect(gx - 5, by - 145, gx + 5, by - 118, "stone", lambda x, y: .7 - x * .05)
-                for y in range(22):
-                    for x in range(-(y // 3) - 1, y // 3 + 2): self.put(gx + x, by - 166 + y, RAMP[name][4 if x < 0 else 2])
-                for x, y in ((0, -6), (0, -5), (0, -4), (0, -3), (0, -2), (0, -1), (-2, -4), (-1, -4), (1, -4), (2, -4), (-1, -3), (1, -3), (-1, -5), (1, -5)): self.put(gx + x, by - 164 + y, RAMP["gold"][4])
-            else: self.gable(gx, by + 1, 58, 54, 34, name, not temple and i % 2 == 0)
+        """大型建築，高 4 格：公會、莊園（數座翼樓）；temple 是中央大殿。翼樓中心對齊格子中心，門口就是那一格。"""
+        X0, X1, by = cx0 * T + 3, (cx0 + w) * T - 3, (cy0 + 4) * T - 3
+        self.shade(X0, X1, by - 140, by); before = self.img.copy()
+        y1 = by - 56; self.slab(X0, X1, y1 - (74 if not temple else 48), y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 8)
+        self.img[y1:y1 + 5, X0 + 4:X1 - 4] *= .62
+        c = cx0 * T + w * T // 2; mid = lambda i: cx0 * T + i * T + T // 2
+        if temple:
+            for i in range(w):
+                x = mid(i)
+                if abs(x - c) < 84: continue
+                self.window(x, by - 44, 9, 22); self.dormer(x, y1 - 14, name)
+            t = self.wing(c, by, 132, 66, 58, 40, name); self.arch(c, by - 1, 34, 52, door=True); self.rose(c, t + 48, 11)
+            for k in (-1, 1): self.window(c + k * 44, by - 52, 9, 24)
+            self.finial(c, t - 39)
+        else:
+            at = [1, (w - 1) // 2, w - 2]; m = 1
+            for p, q in zip(at, at[1:]):
+                if q - p < 3: continue
+                x = (mid(p) + mid(q)) // 2; self.dormer(x, y1 - 16, name)
+            for n, i in enumerate(at):
+                if n == m: continue
+                self.wing(mid(i), by - 3, 58, 48, 28, 50, name); self.awning(mid(i), by - 42, name)
+            t = self.wing(mid(at[m]), by, 66, 56, 34, 56, name); self.arch(mid(at[m]), by - 1, 28, 46); self.rose(mid(at[m]), t + 27, 6)
+            self.finial(mid(at[m]), t - 54)
         self.ink(before)
 
     def shed(self, cx0, cy0):
-        """茅草木棚。"""
+        """茅草木棚：同樣的斜頂做法，木板牆。"""
         X, by = (cx0 + 1) * T, (cy0 + 2) * T - 4
-        self.shadow(X + 12, by, 34, 9)
-        b = self.img.copy()
-        for y in range(74):
-            half = min(30, int(y * .62) + 1)
-            for x in range(-half, half + 1):
-                roofp = abs(x) > half - 7 or y < 30 and abs(x) > half - 9
-                if y > 48 and roofp and abs(x) > 25: continue
-                if roofp: self.put(X + x, by - 73 + y, RAMP["wall"][int(np.clip(3 - (x > 0) - (x * 3 + y * 2) % 7 // 5 - (y > 44), 0, 4))] * np.array([1, .88, .62]))
-                elif abs(x) < 9 and y > 40: self.put(X + x, by - 73 + y, RAMP["wood"][0])
-                else: self.put(X + x, by - 73 + y, RAMP["wood"][int(np.clip(4 - (x > 0) - (x % 6 == 0) * 2, 0, 5))])
+        self.shadow(X + 10, by, 36, 9); b = self.img.copy()
+        self.wing(X, by, 58, 26, 26, 30, "thatch", wood=True)
+        self.rect(X - 9, by - 27, X + 10, by, "wood", lambda p, q: np.where((p < 2) | (p > 16) | (q < 2), .6, .04))
         self.ink(b)
 
     def logs(self, X, by):
@@ -438,15 +529,31 @@ class CBaker(Baker):
                       lambda a, q, s=s: np.where((a < 2) | (a > s - 3) | (q < 2) | (q > s - 4) | (np.abs(a - q) < 2), .72, .42 - (q % 5 == 0) * .15) - a * .008)
         self.ink(b)
 
-    def tent(self, X, by):
-        self.shadow(X + 46, by - 3, 46, 10)
-        b = self.img.copy()
-        for j in range(52):
-            w = int(4 + j * .78)
-            for i in range(-w, w):
-                v = .80 - (i + w) / (2 * w) * .42 - ((i * 3 + j) % 11 == 0) * .1
-                if abs(i) < (j - 14) * .30: v = .10
-                self.put(X + 40 + i, by - 52 + j, RAMP["wall"][int(np.clip(round(v * 4), 0, 4))] if v > .2 else RAMP["wood"][0])
+    def tent(self, X, by, name="canvasb"):
+        """圓頂帳篷：直條紋帆布、荷葉邊、往兩側拉開的門簾，裡面全黑。"""
+        X += 40; self.shadow(X + 8, by - 3, 44, 10); b = self.img.copy(); top = by - 74; rim = by - 42
+        col = lambda t: name if int(np.floor((t + 1) * 3.5)) % 2 == 0 else "canvasw"  # 七條
+        for y in range(rim - 2, by + 1):  # 下半：外撇的布簾
+            k = (y - rim) / (by - rim); w = 25 + 12 * max(k, 0) ** 1.8; gap = 6 + 9 * max(k, 0) ** .7
+            for x in range(int(-w), int(w) + 1):
+                if abs(x) < gap: self.put(X + x, y, np.array([16, 13, 16.]) if y < by - 5 else np.array([38, 28, 22.])); continue
+                t = (abs(x) - gap) / (w - gap); v = .74 - (x > 0) * .20 + np.sin(t * 9 + (x > 0)) * .13 - k * .08
+                if abs(x) < gap + 1.5: v = .12
+                self.dot(X + x, y, name if .30 < t < .68 else "canvasw", v)
+        for y in range(top, rim + 5):  # 圓頂
+            q = min(1, (rim - y) / (rim - top)); w = 29 * np.sqrt(max(0, 1 - max(q, 0) ** 2.2)) + 1
+            for x in range(int(-w), int(w) + 1):
+                t = np.clip(x / w, -.999, .999); s = np.arcsin(t) / (np.pi / 2)
+                if y > rim + 1 + 3 * abs(np.cos((s + 1) * 3.5 * np.pi)): continue  # 荷葉邊
+                v = .90 - (t + 1) * .27 - max(0, .5 - q) * .22
+                if abs(((s + 1) * 3.5) % 1) < .07: v -= .22
+                if y == rim - 2: v = .16
+                self.dot(X + x, y, col(s), v)
+        self.rect(X - 1, top - 12, X + 1, top + 1, "wood", lambda p, q: .7 - p * .3)
+        for j in range(7):
+            for i in range(11 - j): self.dot(X + 1 + i, top - 12 + j, name, .75 - i * .03)
+        for k in (-1, 1):  # 拉繩與木樁
+            for i in range(9): self.put(X + k * (37 + i), by - 14 + i + i // 2, RAMP["thatch"][3])
         self.ink(b)
 
     def campfire(self, X, by):
@@ -477,8 +584,7 @@ class CBaker(Baker):
             before = self.img.copy()
             cx = x * T + T // 2
             if c == "house":
-                keep = RAMP["roof"]; RAMP["roof"] = RAMP[o[5]]
-                self.house(x, y, o[4]); RAMP["roof"] = keep
+                self.house(x, y, o[4], o[5])
             elif c in ("manor", "temple"): self.manor(x, y, o[4], o[5], c == "temple")
             elif c == "shed": self.shed(x, y)
             elif c == "L": self.logs(x * T, by)
@@ -490,7 +596,7 @@ class CBaker(Baker):
             elif c == "s": self.stall(x * T, by)
             elif c == "b": self.barrel(x * T, by)
             elif c == "x": self.crate(x * T, by)
-            elif c == "C": self.tent(x * T, by)
+            elif c == "C": self.tent(x * T, by, self.tentc)
             elif c == "F": self.campfire(x * T, by)
             elif c == "O": self.fountain(x, y)
             if c in "fpuoPUQlsCi": self.own(y, before)
@@ -515,7 +621,7 @@ def make(name, out):
     d = MAPS[name]
     rows = d["rows"].strip("\n").split("\n")
     assert len({len(r) for r in rows}) == 1, (name, [len(r) for r in rows])
-    b = CBaker(rows, d["seed"])
+    b = CBaker(rows, d["seed"]); b.tentc = d.get("tent", "canvasb")
     b.build(d["build"])
     im = b.image()
     im.save(f"{out}/{name}.png")

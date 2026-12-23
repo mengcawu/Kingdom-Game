@@ -17,9 +17,9 @@ func prologue() -> void:
 	st.dlg.black = 1.0
 	st.scene_begin()
 	G.bgm("story")
-	var lorn = st.add_unit("lorn", Vector2i(5, 4))
-	var neo = st.add_unit("neo", Vector2i(6, 5))
-	var gray = st.add_unit("gray", Vector2i(4, 5))
+	var lorn = st.add_unit("lorn", Vector2i(7, 4))
+	var neo = st.add_unit("neo", Vector2i(8, 5))
+	var gray = st.add_unit("gray", Vector2i(6, 5))
 	await st.dlg.card(["巴洛・灰鷹下葬後一個月", "邊境小鎮　傭兵公會"])
 	await st.dlg.fade(0.0, 0.6)
 	var m := ["guild", "", "公會掌櫃"]
@@ -35,10 +35,11 @@ func prologue() -> void:
 		["gray", "勸得住，就不是巴洛的兒子了。"]])
 	st.dlg.close()
 	if not st.dlg.skip:
-		neo.walk_path(_line(neo.cell, Vector2i(14, 5)))
-		gray.walk_path(_line(gray.cell, Vector2i(12, 5)))
-		lorn.walk_path([Vector2i(5, 5)] + _line(Vector2i(5, 5), Vector2i(13, 5)))
-		await G.wait(1.5)
+		neo.walk_path(_line(neo.cell, Vector2i(16, 5)))
+		lorn.walk_path([Vector2i(7, 5)] + _line(Vector2i(7, 5), Vector2i(15, 5)))
+		await G.wait(0.32)  # 等洛恩走下來離開那一格，葛雷再跟上，免得疊在一起
+		gray.walk_path(_line(gray.cell, Vector2i(13, 5)))
+		await G.wait(1.4)
 	await st.dlg.fade(1.0, 0.5)
 	st.scene_end()
 
@@ -90,8 +91,8 @@ func intro() -> void:
 
 func hint(u) -> String:
 	if u == null:
-		return "點選要行動的同伴，再點地圖空處可以開系統選單" if st.turn == 1 else "點敵人可以看他的移動與攻擊範圍"
-	return {"lorn": "淡色是能走到的地方，點一格移動過去；紅色是打得到的敵人", "neo": "尼奧走得最遠，但騎兵進樹林很吃力，最好走空地",
+		return "點選要行動的同伴，再點地圖空處可以開系統選單" if st.turn == 1 else "點敵人可以看他的移動與攻擊範圍，再點一次看他的狀態"
+	return {"lorn": "淡色是能走到的地方，點一格移動過去；紅色是打得到的敵人", "neo": "尼奧的騎槍可以隔一格攻擊，拿短兵器的敵人就無法反擊",
 		"gray": "葛雷防禦最高，讓他站在前面，替大家擋下攻擊"}.get(u.id, "")
 
 

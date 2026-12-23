@@ -1,5 +1,5 @@
 """攻擊影片／站姿圖 → 戰鬥關鍵格。用法：battle_frames.py 影片資料夾 [角色 id ...]
-資料夾放 <id>.mp4（720p、24fps）或 <id>.jpg（只會被打的角色）。輸出 game/assets/battle/<id>/N.png 與 battle.json（時間表、腳底錨點、特效起訖點）。
+資料夾放 <id>.mp4（720p、24fps）或 <id>.jpg（只會被打的角色）。輸出 game/assets/battle/<id>/N.webp（3 倍高清）與 battle.json（時間表、腳底錨點、特效起訖點）。
 換影片時：先看拆格，再改下面 C 的關鍵格與 D 的格序；避開有白色拖影、武器出鏡、手臂糊掉的格子。"""
 import sys; sys.dont_write_bytecode = True
 import json, os, subprocess, tempfile
@@ -12,7 +12,7 @@ C=dict(
  chip=([1,19,25,29,37,47],660,190,643), vera_back=([1,17,29,31,41,49],634,196,640), serene=([1,19,29,37,41,49],644,190,637),
  neo=([1,17,21,29,33,37,45],446,196,642),
  bandit=([1,13,26,36,46],611,198,374), brugg=([1,13,29,49,53],637,206,390), archer=([6,25,37,43,55],600,196,339),
- knight=([1,21,25,35,43],630,204,374), merc=([1,15,21,27,37,43],617,200,374),
+ knight=([1,21,25,35,43],630,204,374), guard=([1,11,21,27,31,37,43],None,200,374), merc=([1,15,21,27,37,43],617,200,374),
  heavy=([1,21,31,37,51,57],655,214,410), lucian=([1,17,25,29,37,45],668,212,342), mage=([1,27,41,45,49,57],660,206,390),
  friar=([1,17,29,37,41,49],664,204,358), vera=([1,21,25,35,43],653,198,640), king=(None,1339,196,1341), dora=(None,1327,180,1348))
 # 前置格(格,毫秒), 命中格, 停留格, 類型, 原圖座標：武器尖端起點／終點（magic：聚光點／光色）
@@ -23,6 +23,7 @@ D=dict(lorn=([(0,80),(1,60),(2,360)],3,4,'cut',(1210,240),(282,554)),
  neo=([(0,80),(1,60),(2,240),(3,60)],4,5,'thrust',None,(245,410)),
  brugg=([(0,80),(1,60),(2,360)],3,4,'cut',(576,32),(985,600)),
  bandit=([(0,80),(1,60),(2,360)],3,4,'cut',(400,38),(800,640)),
+ guard=([(0,80),(1,60),(2,240),(3,60),(4,60)],5,6,'thrust',None,(1140,345)),
  knight=([(0,80),(1,340),(2,60)],3,4,'cut',(464,38),(902,588)),
  merc=([(0,80),(1,60),(2,60),(3,320)],4,5,'cut',(536,186),(749,640)),
  heavy=([(0,80),(1,80),(2,420),(3,70)],4,5,'cut',(545,93),(831,650)),
@@ -48,22 +49,21 @@ def convert(src, n):
             if i in(49,53):
                 Y,X=np.mgrid[0:720,0:1280];t[(X>825)&(X<1010)&(Y>440)&(Y<536+.29*(X-900))&(Y<575)]=(0,255,0);q=Image.fromarray(t);d=ImageDraw.Draw(q)
                 d.line((899,538,957,554),fill=(12,10,12),width=5);d.line((903,543,953,557),fill=(214,212,212),width=3);t[:]=np.asarray(q)
-    m=np.any([key(f) for f in F],0);ys,xs=np.where(m);k=px/H;S=sequence(F,px,H,40);os.makedirs(OUT+n,exist_ok=True)
+    if px is None: ys=np.where(key(F[0]))[0];px=ys.max()+1-ys.min()
+    S,(X0,Y0,k)=hd(F,px,H);os.makedirs(OUT+n,exist_ok=True)
     ST=dict(nicole={1:[(450,212),(655,490)],17:[(440,160),(520,300),(589,484)],21:[(437,80),(535,215),(556,455)],33:[(505,10),(606,150),None,(600,215),(512,360)],43:[(484,12),(484,408)],53:[(484,12),(484,408)]},
       archer={6:[(398,48),(285,218),(396,470)],25:[(411,60),(290,220),(428,470)],37:[(406,75),(285,220),(420,458)],43:[(452,62),(451,505)],55:[(448,60),(448,500)]}).get(n,{})
     AR=dict(nicole={17:((342,360),(452,308)),21:((328,287),(425,258))}).get(n,{})
-    for s,i in zip(S,ids or []):
-        d=ImageDraw.Draw(s);M=lambda p:(round((p[0]-xs.min())/k),round((p[1]-ys.min())/k))
-        if i in AR: d.line((*M(AR[i][0]),*M(AR[i][1])),fill=(120,74,44,255),width=1);x,y=M(AR[i][0]);d.rectangle((x,y-1,x+3,y+1),fill=(206,206,212,255))
+    M=lambda p:(round((p[0]-X0)/k),round((p[1]-Y0)/k));L=lambda q,a,b,c,w: cv2.line(q,M(a),M(b),(*c,255),w,cv2.LINE_AA)
+    for q,i in zip(S,ids or []):   # 影片裡會抖動或消失的弓弦與箭改用程式畫
+        if i in AR: L(q,*AR[i],(120,74,44),4);x,y=M(AR[i][0]);cv2.fillConvexPoly(q,np.array([(x-6,y-2),(x+8,y-5),(x+8,y+5)]),(206,206,212,255),cv2.LINE_AA)
         P=ST.get(i,[])
         for a,b in zip(P,P[1:]):
-            if a and b: d.line((*M(a),*M(b)),fill=(222,214,196,255),width=1)
-    for j,s in enumerate(S):
-        q=np.asarray(s).copy();lb,c=nd.label(q[...,3]>0,np.ones((3,3)));z=nd.sum(q[...,3]>0,lb,range(1,c+1));q[np.isin(lb,1+np.where(z<14)[0])]=0;S[j]=Image.fromarray(q)
-    for i,s in enumerate(S): s.save(f'{OUT}{n}/{i}.png')
+            if a and b: L(q,a,b,(222,214,196),2)
+    for i,q in enumerate(S): Image.fromarray(q).save(f'{OUT}{n}/{i}.webp',quality=92,method=6)
     foot=np.where(key(F[0]))[0].max()+1
-    M=lambda p:[round((p[0]-xs.min())/k),round((p[1]-ys.min())/k)] if p else None
-    r=dict(foot=[round((cx-xs.min())/k),round((foot-ys.min())/k)])
+    M=lambda p:[round((p[0]-X0)/k/HD),round((p[1]-Y0)/k/HD)] if p else None   # json 一律用 640×360 的座標
+    r=dict(foot=M((cx,foot)))
     if n in D: pre,hit,hold,kind,a,b=D[n]; r.update(pre=pre,hit=hit,hold=hold,kind=kind,a=M(a),**(dict(colors=b) if kind=='magic' else dict(b=M(b))))
     return n,r
 

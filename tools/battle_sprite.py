@@ -35,6 +35,26 @@ def sequence(frames, char_px, height=222, colors=40):
         out.append(Image.fromarray(o))
     return out
 
+HD = 3  # 遊戲基準畫面 640×360，全螢幕 1080p 是 3 倍；素材存 3 倍，遊戲內以 1/3 顯示
+
+def hd(frames, char_px, height):
+    """高清版：柔邊去背、去綠（洋紅）邊，不限色、不像素化。全段共用裁切框與縮放。"""
+    ms = [key(f) for f in frames]; ys,xs = np.where(np.any(ms,0)); pad = 4; H,W = ms[0].shape
+    y0,y1,x0,x1 = max(0,ys.min()-pad),min(H,ys.max()+1+pad),max(0,xs.min()-pad),min(W,xs.max()+1+pad); k = char_px/height/HD; out = []
+    for a,m in zip(frames,ms):
+        a = a[y0:y1,x0:x1].astype(np.float32); m = m[y0:y1,x0:x1]; green = frames[0][4,4,1] > 180 and frames[0][4,4,0] < 90
+        r,g,b = a[...,0],a[...,1],a[...,2]; d = g-np.maximum(r,b) if green else np.minimum(r,b)-g
+        al = np.clip((205-d)/170,0,1)*nd.binary_dilation(m,iterations=2); al[nd.binary_erosion(m,iterations=3)] = 1
+        bg = frames[0][4,4].astype(np.float32); c = np.clip((a-(1-al[...,None])*bg)/np.maximum(al,.25)[...,None],0,255)
+        if green: c[...,1] = np.minimum(c[...,1],np.maximum(c[...,0],c[...,2]))
+        else: e = np.maximum(np.minimum(c[...,0],c[...,2])-c[...,1]-10,0); c[...,0] -= e; c[...,2] -= e
+        w,h = round((x1-x0)/k),round((y1-y0)/k); it = cv2.INTER_AREA if k > 1 else cv2.INTER_CUBIC
+        A = np.clip(cv2.resize(al.astype(np.float32),(w,h),interpolation=it),0,1); C = cv2.resize(c*al[...,None],(w,h),interpolation=it)/np.maximum(A,.02)[...,None]
+        C = C+(C-cv2.GaussianBlur(C,(0,0),1.2))*.35; o = np.dstack([np.clip(C,0,255),A*255]).astype(np.uint8)
+        lb,n = nd.label(o[...,3] > 40,np.ones((3,3))); z = nd.sum(o[...,3] > 40,lb,range(1,n+1)); o[np.isin(lb,1+np.where(z < 130)[0])] = 0; o[o[...,3] < 10] = 0
+        out.append(o)
+    return out, (x0,y0,k)
+
 if __name__ == "__main__":
     a = np.asarray(Image.open(sys.argv[1]).convert("RGB")).copy(); ys,_ = np.where(key(a))
     sequence([a], ys.max()+1-ys.min(), int(sys.argv[3]) if len(sys.argv) > 3 else 222)[0].save(sys.argv[2])

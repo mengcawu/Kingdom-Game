@@ -16,6 +16,7 @@ Godot 4.4.1（Compatibility 渲染器）。基準解析度 640×360，地圖格 
 ## 指令
 - 執行：`godot --path game`
 - 單元測試：`godot --headless --path game -s tests/run_tests.gd`
+- 操作流程（選取框、Esc、狀態、射程）：`godot --headless --path game -s tests/control.gd`
 - 完整流程（含動畫，電腦代打）：`godot --headless --path game -s tests/playthrough.gd`
 - 平衡：`godot --headless --path game -s tests/balance.gd -- 40`（電腦代打 40 場的勝率）
 - 截圖：`xvfb-run -a godot --path game --rendering-driver opengl3 -s tests/shots.gd -- 輸出資料夾 title|map|battle|bow|camp`

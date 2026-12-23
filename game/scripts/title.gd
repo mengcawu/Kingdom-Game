@@ -2,6 +2,7 @@ extends CanvasLayer
 ## 標題畫面：黃昏山道上的三人背影
 
 var c := Node2D.new()
+var hd: Node2D  # 背景與人物（高清）
 var i := 0
 var has := false
 var fade := 1.0
@@ -11,6 +12,7 @@ var art := {}
 
 func _ready() -> void:
 	layer = 5
+	hd = G.hd_layer(self, _paint_hd)
 	add_child(c)
 	c.draw.connect(_paint)
 	has = not G.load_save().is_empty()
@@ -25,6 +27,7 @@ func _process(d: float) -> void:
 	t += d
 	fade = maxf(0, fade - d * 1.6)
 	c.queue_redraw()
+	hd.queue_redraw()
 
 
 func _rect(k: int) -> Rect2:
@@ -52,15 +55,17 @@ func pick() -> bool:
 	return false
 
 
-func _paint() -> void:
-	var bg: Texture2D = G.tex("battle_bg/forest")
-	c.draw_texture_rect_region(bg, Rect2(0, 20, 640, 320), Rect2(0, 0, 500, 250), Color(0.86, 0.68, 0.60))
+func _paint_hd(c: Node2D) -> void:
+	c.draw_texture_rect_region(G.tex("battle_bg/forest_base"), Rect2(0, 20, 640, 320), Rect2(0, 100, 1000, 500), Color(0.86, 0.68, 0.60))
 	for k in 12:  # 天色由上往下，分階不用漸層
 		c.draw_rect(Rect2(0, 20 + k * 12, 640, 12), Color(0.30, 0.10, 0.12, 0.42 * (1 - k / 12.0)))
 	for n in [["gray", Vector2(560, 336)], ["neo", Vector2(378, 338)], ["lorn", Vector2(474, 350)]]:
 		var a: Array = art[n[0]]
-		c.draw_texture(G.tex("ui/shadow_ally"), n[1] - Vector2(112, 26))
-		c.draw_texture(a[0], n[1] - a[1], Color(1.0, 0.90, 0.84))
+		c.draw_texture_rect(G.tex("ui/shadow_ally"), Rect2(n[1] - Vector2(112, 26), Vector2(224, 30)), false)
+		c.draw_texture_rect(a[0], Rect2(n[1] - a[1], a[0].get_size() / 3), false, Color(1.0, 0.90, 0.84))
+
+
+func _paint() -> void:
 	c.draw_rect(Rect2(0, 0, 640, 20), Color8(8, 7, 10))
 	c.draw_rect(Rect2(0, 340, 640, 20), Color8(8, 7, 10))
 	c.draw_texture(G.tex("ui/logo"), Vector2(34, 66))
