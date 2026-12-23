@@ -95,19 +95,23 @@ C = [
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
+DONE = set()  # 使用者已定案的站姿
 BIG = {"neo","guard","brugg","heavy"}  # 長兵器／大動作：人物縮小
 
 # 全角色共用，一個字都不要改；規則來源 docs/handoff/BATTLE_ART_RULES.md
-STYLE = """STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi."""
+STYLE = """STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
+
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same."""
 
 def still(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
-    he,his,him,He,His = PR[p]; bn,hx = BG[bg]; h = 45 if i in BIG else 52; top = 42 if i in BIG else 35
+    he,his,him,He,His = PR[p]; bn,hx = BG[bg]; small = i in BIG and v == "back"; h = 45 if small else 52; top = 50 if small else 43
     if v == "back":
         view = f"""VIEWPOINT: seen from BEHIND, a back three-quarter view from slightly above, exactly like the FIRST image. {He} faces AWAY from the viewer, toward the UPPER-LEFT, where an unseen enemy stands. We see the back of {his} head, {his} back and the backs of {his} legs. {His} face is NOT visible.
 LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT side of the image and {his} RIGHT hand is on the RIGHT side of the image."""
@@ -116,8 +120,10 @@ LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT s
         view = f"""VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. {He} is an ENEMY standing on the left side of a battle scene: {his} chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. {His} front is clearly visible. NOT a side profile, NOT seen from behind.
 LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LEFT side of the image and {his} LEFT hand is on the RIGHT side of the image."""
         comp = f"slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty."
-    design = "from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style" if ref == "sheet" else "(described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes)"
-    return f"""Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: {who}. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+    dummy = "" if v == "back" else "\n\nThe SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below."
+    nth = "SECOND" if v == "back" else "THIRD"
+    design = f"from the {nth} image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style" if ref == "sheet" else "(described in words)"
+    return f"""Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: {who}. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.{dummy}
 
 DESIGN {design}:
 {look}
@@ -166,8 +172,10 @@ def main():
     for ch in (1,2,3,4):
         cards.append(f"<h2>第 {ch} 章</h2>")
         for c in [c for c in C if c[2]==ch]:
-            r1 = "style_lorn.png"; r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "　② bandit_still.png（只取正面視角）"
-            done = os.path.exists(f"{O}still/{c[0]}_still.png")
+            r1 = "style_lorn.png"; k = 1; r2t = ""
+            if c[3]=="front": k += 1; r2t += f"　② {'body_front_heavy.png' if c[0] in ('heavy','brugg') else 'body_front.png'}（比例模板）"
+            if c[5]=="sheet": k += 1; r2t += f"　{'①②③'[k-1]} {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）"
+            done = c[0] in DONE
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), video(c)
             md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
@@ -180,7 +188,7 @@ h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。畫風段落全角色相同，不要改字。第一張參考圖一律放 style_lorn.png（你的 FLOW 洛恩），不要拿其他成品當畫風參考。洛恩已完成，不在清單內。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。畫風段落全角色相同，不要改字。第一張參考圖一律放 style_lorn.png（你的 FLOW 洛恩），不要拿其他成品當畫風參考；正面角色第二張一定放灰色人偶比例模板。洛恩已完成，不在清單內。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))

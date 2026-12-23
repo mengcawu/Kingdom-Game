@@ -17,14 +17,17 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 
 POSE: Feet apart, knees slightly bent. A long lance with a plain steel tip is held in both hands across his body at waist height, the tip pointing toward the upper-left, the butt behind him toward the lower-right.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 45% of the image height, the top of his head is no higher than 42% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 45% of the image height, the top of his head is no higher than 50% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -64,14 +67,17 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 
 POSE: Feet wide, very solid. A dark-steel kite shield with a wine-red border on his LEFT arm (LEFT side of the image), raised in front of him. A broadsword in his RIGHT hand (RIGHT side of the image), blade upright beside his shoulder.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -97,13 +103,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 1 章｜山賊｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the mountain bandit. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, cloth-wrapped shins, dark-brown shoes.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -111,14 +119,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -144,13 +155,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 1 章｜山賊弓手｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the bandit archer. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a dark-green hood and short scarf over messy brown hair, face visible, a worn brown leather vest, bare forearms, tan trousers, brown boots, a brown quiver on his back with a few arrows.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -158,14 +171,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet apart, body turned a little sideways. A wooden bow in his LEFT hand (RIGHT side of the image), held upright and pointing toward the lower-right. His right hand holds one arrow on the string, not drawn yet.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure magenta #FF00FF edge to edge. No magenta light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -191,13 +207,15 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 1 章｜布魯格｜正面・朝右下
 
-參考圖：① style_lorn.png　② 布魯格的一般比例三視圖（你雲端那張）
+參考圖：① style_lorn.png　② body_front_heavy.png（比例模板）　③ 布魯格的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the bandit chief. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN from the THIRD image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 a completely bald head, heavy black eyebrows, a short thick black beard, a scar across his LEFT eyebrow, an orange-red bandana tied around his neck, a thick brown fur mantle over both shoulders, a sleeveless dark-brown studded leather vest, huge bare muscular arms, a wide black belt, baggy dark-grey trousers, brown boots.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -205,14 +223,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet wide, a huge heavy man. One big battle axe held in both hands diagonally in front of his chest, the axe head at the upper-left of the image. An arrogant grin.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 45% of the image height, the top of his head is no higher than 42% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -252,14 +273,17 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 
 POSE: Feet apart, light on her feet. A small wooden short bow in her LEFT hand (LEFT side of the image), held upright and pointing toward the upper-left. Her right hand holds one arrow on the string, not drawn yet.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 35% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 43% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure magenta #FF00FF edge to edge. No magenta light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -285,13 +309,15 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 2 章｜城衛兵（長槍兵）｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the city guard spearman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short white cloth below the belt, dark-brown boots.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -299,14 +325,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 45% of the image height, the top of his head is no higher than 42% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -332,13 +361,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 2 章｜王國騎士｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the kingdom knight. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, steel boots. The face is never visible.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -346,14 +377,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -393,14 +427,17 @@ LEFT / RIGHT: because we see him from behind, his LEFT hand is on the LEFT side 
 
 POSE: Low crouch, heels light, ready to spring. One short dagger in his RIGHT hand (RIGHT side of the image), held in a reverse grip near his hip. His left hand is forward for balance.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure magenta #FF00FF edge to edge. No magenta light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -426,13 +463,15 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ## 第 3 章｜僧侶（大地色）｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hooded friar. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a flat wide-brimmed brown cap with ONE round yellow gem in the centre of the band, worn over a brown cloth hood that covers only the head and the tops of the shoulders; the face is completely black shadow with only two small warm glowing eyes; a plain light-tan monk's robe with wide sleeves and a brown rope belt with a hanging end; dark-brown shoes. Earth tones only. No beard, no visible skin on the face, no weapon.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -440,14 +479,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -473,13 +515,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 3 章｜薇拉（敵方・正面）｜正面・朝右下
 
-參考圖：① style_lorn.png　② 薇拉的一般比例三視圖（你雲端那張）
+參考圖：① style_lorn.png　② body_front.png（比例模板）　③ 薇拉的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the kingdom knight captain. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN from the THIRD image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 long dark-brown wavy hair, side-parted and falling over her LEFT shoulder, dark-brown eyes, polished silver plate armour with round shoulder plates and thin gold edging, an emerald-green tabard over the chest with a tiny gold lion, a short emerald-green cape, silver boots, an empty dark-green scabbard at her LEFT hip. On foot: no horse, no helmet.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. She is an ENEMY standing on the left side of a battle scene: her chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. Her front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -487,14 +531,17 @@ LEFT / RIGHT: because we see her from the front, her RIGHT hand is on the LEFT s
 
 POSE: Feet apart, elegant fencing stance, chin up, determined eyes. A straight steel longsword in her RIGHT hand (LEFT side of the image), the blade pointing up and toward the lower-right enemy. Her left hand is held back for balance.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 35% down from the top edge. She stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 43% down from the top edge. She stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure magenta #FF00FF edge to edge. No magenta light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -534,14 +581,17 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 
 POSE: Feet apart, elegant fencing stance. A straight steel longsword in her RIGHT hand (RIGHT side of the image), the blade pointing up and toward the upper-left. Her left hand is held back for balance.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 35% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 43% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure magenta #FF00FF edge to edge. No magenta light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -581,14 +631,17 @@ LEFT / RIGHT: because we see her from behind, her LEFT hand is on the LEFT side 
 
 POSE: Standing upright, calm, feet close together. A slim white staff topped with a small pale-violet crystal in her RIGHT hand (RIGHT side of the image), held upright. Her left hand rests on her chest.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 35% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: her full height is about 52% of the image height, the top of her head is no higher than 43% down from the top edge. She stands slightly RIGHT of center: body centered at about 60% of the image width. At least 25% of the width to the RIGHT and 35% to the LEFT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -614,13 +667,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜私兵（彎刀傭兵）｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hired swordsman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 short spiky jet-black hair, sharp dark eyes, a small scar on one cheek, a dark-purple scarf and a short dark-purple cape, small grey steel shoulder plates, fitted black leather armour, a brown belt pouch, black trousers and boots.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -628,14 +683,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -661,13 +719,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜重甲兵｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front_heavy.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the heavy armoured soldier. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a closed black iron helmet with two short curved horns and a thin glowing-red eye slit, thick matt-black plate armour, a short dark-red cloth at the waist, black iron boots. The face is never visible. Very broad and heavy.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -675,14 +735,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Feet wide, like a wall. A large square-headed iron war hammer in his RIGHT hand (LEFT side of the image), raised beside his head. A tall black shield with a red border on his LEFT arm (RIGHT side of the image) covering half his body.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 45% of the image height, the top of his head is no higher than 42% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -708,13 +771,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜法師｜正面・朝右下
 
-參考圖：① style_lorn.png　② bandit_still.png（只取正面視角）
+參考圖：① style_lorn.png　② body_front.png（比例模板）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hooded mage. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN (described in words; the SECOND image only shows the FRONT viewpoint and the position in the frame, do NOT copy its face or clothes):
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN (described in words):
 a big dark-violet pointed hood; the face is completely black shadow with only two small glowing pale-yellow eyes; a long dark-violet robe with gold trim on the edges and cuffs, a short burgundy collar piece over the shoulders with a gold lower edge, a crimson inner robe visible at the open front, a small gold clasp at the neck, black gloves. Simple large shapes. No weapon, no staff.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -722,14 +787,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
@@ -755,13 +823,15 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 4 章｜盧西安｜正面・朝右下
 
-參考圖：① style_lorn.png　② 盧西安的一般比例三視圖（你雲端那張）
+參考圖：① style_lorn.png　② body_front.png（比例模板）　③ 盧西安的一般比例三視圖（你雲端那張）
 
 ### 1. 站姿（16:9）
 ```
 Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the enemy commander. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
-DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
+The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
+
+DESIGN from the THIRD image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 dark-brown hair slicked back with one loose strand over the forehead, cold grey eyes, a small dark goatee, glossy black armour with angular shoulder plates and dark-purple trim, a tiny silver crescent emblem on the chest, a long black cape with purple lining, black boots, an empty scabbard at his LEFT hip.
 
 VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. He is an ENEMY standing on the left side of a battle scene: his chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. His front is clearly visible. NOT a side profile, NOT seen from behind.
@@ -769,14 +839,17 @@ LEFT / RIGHT: because we see him from the front, his RIGHT hand is on the LEFT s
 
 POSE: Upright and arrogant, feet slightly apart. A slim sabre in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back.
 
-STYLE, copy the drawing style of the FIRST image exactly:
-- LINES: clean dark outline around the figure and around every separate part (hair, belt, armour plate, sleeve, glove, boot), the same thickness as in the FIRST image.
-- COLOUR: each part has one clear main colour with 2 or 3 clean shades. Neighbouring parts have clearly different colours. Black clothing is painted dark blue-grey, so the outline stays visible.
-- SHADING: simple, light from the upper left. Folds and muscles are a few clear lines, not many tiny wrinkles.
-- FORBIDDEN: rough brush texture, dirt, scratches, grain, noise, glow, rim light, blur.
-- BODY: exactly the same head-to-body proportions as the FIRST image: small head, realistic adult body, long legs. Never chibi.
+STYLE, clean anime cel shading, identical to the FIRST image:
+- LINES: smooth dark outline around the figure and around every separate part, same thickness as in the FIRST image.
+- COLOUR: every part has one main colour plus ONE darker shadow shape and at most ONE small lighter shape, all with HARD clean edges. Black clothing is painted dark blue-grey, so the outline stays visible.
+- FORBIDDEN: painterly brush strokes, blended or smudged shading, hatching, many tiny wrinkles, dirt, scratches, grain, noise, glow, rim light, blur.
 
-FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 35% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
+BODY PROPORTIONS, strict, measured from the top of the hair (0%) to the lowest sole (100%):
+- chin at 18%, shoulder line at 21%, belt at 44%, crotch at 59%, knees at 73%, soles at 100%.
+- The head (hair top to chin) is exactly 18% of the body height: the body is 5.5 heads tall in this bent-knee stance. Head width without hair is 15% of the body height.
+- Legs from crotch to soles are 41% of the body height. Never a bigger head, never shorter legs, never chibi. A helmet, hood or hat may add a little height above the head, but the face size stays the same.
+
+FRAME, 16:9: his full height is about 52% of the image height, the top of his head is no higher than 43% down from the top edge. He stands slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty. The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
 BACKGROUND: one completely flat pure green #00FF00 edge to edge. No green light on the character. No ground, no shadow, no gradient, no effects, no text.
 ```
