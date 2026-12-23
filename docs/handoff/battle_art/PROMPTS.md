@@ -26,15 +26,15 @@ An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a chi
 
 Exact timing:
 0.0-0.4s HOLD: exactly the stance of the first frame, still.
-0.4-1.1s WIND-UP: he coils like a spring: he sinks LOW into a deep crouch, both knees strongly bent, body weight on the back (right) leg, shoulders twisted hard to the right, the lance pulled far back until his front hand is beside his chest, the tip still aimed at the upper-left. His head drops clearly lower than in the first frame.
-1.1-1.4s HIT: he EXPLODES into a deep fencing lunge toward the upper-left: the front (left) foot takes one big stamping step toward the left, front knee bent 90 degrees, back leg stretched completely straight behind him, the whole torso leaning far forward over the front knee, head low, and the lance driven out in one straight line with the full body weight behind it.
-1.4-2.0s FREEZE: he freezes in the deep lunge: back leg, back, arms and lance form one long diagonal line from the lower-right to the upper-left. Coat tails fly out behind him.
+0.4-1.1s WIND-UP: he sinks LOW into a deep crouch, both knees strongly bent, body weight on the back (right) leg. At the same time he LOWERS the lance tip until the whole lance is LEVEL, parallel to the ground, held just above his belt. He pulls the level lance far back: rear hand behind his right hip, front hand in front of his belly.
+1.1-1.4s HIT: he EXPLODES into a deep lunge toward the LEFT edge of the image: the front (left) foot takes one big stamping step to the left, front knee bent 90 degrees, back leg stretched completely straight behind him, torso leaning forward. The lance shoots straight forward to the LEFT, LEVEL, at the height just above his belt, like stabbing an enemy in the belly. The front arm is stretched out LOW, below shoulder height.
+1.4-2.0s FREEZE: he freezes in the deep lunge: the lance is still level, parallel to the ground, just above belt height, its tip pointing at the LEFT edge of the image. Coat tails fly out behind him.
 2.0-3.2s RECOVER: he pulls the front foot back and returns to the ready position.
 3.2-4.0s HOLD: exactly the same stance and position as the first frame.
 
 IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the low coiled pose and the long lunge pose must be very big. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one lance, always one rigid straight shaft, both hands always on it. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: LANCE HEIGHT: during the wind-up, hit and freeze the lance stays level just above belt height, and its tip is always LOWER than his shoulders. He never points or stabs upward, never toward the sky, and never lifts the lance to his shoulder or head. Exactly one lance, always one rigid straight shaft, both hands always on it. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -255,8 +255,8 @@ An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a chi
 Exact timing:
 0.0-0.4s HOLD: exactly the stance of the first frame, still.
 0.4-1.1s WIND-UP: he sinks LOW into a crouch, both knees strongly bent, weight on the back leg, shoulders twisted, the spear pulled far back beside his hip, shield up.
-1.1-1.4s HIT: he EXPLODES into a deep lunge toward the lower-right: the front foot takes one big stamping step, front knee bent 90 degrees, back leg stretched straight, the whole torso leaning far forward, the spear driven out in one straight line with the full body weight behind it.
-1.4-2.0s FREEZE: he freezes in the deep lunge: back leg, back, arm and spear form one long line.
+1.1-1.4s HIT: he EXPLODES into a deep lunge toward the RIGHT: the front foot takes one big stamping step, front knee bent 90 degrees, back leg stretched straight, the whole torso leaning far forward, the spear shooting straight forward to the RIGHT, almost level, at the height just above his belt, like stabbing an enemy in the belly.
+1.4-2.0s FREEZE: he freezes in the deep lunge: the spear still almost level just above belt height.
 2.0-3.2s RECOVER: he pulls the front foot back and returns to the ready position.
 3.2-4.0s HOLD: exactly the same stance and position as the first frame.
 
