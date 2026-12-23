@@ -313,3 +313,9 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - **門高 47px**，略高於人物。
 - 檢查：外緣灰白點必須為 0。
 - 展示：`assets/walk/v4/roster.gif`（全員四方向）、`assets/walk/v4/preview_in_scene.gif`、`assets/scene/baked_ch1_grid.png`。
+
+## 雜兵做法（2026-12-23 定案）
+
+以我們自己的角色站姿（葛雷、老德）為底，用 PixelLab `edit-image-pixen` 改裝（1 點），再用 `create-character-v3` 參考圖模式、`n_directions: 4` 轉四方向（1 點），一個兵種共 2 點。免費版一次只能跑一張，要依序送。成品站姿在 `docs/handoff/assets/grunts/`，踏步四拍由 `tools/march_from_stand.py` 產生。目前六種：bandit、archer、guard、knight、merc、heavy。程式換色拼裝的舊做法已廢棄。
+
+章節地圖用 `python3 tools/mapbaker/chapters.py <輸出> [ch1 ch2 ch3 ch4 camp village hall]` 重烤；音效與配樂由 `tools/make_audio.py` 合成，屬暫用。

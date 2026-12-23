@@ -96,6 +96,8 @@ class Baker:
         fine = nd.gaussian_filter(self.rng.rand(self.h, self.w), .66)
         fine = (fine - fine.mean()) / fine.std()
         gv = .46 + fine * .112 + (big - .5) * .16 + (mid - .5) * .10
+        shade = self.noise(90) + (self.n1 - .5) * .35 + (self.n3 - .5) * .12
+        gv = gv - np.clip((shade - .60) * 5, 0, 1) * .10  # 成片的暗草
         img = ramp("grass", gv, .15)
         # 土路：整片粗糙岩土，用高度圖打光（左上受光）
         dirt = self.field("=B", 4, 11)
@@ -218,7 +220,7 @@ class Baker:
         self.img[m] = ramp("leaf", val + (lv - .5) * .55)[m]
         self.ink(before)
 
-    def pine(self, cx, by, s=1.0):
+    def pine(self, cx, by, s=1.0, pal="pine"):
         """胖針葉樹：外形由三段裙擺組成，表面柔和打光加斜向枝條。"""
         self.shadow(cx + 6 * s, by - 1, 14 * s, 6 * s, .62)
         before = self.img.copy()
@@ -240,13 +242,14 @@ class Baker:
         bough = np.sin((self.y + np.abs(dx) * -.55) * 1.15 / s + self.n3 * 5) * .07
         v = .74 - t * .32 - step * .20 + bough + (self.px - .5) * .16 + self.rng.uniform(-.06, .06)
         v = np.where(u > base - .05, v - .16, v)
-        self.img[m] = ramp("pine", v, .2)[m]
+        self.img[m] = ramp(pal, v, .2)[m]
         self.ink(before)
 
-    def grove(self, cx, by):
-        """森林格：前後兩排小樹，密而不亂。"""
-        for ox, oy, k in ((-12, -17, .88), (11, -15, .92), (-1, 0, 1.04)):
-            self.pine(cx + ox + self.rng.randint(-2, 3), by + oy + self.rng.randint(-1, 2), k * self.rng.uniform(.94, 1.08))
+    def grove(self, cx, by, pal="pine"):
+        """森林格：一前一後兩棵，看得出一棵一棵的樹。"""
+        q = self.rng.choice([-1, 1])
+        self.pine(cx - 9 * q + self.rng.randint(-2, 3), by - 15 + self.rng.randint(-2, 3), self.rng.uniform(.98, 1.08), pal)
+        self.pine(cx + 8 * q + self.rng.randint(-2, 3), by + self.rng.randint(-2, 2), self.rng.uniform(1.04, 1.16), pal)
 
     INK = np.array([30, 19, 14.0])
 
@@ -264,6 +267,8 @@ class Baker:
             self.img[int(y), int(x)] = c
 
     def rect(self, x0, y0, x1, y1, name, fn):
+        if y1 <= max(y0, 0) or x1 <= max(x0, 0):
+            return
         ys, xs = slice(max(y0, 0), min(y1, self.h)), slice(max(x0, 0), min(x1, self.w))
         v = fn(self.x[ys, xs] - x0, self.y[ys, xs] - y0)
         self.img[ys, xs] = ramp(name, v.astype(float) + (self.px[ys, xs] - .5) * .10, .2)
