@@ -123,7 +123,7 @@ LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LE
     dummy = "" if v == "back" else "\n\nThe SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below."
     nth = "SECOND" if v == "back" else "THIRD"
     design = f"from the {nth} image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style" if ref == "sheet" else "(described in words)"
-    return f"""Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: {who}. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.{dummy}
+    return f"""Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: {who}. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.{dummy}
 
 DESIGN {design}:
 {look}

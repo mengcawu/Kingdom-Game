@@ -7,7 +7,7 @@
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the young lancer. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the young lancer. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 short wine-red Caesar haircut, a small silver earring on his left ear, a long deep-maroon coat worn open with a very tall stand-up collar and thin silver trim, a slim brown belt, white trousers, dark-brown boots. From behind, the maroon coat covers his back. He is on foot: no horse.
@@ -57,7 +57,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the veteran heavy knight. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the veteran heavy knight. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 short messy wine-red hair with grey at the temples, a short full wine-red beard (only its edge may show), heavy dark-steel plate armour with big round shoulder plates, a short dark wine-red tabard at the waist, steel boots. No cape, no helmet.
@@ -107,7 +107,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the mountain bandit. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the mountain bandit. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -159,7 +159,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the bandit archer. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the bandit archer. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -211,7 +211,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the bandit chief. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the bandit chief. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -263,7 +263,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the young archer girl. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the young archer girl. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 honey-blonde hair in a HIGH PONYTAIL tied with a mustard-yellow ribbon, a cream-white shirt with rolled sleeves, a mustard-yellow scarf, a brown leather vest, a brown belt, dark-olive shorts, brown boots, a brown quiver crossing her back diagonally with arrow tips behind her RIGHT shoulder.
@@ -313,7 +313,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the city guard spearman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the city guard spearman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -365,7 +365,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the kingdom knight. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the kingdom knight. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -417,7 +417,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the young thief. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the young thief. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 an olive-green hood that is always UP with a thin brass trim line, a short olive hooded cloak to the waist, a dark-charcoal jacket, a brown belt with small pouches and an empty dagger sheath across the back of the belt, dark-brown trousers, dark-brown boots. Slim and short.
@@ -467,7 +467,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hooded friar. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the hooded friar. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -519,7 +519,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the kingdom knight captain. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the kingdom knight captain. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -571,7 +571,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the kingdom knight captain. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the kingdom knight captain. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 long dark-brown wavy hair falling over her LEFT shoulder, polished silver plate armour with round shoulder plates and thin gold edging, a short emerald-green cape covering her upper back, silver boots, an empty dark-green scabbard at her LEFT hip (LEFT side of the image). On foot: no horse, no helmet.
@@ -621,7 +621,7 @@ Background stays flat solid pure magenta #FF00FF for the whole clip. No slash tr
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the young cleric. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the young cleric. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style:
 very long straight silver-lavender hair covering most of her back, a thin braid on her LEFT side with a tiny white ribbon, a long white cleric's robe with a lavender sash and thin gold trim, a short white capelet, white boots.
@@ -671,7 +671,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hired swordsman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the hired swordsman. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -723,7 +723,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the heavy armoured soldier. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the heavy armoured soldier. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -775,7 +775,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the hooded mage. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the hooded mage. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
@@ -827,7 +827,7 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ### 1. 站姿（16:9）
 ```
-Use the FIRST image ONLY for drawing style, line thickness, colouring, body proportions, camera height and figure size. Draw a DIFFERENT character: the enemy commander. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
+Use the FIRST image ONLY for drawing style, line thickness, colouring and body proportions (NOT its figure size or position: see FRAME). Draw a DIFFERENT character: the enemy commander. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 The SECOND image is a grey dummy, ONLY a measuring guide: match its head size, body proportions, front viewpoint, height and position in the frame. Head, shoulders, belt, crotch, knees and soles must be at the same heights as on the dummy. Do NOT draw a dummy, do NOT copy its grey colour; the arms follow the POSE below.
 
