@@ -95,20 +95,12 @@ C = [
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
-DONE = set()  # 使用者已定案的站姿
+DONE = {"bandit"}  # 使用者已定案的站姿
 
 # 全部用「編輯底圖」，不從零生成：底圖已有正確比例與畫風。規則見 docs/handoff/BATTLE_ART_RULES.md
 def still(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]
-    if i == "bandit": return """Edit the FIRST image. Redraw the SAME picture of the SAME man; this is not a new character.
-
-KEEP EXACTLY UNCHANGED: his pose, silhouette, small head size, long legs, muscular adult body, face, narrow eyes, headband, mask, open vest with bare chest, rope belt, trousers, shoes, axe, his size and position in the frame, the empty space around him, the flat green #00FF00 background.
-
-CHANGE ONLY THE RENDERING, using the SECOND image as the example: the same clean dark outlines, the same crisp shading with a few clear tones on each part, the same tidy cloth folds. Remove the rough painted brush strokes, dirt and texture.
-
-Trace the FIRST image: every body part stays in the same place and has the same size. He is a dangerous grown man of about 35 with a small head. NOT a boy, NOT cute, NOT a cartoon, NO big eyes, NO bigger head. Take nothing else from the SECOND image: not its hair, clothes, sword or viewpoint.
-"""
     if v == "back":
         view = f"seen from BEHIND, facing away toward the UPPER-LEFT, face not visible. {His} LEFT hand is on the LEFT side of the image, {his} RIGHT hand on the RIGHT side."
     else:
@@ -128,7 +120,7 @@ REMOVE everything that belonged to the old character: {OLD[v]}.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. {back} No ground, no shadow, no effects, no text.
 """
-OLD = {"back":"the brown hair, the navy vest, the blue cape, the shoulder plate, the straps, the sword and the scabbard", "front":"the red headband, the mask, the vest, the rope belt and the axe"}
+OLD = {"back":"the brown hair, the navy vest, the blue cape, the shoulder plate, the straps, the sword and the scabbard", "front":"the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe"}
 
 T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
 KIND = {"gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
@@ -164,7 +156,7 @@ def main():
         cards.append(f"<h2>第 {ch} 章</h2>")
         for c in [c for c in C if c[2]==ch]:
             r1 = "base_back.png" if c[3]=="back" else "bandit_still.png"
-            r2t = "　② base_back.png" if c[0]=="bandit" else f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
+            r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
             done = c[0] in DONE
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), video(c)
@@ -178,7 +170,7 @@ h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先在 FLOW 用「編輯圖片」換角色，再把結果當第一格放進 MUSE。第一張參考圖是<b>底圖</b>，順序不能對調。<b>先做山賊</b>；山賊定案後，其他正面角色的底圖一律換成新的山賊圖。洛恩已完成，不在清單內。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先在 FLOW 用「編輯圖片」換角色，再把結果當第一格放進 MUSE。第一張參考圖是<b>底圖</b>，順序不能對調。正面角色底圖是 bandit_still.png，背面角色底圖是 base_back.png。山賊站姿已完成，直接做影片；洛恩全部完成，不在清單內。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))

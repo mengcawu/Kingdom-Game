@@ -79,17 +79,21 @@ Background stays flat solid pure green #00FF00 for the whole clip. No slash trai
 
 ## 第 1 章｜山賊｜正面・朝右下
 
-參考圖：① bandit_still.png　② base_back.png
+參考圖：① bandit_still.png（只放這一張）
 
 ### 1. 站姿（16:9）
 ```
-Edit the FIRST image. Redraw the SAME picture of the SAME man; this is not a new character.
+Edit the FIRST image: replace the character with the mountain bandit.
 
-KEEP EXACTLY UNCHANGED: his pose, silhouette, small head size, long legs, muscular adult body, face, narrow eyes, headband, mask, open vest with bare chest, rope belt, trousers, shoes, axe, his size and position in the frame, the empty space around him, the flat green #00FF00 background.
+KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
 
-CHANGE ONLY THE RENDERING, using the SECOND image as the example: the same clean dark outlines, the same crisp shading with a few clear tones on each part, the same tidy cloth folds. Remove the rough painted brush strokes, dirt and texture.
+NEW CHARACTER: messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, cloth-wrapped shins, dark-brown shoes.
 
-Trace the FIRST image: every body part stays in the same place and has the same size. He is a dangerous grown man of about 35 with a small head. NOT a boy, NOT cute, NOT a cartoon, NO big eyes, NO bigger head. Take nothing else from the SECOND image: not its hair, clothes, sword or viewpoint.
+NEW POSE: Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
+
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
+
+An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
 
 ### 2. 攻擊影片（第一格放站姿圖）
@@ -125,7 +129,7 @@ NEW CHARACTER: a dark-green hood and short scarf over messy brown hair, face vis
 
 NEW POSE: Feet apart, body turned a little sideways. A wooden bow in his LEFT hand (RIGHT side of the image), held upright and pointing toward the lower-right. His right hand holds one arrow on the string, not drawn yet. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Change the background to completely flat pure magenta #FF00FF. No ground, no shadow, no effects, no text.
 ```
@@ -163,7 +167,7 @@ NEW CHARACTER: Copy the face, hair and outfit from the SECOND image (character d
 
 NEW POSE: Feet wide, a huge heavy man. One big battle axe held in both hands diagonally in front of his chest, the axe head at the upper-left of the image. An arrogant grin. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -239,7 +243,7 @@ NEW CHARACTER: a round open-faced grey steel helmet covering the ears, a young c
 
 NEW POSE: Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -277,7 +281,7 @@ NEW CHARACTER: a closed polished-steel great helm with one narrow dark eye slit 
 
 NEW POSE: Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -353,7 +357,7 @@ NEW CHARACTER: a flat wide-brimmed brown cap with ONE round yellow gem in the ce
 
 NEW POSE: Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -391,7 +395,7 @@ NEW CHARACTER: Copy the face, hair and outfit from the SECOND image (character d
 
 NEW POSE: Feet apart, elegant fencing stance, chin up, determined eyes. A straight steel longsword in her RIGHT hand (LEFT side of the image), the blade pointing up and toward the lower-right enemy. Her left hand is held back for balance. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. Her RIGHT hand is on the LEFT side of the image, her LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Change the background to completely flat pure magenta #FF00FF. No ground, no shadow, no effects, no text.
 ```
@@ -505,7 +509,7 @@ NEW CHARACTER: short spiky jet-black hair, sharp dark eyes, a small scar on one 
 
 NEW POSE: Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -543,7 +547,7 @@ NEW CHARACTER: a closed black iron helmet with two short curved horns and a thin
 
 NEW POSE: Feet wide, like a wall. A large square-headed iron war hammer in his RIGHT hand (LEFT side of the image), raised beside his head. A tall black shield with a red border on his LEFT arm (RIGHT side of the image) covering half his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -581,7 +585,7 @@ NEW CHARACTER: a big dark-violet pointed hood; the face is completely black shad
 
 NEW POSE: Standing upright, slightly hunched, both arms low and a little away from the body, black-gloved hands open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
@@ -619,7 +623,7 @@ NEW CHARACTER: Copy the face, hair and outfit from the SECOND image (character d
 
 NEW POSE: Upright and arrogant, feet slightly apart. A slim sabre in his RIGHT hand (LEFT side of the image), the point low toward the lower-right. His left hand rests behind his back. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
-REMOVE everything that belonged to the old character: the red headband, the mask, the vest, the rope belt and the axe.
+REMOVE everything that belonged to the old character: the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Keep the flat pure green #00FF00 background. No ground, no shadow, no effects, no text.
 ```
