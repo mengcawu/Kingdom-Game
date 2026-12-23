@@ -1,7 +1,7 @@
 extends Node2D
 ## 戰棋介面：格子資訊、單位狀態、十字指令、傷害預測、訊息。
 
-const OFF := [Vector2(0, -54), Vector2(-60, 0), Vector2(60, 0), Vector2(0, 54)]  # 上 左 右 下
+const OFF := [Vector2(0, -54), Vector2(-60, 0), Vector2(60, 0), Vector2(0, 54), Vector2(60, -54)]  # 上 左 右 下 右上
 const DIRI := {Vector2i.UP: 0, Vector2i.LEFT: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 3}
 
 var stage
@@ -45,7 +45,7 @@ func _menu_rect(i: int) -> Rect2:
 
 
 func cross(c: Vector2, items: Array, def := 0) -> int:
-	menu_c = c.clamp(Vector2(90, 84), Vector2(550, 248))
+	menu_c = c.clamp(Vector2(90, 84), Vector2(422, 180))
 	menu = items
 	menu_i = def
 	var got := -1
@@ -53,15 +53,18 @@ func cross(c: Vector2, items: Array, def := 0) -> int:
 		var e: Dictionary = await G.inp
 		var hov := -1
 		if e.has("pos"):
-			for i in 4:
+			for i in items.size():
 				if not items[i].is_empty() and _menu_rect(i).has_point(e.pos):
 					hov = i
 		if e.k == "hover" and hov >= 0 and hov != menu_i:
 			menu_i = hov
 			G.sfx("cursor")
 		elif e.k == "dir":
-			if not items[DIRI[e.dir]].is_empty():
-				menu_i = DIRI[e.dir]
+			var n: int = DIRI[e.dir]
+			if items.size() > 4 and (menu_i == 0 and n == 2 or menu_i == 2 and n == 0):  # 上＋右＝右上角的狀態
+				n = 4
+			if not items[n].is_empty():
+				menu_i = n
 				G.sfx("cursor")
 		elif e.k == "back" or e.k == "ok" and e.mouse and hov < 0:
 			G.sfx("cancel")
@@ -79,7 +82,7 @@ func cross(c: Vector2, items: Array, def := 0) -> int:
 
 
 func _list_rect(i: int) -> Rect2:
-	return Rect2(210, 96 + i * 34, 220, 32)
+	return Rect2(56 + i % 2 * 202, 74 + i / 2 * 36, 198, 34)  # 兩欄
 
 
 func choose(items: Array) -> int:
@@ -96,7 +99,7 @@ func choose(items: Array) -> int:
 		if e.k == "hover" and hov >= 0:
 			list_i = hov
 		elif e.k == "dir":
-			list_i = posmod(list_i + e.dir.y, items.size())
+			list_i = clampi(list_i + e.dir.y * 2 + e.dir.x, 0, items.size() - 1)
 			G.sfx("cursor")
 		elif e.k == "back" or e.k == "ok" and e.mouse and hov < 0:
 			G.sfx("cancel")
@@ -155,7 +158,7 @@ func banner(s: String, side: int) -> void:
 
 # ---- 繪製 ----
 func forecast_rect() -> Rect2:
-	return Rect2(150, 6, 340, 96) if forecast and stage.screen(forecast.t.cell).y > 150 else Rect2(150, 258, 340, 96)
+	return Rect2(86, 6, 340, 96) if forecast and stage.screen(forecast.t.cell).y > 144 else Rect2(86, 186, 340, 96)
 
 
 func _draw() -> void:
@@ -184,35 +187,35 @@ func _draw() -> void:
 		G.panel(self, Rect2(p, Vector2(w, 24)), Color8(58, 40, 26))
 		G.text(self, p + Vector2(8, 4), s, 16, G.GOLD if menu[menu_i].on else G.DIM)
 	if not list.is_empty():
-		G.panel(self, Rect2(200, 66, 240, 38 + list.size() * 34 + 26))
-		G.text(self, Vector2(212, 74), "道具", 16, G.GOLD)
+		G.panel(self, Rect2(46, 44, 420, 58 + ceili(list.size() / 2.0) * 36))
+		G.text(self, Vector2(60, 52), "道具", 16, G.GOLD)
 		for i in list.size():
 			var r := _list_rect(i)
 			if i == list_i:
 				draw_rect(r, Color8(84, 52, 26))
-			draw_texture(G.tex("ui/ic_%s" % DB.ITEM[list[i]].ic), r.position)
-			G.text(self, r.position + Vector2(42, 8), DB.ITEM[list[i]].name, 16)
-		G.text(self, Vector2(204, 104 + list.size() * 34), DB.ITEM[list[list_i]].desc, 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 232)
+			draw_texture(G.tex("ui/ic_%s" % DB.ITEM[list[i]].ic), r.position + Vector2(1, 1))
+			G.text(self, r.position + Vector2(42, 9), DB.ITEM[list[i]].name, 16)
+		G.text(self, Vector2(46, 82 + ceili(list.size() / 2.0) * 36), DB.ITEM[list[list_i]].desc, 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 420)
 	if msg != "":
 		var w := G.width(msg, 16) + 32
-		var r := Rect2((640 - w) / 2, 300, w, 34)
+		var r := Rect2((512 - w) / 2, 236, w, 34)
 		G.panel(self, r)
 		G.text(self, r.position + Vector2(16, 9), msg, 16)
 	for p in pops:
 		var q: Vector2 = p.p + Vector2(-20, -40 - 18 * minf(p.t * 3, 1))
 		G.text(self, q, p.s, 16, p.c, HORIZONTAL_ALIGNMENT_CENTER, 40)
 	if not goal_lines.is_empty():
-		G.panel(self, Rect2(150, 90, 340, 60 + goal_lines.size() * 26))
-		G.text(self, Vector2(150, 102), "任務目標", 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
+		G.panel(self, Rect2(86, 60, 340, 60 + goal_lines.size() * 26))
+		G.text(self, Vector2(86, 72), "任務目標", 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
 		for i in goal_lines.size():
-			G.text(self, Vector2(180, 132 + i * 26), goal_lines[i], 16)
+			G.text(self, Vector2(116, 102 + i * 26), goal_lines[i], 16)
 	if not lv.is_empty():
 		_draw_lv()
 	if not ban.is_empty():
 		_draw_banner()
 	if hint != "" and forecast.is_empty() and list.is_empty() and ban.is_empty() and msg == "":
 		var w := G.width(hint, 11) + 24
-		var r := Rect2((640 - w) / 2, 4, w, 21)
+		var r := Rect2((512 - w) / 2, 4, w, 21)
 		draw_rect(r, Color(0.06, 0.05, 0.07, 0.86))
 		draw_rect(r, G.BRONZE, false, 1)
 		G.text(self, r.position + Vector2(12, 5), hint, 11, G.GOLD)
@@ -223,16 +226,16 @@ func _draw_info() -> void:
 	if not stage.inside(c):
 		return
 	var p: Vector2 = stage.screen(c)
-	var right := p.x < 330
+	var right := p.x < 264
 	var t: Array = stage.terrain(c)
-	var r := Rect2(480 if right else 6, 318, 154, 36)  # 右下或左下：地形
+	var r := Rect2(352 if right else 6, 246, 154, 36)  # 右下或左下：地形
 	G.panel(self, r)
 	G.text(self, r.position + Vector2(10, 7), t[0])
 	if t[1] >= 0:
 		G.text(self, r.position + Vector2(10, 20), "攻%+d%% 防%+d%% 閃%+d 步%d" % [roundi(t[2] * 100), roundi(t[3] * 100), t[4], t[1]], 11, G.DIM)
 	var u = stage.unit_at(c)
 	if u:
-		_draw_unit(u, Vector2(432 if right else 6, 268))
+		_draw_unit(u, Vector2(304 if right else 6, 196))
 
 
 func _draw_unit(u, p: Vector2) -> void:  # 只放名字、等級、體力；其餘看「狀態」
@@ -269,38 +272,38 @@ func status(u, group: Array) -> void:
 func _draw_status() -> void:
 	var u = stat
 	var d: Dictionary = DB.CHAR[u.id]
-	draw_rect(Rect2(0, 0, 640, 360), Color(0.02, 0.02, 0.03, 0.55))
-	G.panel(self, Rect2(60, 26, 150, 150))  # 左上：頭像；沒有頭像的小兵放大地圖上的樣子（都畫在高清層）
-	G.panel(self, Rect2(214, 26, 366, 150))
-	G.text(self, Vector2(228, 38), u.uname, 16, name_col(u))
-	G.text(self, Vector2(236 + G.width(u.uname, 16), 38), d.cls, 16, G.DIM)
-	G.text(self, Vector2(508, 38), "LV %d" % u.lv, 16, G.GOLD)
-	G.text(self, Vector2(228, 64), "體力", 16, G.DIM)
-	G.bar(self, Rect2(272, 68, 200, 8), u.hp, u.hp_max)
-	G.text(self, Vector2(488, 64), "%d / %d" % [u.hp, u.hp_max], 16)
+	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.03, 0.55))
+	G.panel(self, Rect2(8, 6, 144, 144))  # 左上：頭像；沒有頭像的小兵放大地圖上的樣子（都畫在高清層）
+	G.panel(self, Rect2(155, 6, 349, 144))
+	G.text(self, Vector2(168, 16), u.uname, 16, name_col(u))
+	G.text(self, Vector2(176 + G.width(u.uname, 16), 16), d.cls, 16, G.DIM)
+	G.text(self, Vector2(444, 16), "LV %d" % u.lv, 16, G.GOLD)
+	G.text(self, Vector2(168, 40), "體力", 16, G.DIM)
+	G.bar(self, Rect2(210, 44, 196, 8), u.hp, u.hp_max)
+	G.text(self, Vector2(418, 40), "%d / %d" % [u.hp, u.hp_max], 16)
 	if u.side == 0:
-		G.text(self, Vector2(228, 86), "經驗", 16, G.DIM)
-		G.bar(self, Rect2(272, 90, 200, 8), u.xp, 100, Color8(48, 44, 52))
-		G.text(self, Vector2(488, 86), "%d / 100" % u.xp, 16)
-	draw_rect(Rect2(228, 110, 338, 1), G.BRONZE_D)
+		G.text(self, Vector2(168, 62), "經驗", 16, G.DIM)
+		G.bar(self, Rect2(210, 66, 196, 8), u.xp, 100, Color8(48, 44, 52))
+		G.text(self, Vector2(418, 62), "%d / 100" % u.xp, 16)
+	draw_rect(Rect2(168, 86, 322, 1), G.BRONZE_D)
 	var n := [["攻擊", u.ap], ["防禦", u.dp], ["移動", u.mv], ["命中", u.hit + u.dx], ["閃避", u.dx], ["射程", "%d～%d" % u.rng if u.rng[1] > 1 else "1"]]
 	for i in 6:
-		var p := Vector2(228 + i % 3 * 116, 120 + i / 3 * 25)
+		var p := Vector2(168 + i % 3 * 112, 96 + i / 3 * 25)
 		G.text(self, p, n[i][0], 16, G.DIM)
 		G.text(self, p + Vector2(46, 0), str(n[i][1]), 16)
-	G.panel(self, Rect2(60, 180, 520, 142))
-	G.text(self, Vector2(76, 190), "兵器與道具", 16, G.GOLD)
+	G.panel(self, Rect2(8, 153, 496, 114))
+	G.text(self, Vector2(20, 159), "兵器與道具", 11, G.GOLD)
 	var rows: Array = [[d.ic, d.wpn, "隔一格也能攻擊" if u.rng == [1, 2] else "只能遠射，不能貼身" if u.rng[0] > 1 else "近戰"]]
 	for it in u.items:
 		rows.append([DB.ITEM[it].ic, DB.ITEM[it].name, "體力 +%d" % DB.ITEM[it].heal])
-	for i in mini(rows.size(), 6):
-		var p := Vector2(74 + i % 2 * 252, 212 + i / 2 * 35)
-		draw_rect(Rect2(p, Vector2(34, 34)), G.BRONZE_D)
-		draw_rect(Rect2(p + Vector2(1, 1), Vector2(32, 32)), Color8(64, 40, 28))
-		draw_texture(G.tex("ui/ic_%s" % rows[i][0]), p + Vector2(1, 1))
-		G.text(self, p + Vector2(42, 3), rows[i][1], 16)
-		G.text(self, p + Vector2(42, 21), rows[i][2], 11, G.DIM)
-	G.text(self, Vector2(0, 330), "方向鍵看其他人　　確定或 Esc 關閉", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 640)
+	for i in mini(rows.size(), 9):
+		var p := Vector2(18 + i % 3 * 162, 179 + i / 3 * 29)
+		draw_rect(Rect2(p, Vector2(28, 28)), G.BRONZE_D)
+		draw_rect(Rect2(p + Vector2(1, 1), Vector2(26, 26)), Color8(64, 40, 28))
+		draw_texture_rect(G.tex("ui/ic_%s" % rows[i][0]), Rect2(p + Vector2(1, 1), Vector2(26, 26)), false)
+		G.text(self, p + Vector2(34, -1), rows[i][1], 16)
+		G.text(self, p + Vector2(34, 16), rows[i][2], 11, G.DIM)
+	G.text(self, Vector2(0, 272), "方向鍵看其他人　　確定或 Esc 關閉", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 512)
 
 
 func _paint_hd(c: Node2D) -> void:
@@ -309,12 +312,12 @@ func _paint_hd(c: Node2D) -> void:
 	var u = stat if stat else lv.get("u")
 	if u == null:
 		return
-	var r := Rect2(63, 29, 144, 144) if stat else Rect2(182, 118, 96, 96)
+	var r := Rect2(11, 9, 138, 138) if stat else Rect2(118, 90, 96, 96)
 	if ResourceLoader.exists("res://assets/portraits/%s.webp" % u.id):
 		c.draw_texture_rect(G.tex("portraits/" + u.id), r, false)
 	else:
 		c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		c.draw_texture_rect(u.sprite.sprite_frames.get_frame_texture("down", int(Time.get_ticks_msec() / 280.0) % 4), Rect2(75, 41, 120, 120), false)
+		c.draw_texture_rect(u.sprite.sprite_frames.get_frame_texture("down", int(Time.get_ticks_msec() / 280.0) % 4), Rect2(20, 18, 120, 120), false)
 		return
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
@@ -345,33 +348,33 @@ func _draw_forecast() -> void:
 
 func _draw_lv() -> void:
 	var u = lv.u
-	G.panel(self, Rect2(170, 84, 300, 164))
-	G.panel(self, Rect2(179, 115, 102, 102))
-	G.text(self, Vector2(170, 94), "%s　升到 LV %d" % [u.uname, u.lv], 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 300)
+	G.panel(self, Rect2(106, 56, 300, 164))
+	G.panel(self, Rect2(115, 87, 102, 102))
+	G.text(self, Vector2(106, 66), "%s　升到 LV %d" % [u.uname, u.lv], 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 300)
 	var i := 0
 	for k in [["體力", "hp", u.hp_max], ["攻擊", "ap", u.ap], ["防禦", "dp", u.dp], ["速度", "dx", u.dx]]:
-		var y := 122 + i * 24
-		G.text(self, Vector2(296, y), k[0], 16, G.DIM)
-		G.text(self, Vector2(350, y), str(k[2]), 16)
-		G.text(self, Vector2(396, y), "+%d" % lv.d[k[1]], 16, G.GREEN)
+		var y := 94 + i * 24
+		G.text(self, Vector2(232, y), k[0], 16, G.DIM)
+		G.text(self, Vector2(286, y), str(k[2]), 16)
+		G.text(self, Vector2(332, y), "+%d" % lv.d[k[1]], 16, G.GREEN)
 		i += 1
 
 
 func _draw_banner() -> void:
 	var v: float = ban.v
 	var a := v if v < 1 else 2 - v
-	draw_rect(Rect2(0, 0, 640, 360), Color(0.02, 0.02, 0.04, 0.35 * a))
+	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.04, 0.35 * a))
 	var h := roundf(52 * a)
-	draw_rect(Rect2(0, 180 - h / 2, 640, h), Color8(22, 30, 52) if ban.side == 0 else Color8(56, 18, 16))
-	for y in [180 - h / 2, 180 + h / 2 - 1]:
-		draw_rect(Rect2(0, y, 640, 1), G.BRONZE)
+	draw_rect(Rect2(0, 144 - h / 2, 512, h), Color8(22, 30, 52) if ban.side == 0 else Color8(56, 18, 16))
+	for y in [144 - h / 2, 144 + h / 2 - 1]:
+		draw_rect(Rect2(0, y, 512, 1), G.BRONZE)
 	var s: String = ban.s
 	var w := G.width(s, 16) * 2
 	var o := (1 - v) * 420 if v < 1 else 0.0
 	var half: int = s.length() / 2
 	draw_set_transform(Vector2.ZERO, 0, Vector2(2, 2))
 	if v <= 1:
-		var x := (640 - w) / 4
-		G.text(self, Vector2(x - o / 2, 82), s.left(half), 16, G.PAPER)
-		G.text(self, Vector2(x + G.width(s.left(half), 16) + o / 2, 82), s.substr(half), 16, G.PAPER)
+		var x := (512 - w) / 4
+		G.text(self, Vector2(x - o / 2, 64), s.left(half), 16, G.PAPER)
+		G.text(self, Vector2(x + G.width(s.left(half), 16) + o / 2, 64), s.substr(half), 16, G.PAPER)
 	draw_set_transform(Vector2.ZERO)

@@ -29,6 +29,7 @@ signal done
 func _ready() -> void:
 	layer = 20
 	visible = false
+	scale = Vector2(0.8, 0.8)  # 內部座標 640×360 → 畫面 512×288
 	if info.is_empty():
 		info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/battle.json"))
 	back.centered = false
@@ -43,6 +44,7 @@ func _ready() -> void:
 		sh[k].texture = G.tex("ui/shadow_%s" % ["ally", "enemy"][k])
 		add_child(sh[k])
 	add_child(pan)
+	pan.scale = Vector2(1.25, 1.25)
 	pan.draw.connect(_draw_panels)
 	for k in [1, 0]:
 		spr[k] = Sprite2D.new()
@@ -109,7 +111,7 @@ func _draw_panels() -> void:
 		var solo = cur.get("only", -1)
 		if solo != -1 and solo != k:
 			continue
-		var p := Vector2(436, 4) if k == 0 else Vector2(6, 310)
+		var p := Vector2(310, 0) if k == 0 else Vector2(4, 243)
 		var u: Dictionary = who[k]
 		var h: int = cur.hp[k]
 		G.panel(pan, Rect2(p, Vector2(198, 44)))

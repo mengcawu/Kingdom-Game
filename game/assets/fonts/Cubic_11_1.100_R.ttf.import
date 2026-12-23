@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Cubic_11_1.100_R.ttf-8bb41caa8ddb0df9eb2683b8
 [params]
 
 Rendering=null
-antialiasing=0
+antialiasing=1
 generate_mipmaps=false
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false

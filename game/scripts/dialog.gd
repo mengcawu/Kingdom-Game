@@ -1,18 +1,21 @@
 extends Node2D
-## 對話框與過場字卡。視窗從說話者的格子展開；說話者在畫面上半就放上面，否則放下面。
+## 對話與過場字卡。大張去背立繪站在右側、不加框，下方是整條半透明文字帶，名字置中。
 
 const SPEED := 28.0  # 每秒字數
 
-var win := Rect2()
+const BAND := 196.0  # 文字帶上緣
+var rise := 0.0  # 文字帶升起的程度
+var slide := 1.0
+var bust: Texture2D
+var mob := {}
+var _who := ""
 var name_s := ""
 var body: PackedStringArray = []
 var shown := 0.0
 var total := 0
-var por: Texture2D
 var _pic: Node2D
 var phase := 0  # 0 關 1 展開中 2 顯示中 3 字卡
 var skip := false  # 本段劇情略過
-var top := false
 var _t := 0.0
 var _tick := 0
 var card_a := 0.0
@@ -23,17 +26,31 @@ var skippable := false
 
 
 func _ready() -> void:
-	_pic = G.hd_layer(self, func(c):
-		if phase == 2 and por:
-			c.draw_texture_rect(por, Rect2(_por_pos(), Vector2(96, 96)), false))
+	_pic = G.hd_layer(self, _paint_bust)
+	_pic.show_behind_parent = true  # 立繪在文字帶後面、地圖前面
 
 
-func _por_pos() -> Vector2:
-	return win.position + Vector2(10, 4 if top else -4)
+## 立繪靠右下，右緣貼齊畫面，下緣藏在文字帶後；換人說話時從右邊滑入
+func _paint_bust(c: Node2D) -> void:
+	if phase != 2 or bust == null and mob.is_empty():
+		return
+	var x := (1.0 - ease(slide, 0.3)) * 46.0
+	var tone := Color(1, 1, 1, clampf(slide * 1.6, 0, 1))
+	if bust:
+		var z := bust.get_size() / 3.5
+		c.draw_texture_rect(bust, Rect2(Vector2(512 - z.x + x, 262 - z.y), z), false, tone)
+	else:  # 小兵沒有立繪：用戰鬥圖的上半身，左右翻過來朝向畫面中央
+		var t: Texture2D = mob.tex
+		var h := t.get_height()
+		var z := Vector2(t.get_width(), h) / 1.6
+		c.draw_set_transform(Vector2(512 + 14 + x, 256 - z.y * 0.62), 0, Vector2(-1, 1))
+		c.draw_texture_rect_region(t, Rect2(Vector2.ZERO, z), Rect2(0, 0, t.get_width(), h), tone)
+		c.draw_set_transform(Vector2.ZERO)
 
 
 func _process(delta: float) -> void:
 	_t += delta
+	slide = minf(1.0, slide + delta * 4.5)
 	if phase == 2 and shown < total:
 		shown = minf(shown + SPEED * delta, total)
 		if int(shown / 2) != _tick:
@@ -56,24 +73,24 @@ func _wrap(s: String, cols: int) -> PackedStringArray:
 	return out
 
 
-## who：DB 或頭像 id；顯示名稱另給時用 label。origin：說話者在畫面上的位置（沒有就填負值）
-func say(who: String, s: String, label: String, origin := Vector2(-1, -1)) -> void:
+## who：立繪或單位 id；顯示名稱另給時用 label
+func say(who: String, s: String, label: String, _origin := Vector2(-1, -1)) -> void:
 	if skip or G.turbo:
 		return
-	por = G.tex("portraits/" + who) if ResourceLoader.exists("res://assets/portraits/%s.webp" % who) else null
+	bust = G.tex("busts/" + who) if ResourceLoader.exists("res://assets/busts/%s.webp" % who) else null
+	mob = {"tex": G.tex("battle/%s/0" % who)} if bust == null and ResourceLoader.exists("res://assets/battle/%s/0.webp" % who) else {}
+	if who != _who:
+		slide = 0.0
+	_who = who
 	name_s = label
-	body = _wrap(s, 28 if por else 34)
+	body = _wrap(s, 29)
 	total = s.replace("\n", "").length()
 	shown = 0
-	top = origin.y >= 0 and origin.y > 224
-	var full := Rect2(12, 12 if top else 254, 616, 94)
 	if phase == 0:
 		phase = 1
-		var from := Rect2((origin if origin.y >= 0 else full.get_center()) - Vector2(8, 8), Vector2(16, 16))
 		var tw := create_tween()
-		tw.tween_method(func(v): win = Rect2(from.position.lerp(full.position, v).round(), from.size.lerp(full.size, v).round()), 0.0, 1.0, 0.13)
+		tw.tween_property(self, "rise", 1.0, 0.14)
 		await tw.finished
-	win = full
 	phase = 2
 	while true:
 		var e: Dictionary = await G.inp
@@ -95,10 +112,12 @@ func say(who: String, s: String, label: String, origin := Vector2(-1, -1)) -> vo
 
 func close() -> void:
 	phase = 0
+	rise = 0.0
+	_who = ""
 
 
 func _skip_rect() -> Rect2:
-	return Rect2(556, 334, 72, 20) if top else Rect2(556, 6, 72, 20)
+	return Rect2(6, 6, 60, 20)
 
 
 func fade(to: float, t := 0.4) -> void:
@@ -128,45 +147,42 @@ func card(lines: PackedStringArray, tex: Texture2D = null, hold := 1.8) -> void:
 
 func _draw() -> void:
 	if black > 0:
-		draw_rect(Rect2(0, 0, 640, 360), Color(0.02, 0.018, 0.03, black))
+		draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.018, 0.03, black))
 	if phase == 3:
 		draw_set_transform(Vector2.ZERO)
-		var y := 170 - card_s.size() * 13
+		var y := 136 - card_s.size() * 13
 		if card_tex:
-			draw_texture(card_tex, Vector2((640 - card_tex.get_width()) / 2, y - 40), Color(1, 1, 1, card_a))
+			draw_texture(card_tex, Vector2((512 - card_tex.get_width()) / 2, y - 40), Color(1, 1, 1, card_a))
 			y += 24
 		for s in card_s:
-			draw_string(G.f16, Vector2(0, y + 16), s, HORIZONTAL_ALIGNMENT_CENTER, 640, 16, Color(G.PAPER, card_a))
+			draw_string(G.f16, Vector2(0, y + 16), s, HORIZONTAL_ALIGNMENT_CENTER, 512, 16, Color(G.PAPER, card_a))
 			y += 26
 		return
 	if phase == 0:
 		return
-	G.panel(self, win)
+	var y0 := roundf(lerpf(288, BAND, rise))
+	for k in 22:  # 名字那一條：中間濃、兩端淡
+		for q in 16:
+			var a := 0.90 - absf(q - 7.5) / 7.5 * 0.42
+			draw_rect(Rect2(q * 32, y0 + k, 32, 1), Color(0.16, 0.07, 0.13, a))
+	draw_rect(Rect2(0, y0 + 22, 512, 70), Color(0.045, 0.04, 0.065, 0.86))
+	for l in [[y0, G.BRONZE_D], [y0 + 1, G.BRONZE], [y0 + 22, G.BRONZE_D]]:
+		draw_rect(Rect2(0, l[0], 512, 1), l[1])
 	if phase == 1:
 		return
-	var x := win.position.x + 16
-	if por:
-		G.panel(self, Rect2(_por_pos() - Vector2(3, 3), Vector2(102, 102)))
-		x += 112
 	if name_s != "":
-		var w := G.width(name_s, 16) + 20
-		var np := Vector2(x - 6, win.position.y - 13)
-		if top:
-			np.y = win.end.y - 11
-		G.panel(self, Rect2(np, Vector2(w, 24)), Color8(58, 40, 26))
-		G.text(self, np + Vector2(10, 4), name_s, 16, G.GOLD)
+		G.text(self, Vector2(0, y0 + 4), name_s, 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	var left := int(shown)
-	var yy := win.position.y + (18 if not top else 12)
+	var yy := y0 + 29
 	for l in body:
 		if left <= 0:
 			break
-		G.text(self, Vector2(x, yy), l.left(left), 16)
+		G.text(self, Vector2(22, yy), l.left(left), 16)
 		left -= l.length()
-		yy += 23
+		yy += 20
 	if shown >= total and fmod(_t, 0.7) < 0.42:
-		var q := win.end - Vector2(20, 15)
 		for i in 5:
-			draw_rect(Rect2(q.x + i, q.y + i, 9 - i * 2, 1), G.GOLD)
+			draw_rect(Rect2(492 + i, 277 + i, 9 - i * 2, 1), G.GOLD)
 	if skippable:
 		var r := _skip_rect()
 		draw_rect(r, Color(0.05, 0.045, 0.06, 0.6))

@@ -2,7 +2,7 @@ extends Node2D
 ## 戰棋場景：地圖、鏡頭、選取與移動、攻擊、敵方行動。章節內容在 ch*.gd。
 
 const T := 40
-const VIEW := Vector2(640, 360)
+const VIEW := Vector2(512, 288)
 const Unit := preload("res://scripts/unit.gd")
 const Hud := preload("res://scripts/hud.gd")
 const Dialog := preload("res://scripts/dialog.gd")
@@ -77,6 +77,7 @@ func load_map(id: String) -> void:
 	var g := Sprite2D.new()
 	g.centered = false
 	g.texture = G.tex("maps/%s" % id)
+	G.crisp(g)
 	world.add_child(g)
 	world.add_child(marks)
 	var ov: Texture2D = G.tex("maps/%s_over" % id)
@@ -84,6 +85,7 @@ func load_map(id: String) -> void:
 		var s := Sprite2D.new()
 		s.centered = false
 		s.texture = ov
+		G.crisp(s)
 		s.region_enabled = true
 		s.region_rect = Rect2(0, r * T * 2, W * T, T * 2)
 		s.position = Vector2(0, r * T - T * 2)
@@ -106,13 +108,13 @@ func add_prop(tex: String, pos: Vector2, z: int) -> Sprite2D:
 	s.texture = G.tex(tex)
 	s.position = pos
 	s.z_index = z
+	G.crisp(s)
 	world.add_child(s)
 	return s
 
 
 func add_chest(c: Vector2i, items: Array, open := false) -> void:
-	var n := add_prop("ui/ic_chest_open" if open else "ui/ic_chest", Vector2(c * T) + Vector2(4, 2), 2)
-	n.modulate = Color(0.80, 0.70, 0.60)  # 壓暗，和地圖木頭同色調
+	var n := add_prop("ui/ic_chest_open" if open else "ui/ic_chest", Vector2(c * T) + Vector2(2, 5), 2)
 	chests.append({"cell": c, "items": items, "open": open, "node": n})
 
 
@@ -154,9 +156,12 @@ func center_of(c: Vector2i) -> Vector2:
 func pan_to(c: Vector2i, force := false) -> void:
 	follow = null
 	var p := Vector2(c * T) + Vector2(20, 20) - cam
-	if G.turbo or not force and Rect2(120, 80, 400, 190).has_point(p):
+	if G.turbo or not force and Rect2(96, 64, 320, 152).has_point(p):
 		return
-	var to := center_of(c)
+	await pan_xy(center_of(c))
+
+
+func pan_xy(to: Vector2) -> void:
 	if _pan:
 		_pan.kill()
 	var tw := create_tween()
@@ -176,10 +181,10 @@ func cell_at(p: Vector2) -> Vector2i:
 func _process(delta: float) -> void:
 	if follow:
 		var p := follow.position + Vector2(20, 20)
-		var to := _clamp(Vector2(clampf(cam.x, p.x - 440, p.x - 200), clampf(cam.y, p.y - 230, p.y - 130)))
+		var to := _clamp(Vector2(clampf(cam.x, p.x - 352, p.x - 160), clampf(cam.y, p.y - 184, p.y - 104)))
 		cam = cam.move_toward(to, 420 * delta)
 	elif free_cam and mouse.x >= 0:
-		var v := Vector2(int(mouse.x > 622) - int(mouse.x < 18), int(mouse.y > 342) - int(mouse.y < 18))
+		var v := Vector2(int(mouse.x > 498) - int(mouse.x < 14), int(mouse.y > 274) - int(mouse.y < 14))
 		if v != Vector2.ZERO:
 			cam = _clamp(cam + v * 300 * delta)
 			_hover(mouse)
@@ -304,7 +309,9 @@ func say(who: String, s: String, label := "") -> void:
 	var u := find(who)
 	var o := Vector2(-1, -1)
 	if u:
-		await pan_to(u.cell)
+		var p := center_of(u.cell) + Vector2(66, 34)  # 說話的人放在畫面左上，右邊留給立繪、下面留給文字
+		if follow == null and not Rect2(60, 50, 210, 120).has_point(screen(u.cell)):
+			await pan_xy(_clamp(p))
 		o = screen(u.cell)
 	await dlg.say(who, s, label if label != "" else DB.CHAR[who].name if DB.CHAR.has(who) else "", o)
 
@@ -438,8 +445,8 @@ func _nav(e: Dictionary) -> void:
 		G.sfx("cursor")
 		var p := screen(cursor)
 		var c := cam
-		c.x += minf(0, p.x - 100) + maxf(0, p.x - 540)
-		c.y += minf(0, p.y - 60) + maxf(0, p.y - 300)
+		c.x += minf(0, p.x - 80) + maxf(0, p.x - 432)
+		c.y += minf(0, p.y - 50) + maxf(0, p.y - 238)
 		cam = _clamp(c)
 
 
@@ -477,13 +484,18 @@ func _command(u) -> void:
 		hud.hint = chapter.hint(u) if turn <= 2 else ""
 		var to := Vector2i(-1, -1)
 		var skip := false
+		var strike = null
 		while true:
 			var e: Dictionary = await G.inp
 			_nav(e)
 			if e.k == "ok":
 				if e.mouse:
 					cursor = cell_at(e.pos)
-				if st.has(cursor):
+				var foe := unit_at(cursor)
+				if foe and foe.side == 1 and DB.in_range(u, dist(foe.cell, u.cell)):  # 站在原地就打得到：直接點敵人
+					strike = foe
+					to = u.cell
+				elif st.has(cursor):
 					to = cursor
 				break
 			if e.k == "back":
@@ -509,7 +521,7 @@ func _command(u) -> void:
 		await pan_to(u.cell)
 		show_cursor = true
 		cursor = u.cell
-		if await _action(u):
+		if await _action(u, strike):
 			u.acted = true
 			await _open_chest(u)
 			_next(u)
@@ -523,13 +535,19 @@ func targets(u) -> Array:
 	return units.filter(func(o): return o.side != u.side and DB.in_range(u, dist(o.cell, u.cell)))
 
 
-func _action(u) -> bool:
+## 指令：攻擊／魔法／道具／待機，右上角另有狀態。站在原地（再點自己）和移動後都會出現
+func _action(u, strike = null) -> bool:
+	if strike:
+		var t = await _pick(u, targets(u), true, strike)
+		if t:
+			await attack(u, t)
+			return true
 	while true:
 		var foes := targets(u)
 		hud.hint = "選擇指令。按右鍵、Esc 或點選單外面可以取消移動" if turn <= 2 else ""
 		var m: int = await hud.cross(screen(u.cell), [
-			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "skill", "s": "狀態", "on": true},
-			{"ic": "item", "s": "道具", "on": not u.items.is_empty()}, {"ic": "wait", "s": "待機", "on": true}], 3 if foes.is_empty() else 0)
+			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "magic", "s": "魔法", "on": false},
+			{"ic": "item", "s": "道具", "on": not u.items.is_empty()}, {"ic": "wait", "s": "待機", "on": true}, {"ic": "skill", "s": "狀態", "on": true}], 3 if foes.is_empty() else 0)
 		match m:
 			-1:
 				return false
@@ -538,7 +556,7 @@ func _action(u) -> bool:
 				if t:
 					await attack(u, t)
 					return true
-			1:
+			4:
 				await hud.status(u, [u])
 			2:
 				var k: int = await hud.choose(u.items)
@@ -557,10 +575,10 @@ func _action(u) -> bool:
 
 
 ## 選目標：滑鼠移上去看預測，點一下攻擊；觸控第一下看預測、第二下攻擊
-func _pick(u, list: Array, fight: bool):
-	var i := 0
+func _pick(u, list: Array, fight: bool, want = null):
+	var i := maxi(0, list.find(want))
 	for k in list.size():
-		if fight and list[k].hp < list[i].hp:
+		if want == null and fight and list[k].hp < list[i].hp:
 			i = k
 	hit_cells = {} if not fight else ring({u.cell: true}, u.rng)
 	range_cells = {} if fight else ring({u.cell: true}, [0, 1])

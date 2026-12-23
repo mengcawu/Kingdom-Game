@@ -15,12 +15,12 @@ config/features=PackedStringArray("4.4")
 G="*res://scripts/game.gd"
 
 [display]
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=512
+window/size/viewport_height=288
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/scale_mode="integer"
+window/stretch/scale_mode="fractional"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

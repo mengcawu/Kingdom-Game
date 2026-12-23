@@ -109,7 +109,9 @@ func _run() -> void:
 	await key("ok")
 	await key("ok")
 	await until(func(): return not st.hud.menu.is_empty())
-	await key("dir", Vector2i.LEFT)
+	check(st.hud.menu[1].s == "魔法", "站在原地有攻擊、魔法可選")
+	await key("dir", Vector2i.UP)
+	await key("dir", Vector2i.RIGHT)
 	await key("ok")
 	check(st.hud.stat == neo, "十字選單可以看狀態")
 	await key("back")
@@ -128,6 +130,14 @@ func _run() -> void:
 	# 騎槍隔一格：對方無法反擊；鄰格會反擊
 	var b2 = st.find("bandit")
 	check(DB.in_range(neo, 2) and not DB.in_range(b2, 2) and DB.in_range(b2, 1), "尼奧隔一格攻擊不會被反擊，鄰格會")
+	# 站在原地，直接點打得到的敵人就進入攻擊
+	b2.place_at(gray.cell + Vector2i(1, 0))
+	b2.hp = 1
+	gray.hit = 200
+	await click(b2.cell)
+	check(not st.hud.forecast.is_empty() and st.hud.forecast.t == b2, "原地點敵人直接看到攻擊預測")
+	await key("ok")
+	check(await until(func(): return not is_instance_valid(b2) or b2.hp <= 0, true), "確定後原地出手")
 	# 路線：繞得過去就不穿過同伴
 	lorn.place_at(Vector2i(3, 12))
 	gray.place_at(Vector2i(4, 12))

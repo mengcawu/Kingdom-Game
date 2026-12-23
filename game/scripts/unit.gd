@@ -2,11 +2,12 @@ extends Node2D
 ## 地圖單位：四方向踏步圖（每方向 4 格）與戰鬥數值。待機也原地踏步，全體共用同一個時鐘。
 
 const DIRS := {"down": "front", "up": "back", "left": "side", "right": "right"}
-# 著色器裡 COLOR 進來時已經乘過貼圖，不可以再乘一次（會整個變暗）；0.9 是統一微調亮
+# 著色器裡 COLOR 進來時已經乘過貼圖，不可以再乘一次（會整個變暗）；pow 的 0.9 是統一微調亮
 const IDLE_BEAT := 0.28
 const WALK_BEAT := 0.15
 const STEP := 0.30  # 每走一格的秒數
-const FOOT_OFFSET := -9  # 往上提約 1/4 格，人站在格子中間
+const SIZE := 1.15  # 人物占滿整格（圖高 38 → 44），腳踩在格子下緣，選取框剛好框住全身
+const FEET := 39.0  # 圖裡腳底的 y
 const TILE := 40
 
 static var _cache := {}
@@ -56,13 +57,15 @@ func setup(uid: String, c: Vector2i, s := 0) -> void:
 func _ready() -> void:
 	if _mat == null:
 		_mat = Shader.new()
-		_mat.code = "shader_type canvas_item; uniform float grey=0.0; uniform vec4 flash:source_color=vec4(1.0,1.0,1.0,0.0); uniform float cut=0.0;
-void fragment(){ vec4 c=COLOR; c.rgb=pow(c.rgb,vec3(0.9)); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
+		_mat.code = "shader_type canvas_item; uniform float grey=0.0; uniform vec4 flash:source_color=vec4(1.0,1.0,1.0,0.0); uniform float cut=0.0;\n" + G.CRISP + "
+void fragment(){ vec4 c=texture(TEXTURE,crisp(UV,TEXTURE_PIXEL_SIZE)); c.rgb=pow(c.rgb/max(c.a,0.01),vec3(0.9)); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
 ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%16)/16.0; if(th<cut) c.a=0.0; COLOR=c; }"
 	sprite.material = ShaderMaterial.new()
 	sprite.material.shader = _mat
 	sprite.centered = false
-	sprite.offset = Vector2(0, FOOT_OFFSET)
+	sprite.scale = Vector2(SIZE, SIZE)
+	sprite.position = Vector2(TILE * (1.0 - SIZE) / 2.0, TILE - 1.0 - FEET * SIZE)
+	sprite.texture_filter = TEXTURE_FILTER_LINEAR
 	sprite.sprite_frames = _frames(id)
 	add_child(sprite)
 	face("down")
@@ -105,9 +108,9 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	if hp < hp_max and hp > 0:  # 受傷才顯示腳邊小血條
-		draw_rect(Rect2(7, 34, 26, 4), Color8(20, 14, 16))
-		draw_rect(Rect2(8, 35, 24, 2), Color8(110, 20, 18))
-		draw_rect(Rect2(8, 35, ceilf(24.0 * hp / hp_max), 2), Color8(238, 186, 62) if side == 0 else Color8(214, 96, 70))
+		draw_rect(Rect2(7, 37, 26, 4), Color8(20, 14, 16))
+		draw_rect(Rect2(8, 38, 24, 2), Color8(110, 20, 18))
+		draw_rect(Rect2(8, 38, ceilf(24.0 * hp / hp_max), 2), Color8(238, 186, 62) if side == 0 else Color8(214, 96, 70))
 
 
 func place_at(c: Vector2i) -> void:

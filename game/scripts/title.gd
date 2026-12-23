@@ -13,6 +13,7 @@ var art := {}
 func _ready() -> void:
 	layer = 5
 	hd = G.hd_layer(self, _paint_hd)
+	hd.scale = Vector2(0.8, 0.8)
 	add_child(c)
 	c.draw.connect(_paint)
 	has = not G.load_save().is_empty()
@@ -31,7 +32,7 @@ func _process(d: float) -> void:
 
 
 func _rect(k: int) -> Rect2:
-	return Rect2(64, 214 + k * 34, 150, 30)
+	return Rect2(48, 170 + k * 36, 150, 32)
 
 
 func pick() -> bool:
@@ -58,7 +59,7 @@ func pick() -> bool:
 func _paint_hd(c: Node2D) -> void:
 	c.draw_texture_rect_region(G.tex("battle_bg/forest_base"), Rect2(0, 20, 640, 320), Rect2(0, 100, 1000, 500), Color(0.86, 0.68, 0.60))
 	for k in 12:  # 天色由上往下，分階不用漸層
-		c.draw_rect(Rect2(0, 20 + k * 12, 640, 12), Color(0.30, 0.10, 0.12, 0.42 * (1 - k / 12.0)))
+		c.draw_rect(Rect2(0, 16 + k * 10, 512, 10), Color(0.30, 0.10, 0.12, 0.42 * (1 - k / 12.0)))
 	for n in [["gray", Vector2(560, 336)], ["neo", Vector2(378, 338)], ["lorn", Vector2(474, 350)]]:
 		var a: Array = art[n[0]]
 		c.draw_texture_rect(G.tex("ui/shadow_ally"), Rect2(n[1] - Vector2(112, 26), Vector2(224, 30)), false)
@@ -66,15 +67,15 @@ func _paint_hd(c: Node2D) -> void:
 
 
 func _paint() -> void:
-	c.draw_rect(Rect2(0, 0, 640, 20), Color8(8, 7, 10))
-	c.draw_rect(Rect2(0, 340, 640, 20), Color8(8, 7, 10))
-	c.draw_texture(G.tex("ui/logo"), Vector2(34, 66))
-	G.text(c, Vector2(40, 140), "第一章試玩版", 16, G.DIM)
+	c.draw_rect(Rect2(0, 0, 512, 16), Color8(8, 7, 10))
+	c.draw_rect(Rect2(0, 270, 512, 18), Color8(8, 7, 10))
+	c.draw_texture(G.tex("ui/logo"), Vector2(20, 36))
+	G.text(c, Vector2(28, 112), "第一章試玩版", 16, G.DIM)
 	for k in 2:
 		var r := _rect(k)
 		var on: bool = k == 0 or has
 		G.panel(c, r, Color8(84, 52, 26) if k == i else G.INK)
-		G.text(c, r.position + Vector2(0, 7), ["從頭開始", "繼續遊戲"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	G.text(c, Vector2(0, 344), "滑鼠／觸控：點選　拖曳移動地圖　右鍵取消　　鍵盤：方向鍵、Enter、Esc　　按住確定可快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 640)
+		G.text(c, r.position + Vector2(0, 8), ["從頭開始", "繼續遊戲"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	G.text(c, Vector2(0, 273), "點選行動　拖曳看地圖　右鍵／Esc 換人或取消　按住確定快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	if fade > 0:
-		c.draw_rect(Rect2(0, 0, 640, 360), Color(0, 0, 0, fade))
+		c.draw_rect(Rect2(0, 0, 512, 288), Color(0, 0, 0, fade))

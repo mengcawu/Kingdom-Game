@@ -3,6 +3,7 @@ extends Node
 
 signal inp(e: Dictionary)  # {k: ok/back/dir/hover, pos: Vector2, dir: Vector2i, mouse: bool}
 
+const VIEW := Vector2(512, 288)  # 基準畫面：地圖約 13×7 格，和 90 年代戰棋的視野相同
 const SAVE := "user://save.json"
 const INK := Color8(24, 22, 30)
 const BRONZE := Color8(150, 112, 62)
@@ -40,8 +41,6 @@ func _ready() -> void:
 		p.volume_db = -4
 		add_child(p)
 		_sfx.append(p)
-	get_window().size_changed.connect(_fit)
-	_fit()
 	var keys := {
 		"ok": [KEY_ENTER, KEY_SPACE, KEY_Z, KEY_KP_ENTER], "back": [KEY_ESCAPE, KEY_X, KEY_BACKSPACE, KEY_TAB],
 		"left": [KEY_LEFT, KEY_A], "right": [KEY_RIGHT, KEY_D], "up": [KEY_UP, KEY_W], "down": [KEY_DOWN, KEY_S]}
@@ -55,13 +54,6 @@ func _ready() -> void:
 		var j := InputEventJoypadButton.new()
 		j.button_index = pad[a]
 		InputMap.action_add_event(a, j)
-
-
-## 能整數倍放大就整數倍（像素最整齊）；視窗太小、會浪費太多畫面時才用小數倍
-func _fit() -> void:
-	var w := get_window()
-	var k := minf(w.size.x / 640.0, w.size.y / 360.0)
-	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if k >= 1 and floorf(k) / k > 0.84 else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 
 
 func _input(e: InputEvent) -> void:
@@ -153,6 +145,22 @@ func tex(p: String) -> Texture2D:
 
 
 # ---- 繪圖輔助 ----
+var _crisp: Shader
+
+
+## 像素圖用的取樣：放大倍率不是整數時，每個像素仍然一樣大、邊緣銳利（放大 1.25、2.5 倍都不會忽寬忽窄）
+const CRISP := "vec2 crisp(vec2 uv, vec2 ps) { vec2 p = uv / ps; vec2 f = max(fwidth(p), vec2(0.0001)); vec2 q = fract(p); vec2 a = clamp(q / f, 0.0, 0.5) + clamp((q - 1.0) / f + 0.5, 0.0, 0.5); return (floor(p) + a) * ps; }\n"
+
+
+func crisp(n: CanvasItem) -> void:
+	if _crisp == null:
+		_crisp = Shader.new()
+		_crisp.code = "shader_type canvas_item;\nvarying vec4 tint;\n" + CRISP + "void vertex() { tint = COLOR; }\nvoid fragment() { COLOR = texture(TEXTURE, crisp(UV, TEXTURE_PIXEL_SIZE)) * tint; }"
+	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	n.material = ShaderMaterial.new()
+	n.material.shader = _crisp
+
+
 ## 高清圖專用的子節點（平滑縮放）；像素圖一律維持最近鄰
 func hd_layer(parent: Node, paint: Callable) -> Node2D:
 	var n := Node2D.new()
