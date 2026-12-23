@@ -9,6 +9,7 @@ extends Node2D
 
 const DIRS := {"down": "front", "up": "back", "left": "side", "right": "right"}
 const FRAME_TIME := 0.18
+const FOOT_OFFSET := -9  # 往上提約 1/4 格：腳在格子約 3/4 高處，人看起來站在格子中間
 
 var cell := Vector2i.ZERO
 var facing := "down"
@@ -18,7 +19,7 @@ var sprite: AnimatedSprite2D
 func _ready() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.centered = false
-	sprite.offset = Vector2(0, -1)  # 頭頂貼齊格子上緣，腳下留 2px
+	sprite.offset = Vector2(0, FOOT_OFFSET)
 	sprite.sprite_frames = _build_frames()
 	add_child(sprite)
 	face("down")

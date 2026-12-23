@@ -10,6 +10,7 @@ from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 
 T = 40
+LIFT = 8  # 人物往上提，腳踩在格子約 3/4 高處，看起來站在格子中間
 hexs = lambda s: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
 RAMP = {
     "grass": hexs("28330a 374709 48590c 5a6d10 6f8318 889a26 a0ae3a"),
@@ -365,7 +366,7 @@ class Baker:
         """把小人物踩進場景：方向一致的落影、腳邊壓暗、草地會蓋住鞋底。"""
         a = np.array(sprite.convert("RGBA")).astype(float)
         px, py = int(round(cx * T)), int(round(cy * T))  # 可傳小數格，表示走到一半
-        x0, y0, fx, fy = px, py - 1, px + T // 2, py + T - 3
+        x0, y0, fx, fy = px, py - 1 - LIFT, px + T // 2, py + T - 3 - LIFT
         d = ((self.x - fx - 4) / 15) ** 2 + ((self.y - fy + 1) / 5.5) ** 2 + (self.n3 - .5) * .25
         self.img[d < 1] *= .60
         d = ((self.x - fx) / 10) ** 2 + ((self.y - fy) / 3) ** 2
