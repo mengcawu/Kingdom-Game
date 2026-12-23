@@ -12,13 +12,13 @@ from scipy.spatial import cKDTree
 T = 32
 hexs = lambda s: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
 RAMP = {
-    "grass": hexs("29351b 35451f 425524 50652a 5f7632 72883d"),
-    "dirt": hexs("33261d 49372a 604a37 775e45 8d7355 a48a68"),
-    "water": hexs("182c49 1f3a5e 274872 305786 41699a 6d93b4"),
-    "rock": hexs("261f1e 3d3430 574a42 736256 8f7c69 ab987f c4b496"),
-    "pine": hexs("101c19 192c22 25402b 355636 4a6d40 66874c"),
-    "leaf": hexs("1a2415 2a3a1a 3f5321 576d2a 738737 929f4c"),
-    "wood": hexs("21160f 38251a 523727 6d4c34 896446 a5805c"),
+    "grass": hexs("28330a 374709 48590c 5a6d10 6f8318 889a26 a0ae3a"),
+    "dirt": hexs("2c1a0c 452b14 5c3b1d 734d28 8c6236 a67a48 bd9360"),
+    "water": hexs("1c2c5a 2a407c 32509a 375aa2 4068ac 7f9fcb"),
+    "rock": hexs("2a1c12 442f1f 5f4630 7a5d41 957654 b1926c ccb18a"),
+    "pine": hexs("172009 263410 364a15 4a611b 627a26 7d9336 9aa84c"),
+    "leaf": hexs("1f2a08 34440c 4b5f10 657a18 829426 a0ac3c b9bd5a"),
+    "wood": hexs("23130a 40250f 5e3a1a 7b5128 98693a b48852"),
     "roof": hexs("2a1517 43201f 5f2f2a 7b4136 965745 b0735a"),
     "wall": hexs("5b5044 7d6f5b 9f8f73 bcab8a d3c4a0"),
 }
@@ -75,44 +75,52 @@ class Baker:
         v = .52 - off[..., 0] * .38 - off[..., 1] * .62 + (tone - .5) * .28
         return v, (d[..., 1] - d[..., 0]) < sp * seam
 
+    def relief(self):
+        """岩土：每塊碎石各自左上受光、右下陷入暗縫，兩種大小混雜。"""
+        big_, g1 = self.stones(9.5, 1, 1.25, .60, .13)
+        sml, g2 = self.stones(5.0, 1, 1.15, .60, .15)
+        pick = self.noise(8) > .54
+        v = np.where(pick, sml * .92, big_)
+        gap = np.where(pick, g2, g1)
+        v = np.where(gap, v * .35 + .10, v)
+        v = nd.gaussian_filter(v, .45)
+        return np.clip(.45 + (v - v.mean()) * .78 + (self.px0 - .5) * .16 + (self.noise(40) - .5) * .10, 0, 1)
+
     # ---- 地形 ----
     def terrain(self):
         self.n1, self.n2, self.n3, self.n4 = self.noise(26), self.noise(26), self.noise(7), self.noise(7)
-        px = self.rng.rand(self.h, self.w)
+        px = self.px0 = self.rng.rand(self.h, self.w)
         big, mid = self.noise(70), self.noise(18)
-        # 草：直向短草紋 + 大塊明暗
-        blade = nd.uniform_filter1d(px, 3, axis=0)
-        fine = nd.uniform_filter(self.rng.rand(self.h, self.w), (2, 1))
-        gv = .40 + (big - .5) * .34 + (mid - .5) * .22 + (blade - .5) * .62 + (fine - .5) * .25
-        img = ramp("grass", gv)
-        # 泥土路：沙土底，碎石成片出現
-        dirt = self.field("=B", 5)
-        fr = (dirt + (px - .5) * .30 + (self.n3 - .5) * .22) > .5
-        st, gap = self.stones(7.5, 1, 1.35)
-        sand = .47 + (mid - .5) * .30 + (px - .5) * .20
-        dv = np.where(self.noise(30) + (self.n4 - .5) * .5 > .50, np.where(gap, .16, st * .95), sand)
+        # 草：均勻細顆粒，大塊明暗很淡
+        fine = nd.gaussian_filter(self.rng.rand(self.h, self.w), .55)
+        fine = (fine - fine.mean()) / fine.std()
+        gv = .47 + fine * .125 + (big - .5) * .16 + (mid - .5) * .10
+        img = ramp("grass", gv, .15)
+        # 土路：整片粗糙岩土，用高度圖打光（左上受光）
+        dirt = self.field("=B", 4, 11)
+        fr = (dirt + (px - .5) * .42 + (self.n3 - .5) * .30) > .5
+        dv = self.relief()
         inner = nd.distance_transform_edt(fr)
-        dv = dv - np.clip(1 - inner / 5, 0, 1) * .22
-        img[fr] = ramp("dirt", dv)[fr]
-        # 水
+        dv = dv - np.clip(1 - inner / 4, 0, 1) * .10
+        img[fr] = ramp("dirt", dv, .2)[fr]
+        spill = fr & (inner < 7) & (px > .62 + inner * .05)  # 草屑灑進路面
+        img[spill] = ramp("grass", gv - .08, .15)[spill]
+        # 水：近乎平塗，只留零星波紋
         wf = self.field("~B", 7, 11)
         wm = wf + (self.n4 - .5) * .10 > .5
         dist = nd.distance_transform_edt(wm)
-        up = np.zeros_like(wm); bank = np.zeros((self.h, self.w))
-        for k in range(1, 9):  # 上岸的土坡（高度感）
-            s = np.zeros_like(wm); s[k:] = ~wm[:-k]
-            bank = np.where((bank == 0) & s & wm, k, bank)
-        wv = .56 - np.clip(dist / 40, 0, 1) * .34 + (big - .5) * .15 + (self.noise(16, 5) - .5) * .20
-        rip = self.noise(13, 2.6)
-        wv = np.where(rip > .80, wv + .20, wv)
-        wv = np.where(rip < .16, wv - .12, wv)
-        foam = wm & (dist > 1) & (dist < 3.4) & (self.noise(9, 4) > .52)
-        wv = np.where(foam, .92, wv)
-        img[wm] = ramp("water", wv, .5)[wm]
-        bm = (bank > 0) & (bank <= 6 + (self.n3 - .5) * 5)
-        img[bm] = ramp("dirt", np.where(gap, .05, .52 - bank * .075 + (st - .5) * .4))[bm]
-        rim = nd.binary_dilation(wm, iterations=2) & ~wm
-        img[rim] *= .72
+        bank = np.zeros((self.h, self.w))
+        for k in range(1, 12):  # 上岸的土坡（高度感）
+            q = np.zeros_like(wm); q[k:] = ~wm[:-k]
+            bank = np.where((bank == 0) & q & wm, k, bank)
+        rip = self.noise(15, 3)
+        wv = np.full((self.h, self.w), .53) + np.where((rip > .86), .12, 0) - np.where(rip < .10, .08, 0)
+        wv = np.where(dist < 3, .30, wv)
+        img[wm] = ramp("water", wv, .1)[wm]
+        bm = (bank > 0) & (bank <= 8 + (self.n3 - .5) * 6)
+        img[bm] = ramp("dirt", dv - .02 - bank * .035, .2)[bm]
+        rim = nd.binary_dilation(wm, iterations=5) & ~wm & ((px - .5) * .5 + nd.gaussian_filter(wm.astype(float), 3) > .22)
+        img[rim] = ramp("dirt", dv - .05, .2)[rim]
         self.img, self.wm, self.dirtm, self.px = img, wm, fr & ~wm, px
         self.grassm = ~(fr | wm)
         self.tufts()
@@ -121,7 +129,7 @@ class Baker:
     def tufts(self):
         r = RAMP["grass"]
         free = nd.binary_erosion(self.grassm, iterations=5)
-        for _ in range(int(self.w * self.h / 520)):
+        for _ in range(int(self.w * self.h / 2600)):
             x, y = self.rng.randint(4, self.w - 5), self.rng.randint(6, self.h - 4)
             if not free[y, x]:
                 continue
@@ -131,7 +139,7 @@ class Baker:
                     self.img[y - hh:y, x + dx] = r[c]
                 self.img[y, x - 2:x + 4] = r[0]
             elif k < .90:
-                c = hexs("d8d2b4 c9a24e 9a8fb4")[self.rng.randint(3)]
+                c = hexs("d8d2a4 d0a838 b8b070")[self.rng.randint(3)]
                 for dx, dy in ((0, 0), (4, 2), (-3, 3), (2, -3)):
                     self.img[y + dy, x + dx:x + dx + 2] = c
                     self.img[y + dy + 1, x + dx:x + dx + 2] = r[1]
@@ -178,7 +186,7 @@ class Baker:
             self.img[g] = ramp("grass", .62 - d / 14 + (self.px - .5) * .4)[g]
             e = m & (d >= hang[None, :]) & (d < hang[None, :] + 2)
             self.img[e] = RAMP["rock"][0]
-            foot = m & (rel > .90) & (self.noise(8, 4) > .55)
+            foot = m & (rel > .90) & (self.noise(8, 4) > .60)
             self.img[foot] = ramp("grass", .30 + (self.px - .5) * .5)[foot]
 
     # ---- 立體物件（依底部 y 排序後疊上） ----
@@ -205,29 +213,39 @@ class Baker:
             val[m] = v[m]
         m = val > -5
         lv = nd.uniform_filter(self.rng.rand(self.h, self.w), (2, 2))
-        self.img[m] = ramp("leaf", val + (lv - .5) * .85)[m]
+        self.img[m] = ramp("leaf", val + (lv - .5) * .55)[m]
         edge = m & ~nd.binary_erosion(m) & (self.y > by - 26 * s)
         self.img[edge] = RAMP["leaf"][0]
 
     def pine(self, cx, by, s=1.0):
-        self.shadow(cx + 6 * s, by - 1, 15 * s, 6 * s)
-        for yy in range(int(by - 7 * s), by + 1):
-            for xx in range(cx - 2, cx + 3):
-                self.put(xx, yy, RAMP["wood"][3 - (xx - cx + 2) * 2 // 3])
-        top = by - 50 * s
-        tiers = 6
-        for t in range(tiers - 1, -1, -1):
-            y0 = top + t * 7.2 * s
-            hh = 12.5 * s
-            half = (4.5 + t * 2.35) * s
-            u = (self.y - y0) / hh
-            dx = (self.x - cx) / np.maximum(half * np.clip(u, .02, 1), .6)
-            low = 1 + .22 * np.sin(self.x * 1.55 / s + t * 2.1) + (self.px - .5) * .22 - np.abs(self.x - cx) / half * .10
-            m = (u > 0) & (u < low) & (np.abs(dx) < 1 + (self.n4 - .5) * .3)
-            v = .66 - u * .40 - dx * .20 + (self.px - .5) * .30
-            self.img[m] = ramp("pine", v)[m]
-            rim = m & (u > low - .13)
-            self.img[rim] = RAMP["pine"][0]
+        """胖針葉樹：外形由三段裙擺組成，表面柔和打光加斜向枝條。"""
+        self.shadow(cx + 6 * s, by - 1, 14 * s, 6 * s, .62)
+        for yy in range(int(by - 6 * s), by + 1):
+            for xx in range(cx - 3, cx + 4):
+                self.put(xx, yy, RAMP["wood"][int(np.clip(4 - (xx - cx + 3) * .6, 0, 5))])
+        hh, half = 46 * s, 17.5 * s
+        u = (self.y - (by - 4 * s - hh)) / hh
+        dx = self.x - cx
+        prof = np.zeros_like(u)
+        for a0, a1, w0, w1 in ((0, .42, .06, .62), (.24, .72, .30, .84), (.50, 1.0, .52, 1.0)):
+            k = (u - a0) / (a1 - a0)
+            prof = np.where((k >= 0) & (k <= 1), np.maximum(prof, w0 + (w1 - w0) * np.clip(k, 0, 1) ** .8), prof)
+        prof = prof * half + (self.n4 - .5) * 3.5
+        base = 1 + .05 * np.sin(self.x * .9) - (dx / half) ** 2 * .10
+        m = (u > 0) & (u < base) & (np.abs(dx) < prof)
+        t = dx / np.maximum(prof, 1)
+        step = np.where(u < .42, u / .42, np.where(u < .72, (u - .30) / .42, (u - .55) / .45))
+        bough = np.sin((self.y + np.abs(dx) * -.55) * 1.15 / s + self.n3 * 5) * .07
+        v = .74 - t * .32 - step * .20 + bough + (self.px - .5) * .16 + self.rng.uniform(-.06, .06)
+        v = np.where(u > base - .05, v - .16, v)
+        self.img[m] = ramp("pine", v, .2)[m]
+        e = m & ~nd.binary_erosion(m) & (dx > 0)
+        self.img[e] = RAMP["pine"][0]
+
+    def grove(self, cx, by):
+        """森林格：前後兩排小樹，密而不亂。"""
+        for ox, oy, k in ((-10, -14, .70), (9, -12, .74), (-1, 0, .84)):
+            self.pine(cx + ox + self.rng.randint(-2, 3), by + oy + self.rng.randint(-1, 2), k * self.rng.uniform(.94, 1.08))
 
     def put(self, x, y, c):
         if 0 <= x < self.w and 0 <= y < self.h:
@@ -329,23 +347,24 @@ class Baker:
         self.img[lf] = ramp("leaf", .85 - r * .12 + (self.px - .5) * .35)[lf]
 
     def image(self):
-        return Image.fromarray(np.clip(self.img, 0, 255).astype("uint8"))
+        v = np.clip(self.img, 0, 255).astype("uint8") >> 2  # 模擬 VGA 每色 6 位元
+        return Image.fromarray((v << 2) | (v >> 4))
 
 
-# 示範地圖（原創布局）：. 草  = 土路  ~ 水  R 崖面  B 橋  f 闊葉樹  p 針葉樹
-DEMO = ["pp..............~~~~..p.",
-        "p..p...f........~~~~...p",
+# 示範地圖（原創布局）：. 草  = 土路  ~ 水  R 崖面  B 橋  f 闊葉樹  p 針葉樹  P 森林格
+DEMO = ["PPp.............~~~~..PP",
+        "Pp.....f........~~~~..pP",
         "RRRRR............~~~~..p",
         "RRRRR...........~~~~....",
         "RRRRRRRR....f...~~~~....",
-        "...RRRRR.=.....~~~~...f.",
-        ".........=.====BBBB=====",
-        "=======..======BBBB=====",
-        "=======.====...~~~~.....",
-        "f.....====......~~~~..p.",
-        "..f....==......~~~~~.p..",
-        "f......==......~~~~...pp",
-        "..p....==..f..~~~~~..p.."]
+        "...RRRRR.==....~~~~...f.",
+        "........===.===BBBB=====",
+        "=======.=======BBBB=====",
+        "============...~~~~.....",
+        "P.....====......~~~~..p.",
+        "Pf....===......~~~~~.PP.",
+        "PP.....==......~~~~...PP",
+        "PPp....===.f..~~~~~..PPP"]
 
 
 def demo(seed=3):
@@ -354,15 +373,19 @@ def demo(seed=3):
     b.stone_bridge(15, 18, 6, 7)
     b.crops(11, 9, 13, 10)
     b.fence(11, 13, 11)
-    obj = [((5 + 0) * T, "house")]
-    obj += [((y + 1) * T - 3, c, x) for y, r in enumerate(DEMO) for x, c in enumerate(r) if c in "fp"]
+    obj = [(4 * T, "house")]
+    obj += [((y + 1) * T - 3, c, x) for y, r in enumerate(DEMO) for x, c in enumerate(r) if c in "fpP"]
     for o in sorted(obj, key=lambda o: o[0]):
         if o[1] == "house":
             b.house(8, 1, 4)
         else:
             j = b.rng.randint(-5, 6)
             s = b.rng.uniform(.88, 1.12)
-            (b.leaf_tree if o[1] == "f" else b.pine)(o[2] * T + 16 + j, o[0] + b.rng.randint(-3, 3), s)
+            cx = o[2] * T + 16
+            if o[1] == "P":
+                b.grove(cx, o[0])
+            else:
+                (b.leaf_tree if o[1] == "f" else b.pine)(cx + j, o[0] + b.rng.randint(-3, 3), s)
     return b
 
 
