@@ -319,3 +319,6 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 以我們自己的角色站姿（葛雷、老德）為底，用 PixelLab `edit-image-pixen` 改裝（1 點），再用 `create-character-v3` 參考圖模式、`n_directions: 4` 轉四方向（1 點），一個兵種共 2 點。免費版一次只能跑一張，要依序送。成品站姿在 `docs/handoff/assets/grunts/`，踏步四拍由 `tools/march_from_stand.py` 產生。目前六種：bandit、archer、guard、knight、merc、heavy。程式換色拼裝的舊做法已廢棄。
 
 章節地圖用 `python3 tools/mapbaker/chapters.py <輸出> [ch1 ch2 ch3 ch4 camp village hall]` 重烤；音效與配樂由 `tools/make_audio.py` 合成，屬暫用。
+
+- **側面武器規則（使用者 2026-12-23 定案）**：側向移動時武器一律直立、拿在臉的前方，不斜放、不擋臉；遮擋太多就不拿武器。雜兵由 `tools/upright_side_weapon.py` 處理（每批新站姿只跑一次），右側面用左側面鏡射。洛恩地圖小人物不拿劍（劍只在攻擊畫面出現），站姿在 `docs/handoff/assets/lorn_pixellab/`。
+- 主角造型以 FLOW 小人物為準，PixelLab 只用來整理細節。

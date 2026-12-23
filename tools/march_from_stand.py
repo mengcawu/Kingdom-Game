@@ -6,7 +6,8 @@ import numpy as np
 from PIL import Image
 
 INK = np.array([30, 19, 14])
-UNITS = {  # 腿的起始列（正背面, 側面）, 提亮倍率
+UNITS = {  # 腿的起始列（正背面, 側面）, 提亮倍率；資料夾裡沒有的會略過
+    "lorn": (35, 35, 1.0),
     "bandit": (35, 35, 1.0), "archer": (35, 35, 1.0), "guard": (36, 36, 1.0),
     "knight": (36, 36, 1.0), "merc": (35, 35, 1.12), "heavy": (35, 35, 1.45),
 }
@@ -55,6 +56,7 @@ def march(a, hip, side, k):
 if __name__ == "__main__":
     src, out = sys.argv[1:3]
     for n, (hf, hs, gain) in UNITS.items():
+        if not os.path.exists(f"{src}/{n}_south.png"): continue
         os.makedirs(f"{out}/{n}", exist_ok=True)
         for d, v in (("south", "front"), ("west", "side"), ("north", "back"), ("east", "right")):
             a = clean(Image.open(f"{src}/{n}_{d}.png"), gain)
