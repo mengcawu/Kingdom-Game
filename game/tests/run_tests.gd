@@ -1,0 +1,45 @@
+extends SceneTree
+## 無畫面測試：godot --headless --path game -s tests/run_tests.gd
+
+var failures := 0
+
+
+func check(cond: bool, msg: String) -> void:
+	if cond:
+		print("PASS  ", msg)
+	else:
+		failures += 1
+		printerr("FAIL  ", msg)
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var map = load("res://scenes/main.tscn").instantiate()
+	root.add_child(map)
+	await process_frame
+	var lorn = map.get_node("Units/Lorn")
+	check(lorn.cell == Vector2i(3, 5), "洛恩出生在 (3,5)")
+	check(lorn.sprite.sprite_frames.get_frame_count("down") == 4, "走路動畫每方向 4 格")
+
+	var reach: Dictionary = map.compute_reachable(lorn)
+	check(reach.has(Vector2i(8, 5)), "道路上 5 格內可到達 (8,5)")
+	check(not reach.has(Vector2i(9, 5)), "超過移動力的 (9,5) 不可到達")
+	check(not reach.has(Vector2i(6, 9)), "水面 (6,9) 不可進入")
+	# 森林每格耗 2 點：(3,6)森林2 + (3,7)森林2 = 4 可到；再進 (3,8)森林 = 6 超過
+	check(reach.has(Vector2i(3, 7)), "連續兩格森林（耗 4）可到達 (3,7)")
+	check(not reach.has(Vector2i(3, 8)), "第三格森林（耗 6）不可到達 (3,8)")
+
+	map.select_unit(lorn)
+	var path: Array = map.path_to(Vector2i(6, 4))
+	check(path.size() == 4 and path[-1] == Vector2i(6, 4), "路徑長度 4 且終點正確")
+	var ok: bool = await map.request_move(Vector2i(6, 4))
+	check(ok, "移動指令被接受")
+	check(lorn.cell == Vector2i(6, 4), "移動後位於 (6,4)")
+	check(lorn.position == Vector2(6 * 48, 4 * 48), "像素位置對齊格子")
+	check(map.state == map.State.IDLE, "移動結束回到待命狀態")
+
+	print("\n%d failure(s)" % failures)
+	quit(1 if failures > 0 else 0)

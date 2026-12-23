@@ -1,0 +1,64 @@
+extends Node2D
+## 地圖單位：讀取 48×48 四方向走路圖（每方向 4 格、每格 180ms），沿路徑逐格移動。
+
+@export var unit_id := "lorn"
+@export var display_name := ""
+@export var start_cell := Vector2i.ZERO
+@export var move_range := 5
+@export var step_time := 0.18  # 每走一格的秒數
+
+const DIRS := {"down": "front", "up": "back", "left": "side", "right": "right"}
+const FRAME_TIME := 0.18
+
+var cell := Vector2i.ZERO
+var facing := "down"
+var sprite: AnimatedSprite2D
+
+
+func _ready() -> void:
+	sprite = AnimatedSprite2D.new()
+	sprite.centered = false
+	sprite.sprite_frames = _build_frames()
+	add_child(sprite)
+	face("down")
+
+
+func _build_frames() -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	for dir in DIRS:
+		frames.add_animation(dir)
+		frames.set_animation_speed(dir, 1.0 / FRAME_TIME)
+		frames.set_animation_loop(dir, true)
+		for i in 4:
+			var path := "res://assets/units/%s/%s_walk_%s_%d.png" % [unit_id, unit_id, DIRS[dir], i]
+			frames.add_frame(dir, load(path))
+	return frames
+
+
+func face(dir: String) -> void:
+	facing = dir
+	sprite.play(dir)
+
+
+func place_at(c: Vector2i, tile := 48) -> void:
+	cell = c
+	position = Vector2(c * tile)
+
+
+func walk_path(path: Array, tile := 48) -> void:
+	for c in path:
+		var d: Vector2i = c - cell
+		if d == Vector2i.LEFT:
+			face("left")
+		elif d == Vector2i.RIGHT:
+			face("right")
+		elif d == Vector2i.UP:
+			face("up")
+		else:
+			face("down")
+		var tw := create_tween()
+		tw.tween_property(self, "position", Vector2(c * tile), step_time)
+		await tw.finished
+		cell = c
+	face("down")
