@@ -10,7 +10,7 @@ C = [
 ("neo","尼奧",1,"back","green","sheet","he","the young lancer",
  "short wine-red Caesar haircut, a small silver earring on his left ear, a long deep-maroon coat worn open with a very tall stand-up collar and thin silver trim, a slim brown belt, white trousers, dark-brown boots. From behind, the maroon coat covers his back. He is on foot: no horse.",
  "Feet apart, knees slightly bent. A long lance with a plain steel tip is held in both hands across his body at waist height, the tip pointing toward the upper-left, the butt behind him toward the lower-right.",
- ("pulls the lance straight back with both hands, torso twisting, elbows back, the tip still aimed at the upper-left","thrusts the lance FAST in one straight line toward the upper-left, both arms fully extended","holds the full extension, coat tails swinging forward","draws the lance back to the ready position"),
+ ("coils like a spring: he sinks LOW into a deep crouch, both knees strongly bent, body weight on the back (right) leg, shoulders twisted hard to the right, the lance pulled far back until his front hand is beside his chest, the tip still aimed at the upper-left. His head drops clearly lower than in the first frame","EXPLODES into a deep fencing lunge toward the upper-left: the front (left) foot takes one big stamping step toward the left, front knee bent 90 degrees, back leg stretched completely straight behind him, the whole torso leaning far forward over the front knee, head low, and the lance driven out in one straight line with the full body weight behind it","freezes in the deep lunge: back leg, back, arms and lance form one long diagonal line from the lower-right to the upper-left. Coat tails fly out behind him","pulls the front foot back and returns to the ready position"),
  "Exactly one lance, always one rigid straight shaft, both hands always on it. It is a thrust, not a swing."),
 ("gray","葛雷",1,"back","green","sheet","he","the veteran heavy knight",
  "short messy wine-red hair with grey at the temples, a short full wine-red beard (only its edge may show), heavy dark-steel plate armour with big round shoulder plates, a short dark wine-red tabard at the waist, steel boots. No cape, no helmet.",
@@ -40,7 +40,7 @@ C = [
 ("guard","城衛兵（長槍兵）",2,"front","green","sprite","he","the city guard spearman",
  "a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short white cloth below the belt, dark-brown boots.",
  "Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body.",
- ("pulls the spear straight back beside his hip, shield up","thrusts the spear FAST in one straight line toward the lower-right","holds the extended thrust","pulls the spear back to the ready position"),
+ ("sinks LOW into a crouch, both knees strongly bent, weight on the back leg, shoulders twisted, the spear pulled far back beside his hip, shield up","EXPLODES into a deep lunge toward the lower-right: the front foot takes one big stamping step, front knee bent 90 degrees, back leg stretched straight, the whole torso leaning far forward, the spear driven out in one straight line with the full body weight behind it","freezes in the deep lunge: back leg, back, arm and spear form one long line","pulls the front foot back and returns to the ready position"),
  "Exactly one spear, always one rigid straight shaft, and one round shield. It is a thrust, not a swing."),
 ("knight","王國騎士",2,"front","green","sprite","he","the kingdom knight",
  "a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, steel boots. The face is never visible.",
@@ -129,6 +129,8 @@ def video(c):
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]; t = T[KIND.get(i,"norm")]
     keep = (f"{He} keeps {his} BACK to the camera the entire time; {his} face is never shown." if v=="back" else
             f"{He} keeps facing the viewer and slightly toward the LOWER-RIGHT the entire time; {he} never turns {his} back.")
+    move = (f"IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the low coiled pose and the long lunge pose must be very big." if "lunge" in act[1] else
+            f"IMPORTANT: {he} attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move.")
     return f"""4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. {keep}
 
 Exact timing:
@@ -139,7 +141,7 @@ Exact timing:
 {t[3]}-{t[4]}s RECOVER: {he} {act[3]}.
 {t[4]}-4.0s HOLD: exactly the same stance and position as the first frame.
 
-IMPORTANT: {he} attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
+{move} Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
 Rules: {rule} Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
