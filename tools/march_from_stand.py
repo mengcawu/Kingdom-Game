@@ -14,11 +14,11 @@ UNITS = {  # 腿的起始列（正背面, 側面）, 提亮倍率；資料夾裡
 }
 
 
-def clean(im, gain):
+def clean(im, gain, dark=34):
     a = np.asarray(im.convert("RGBA")).astype(float).copy()
     a[a[..., 3] < 128] = 0; a[a[..., 3] > 0, 3] = 255
     c = a[..., :3]; al = a[..., 3] > 0
-    ink = al & (c.max(-1) < 34)
+    ink = al & (c.max(-1) < dark)
     if gain != 1: c[al & ~ink] = np.minimum(c[al & ~ink] * gain + (gain - 1) * 14, 255)
     c[ink] = INK
     ys = np.where(al.any(1))[0]
@@ -60,7 +60,7 @@ if __name__ == "__main__":
         if not os.path.exists(f"{src}/{n}_south.png"): continue
         os.makedirs(f"{out}/{n}", exist_ok=True)
         for d, v in (("south", "front"), ("west", "side"), ("north", "back"), ("east", "right")):
-            a = clean(Image.open(f"{src}/{n}_{d}.png"), gain)
+            a = clean(Image.open(f"{src}/{n}_{d}.png"), gain, 20 if n == "heavy" else 34)
             for k in range(4):
                 o = a if k % 2 else march(a, hs if v in ("side", "right") else hf, v in ("side", "right"), k)
                 Image.fromarray(o.astype("uint8"), "RGBA").save(f"{out}/{n}/{n}_walk_{v}_{k}.png")
