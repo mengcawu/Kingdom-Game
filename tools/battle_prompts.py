@@ -39,9 +39,9 @@ C = [
  "Exactly one bow, never bending the wrong way. Only one thin bowstring."),
 ("guard","城衛兵（長槍兵）",2,"front","green","sprite","he","the city guard spearman",
  "a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short grey chain-mail apron below the belt, dark-brown boots.",
- "Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body.",
+ "Feet apart in a disciplined military stance, already aiming at an enemy in the LOWER-RIGHT. A long spear in his RIGHT hand (LEFT side of the image), held LOW beside his right hip like a couched lance, NOT upright: the wooden butt end is behind him at the LEFT, the steel tip is in front of him on the RIGHT side of the image, the shaft sloping gently down to the lower-right and passing in front of his belt, the tip at knee height. Nothing of the spear is above his shoulders. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body.",
  ("stays standing, weight on the back leg, and pulls the spear straight back along its own sloping line beside his hip, the tip still pointing down to the LOWER-RIGHT, shield up","EXPLODES into a deep lunge toward the LOWER-RIGHT corner: the front foot takes one big stamping step, front knee bent 90 degrees, back leg stretched straight, the whole torso leaning far forward, the spear shooting out DIAGONALLY DOWNWARD to the LOWER-RIGHT, sloping about 25 degrees below horizontal, its tip lower than his hand, at knee height","freezes in the deep lunge: the spear still sloping down to the LOWER-RIGHT, face and chest still visible to the viewer","pulls the front foot back and returns to the ready position"),
- "Exactly one spear, always one rigid straight shaft, and one round shield. It is a thrust, not a swing. The spear tip is always lower than his hand; the spear is never horizontal during the thrust. He never turns into a side view."),
+ "Exactly one spear, always one rigid straight shaft, and one round shield. The spear only slides forward and back along its own line: it never rotates, never turns around, never swaps ends, never stands upright; the steel tip stays on the RIGHT side of the image and the butt on the LEFT in every frame. NO CROUCH before the thrust. It is a thrust, not a swing. The spear tip is always lower than his hand; the spear is never horizontal during the thrust. He never turns into a side view."),
 ("knight","王國騎士",2,"front","green","sprite","he","the kingdom knight",
  "a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, open down the middle at the front, a brown leather belt with a light-brown buckle, steel boots. The face is never visible.",
  "Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body.",
@@ -114,7 +114,7 @@ C = [
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
-DONE = {"bandit", "neo", "brugg"}  # 使用者已定案的站姿
+DONE = {c[0] for c in C} - {"guard", "duke", "ted"}  # 使用者已定案的站姿
 
 # 全部用「編輯底圖」，不從零生成：底圖已有正確比例與畫風。規則見 docs/handoff/BATTLE_ART_RULES.md
 def still(c):
