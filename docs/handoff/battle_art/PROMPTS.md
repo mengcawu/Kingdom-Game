@@ -34,7 +34,7 @@ Exact timing:
 
 IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the pose before the thrust and the long lunge pose must be very big. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: NO CROUCH before the thrust: no squatting, no sinking down, no ducking; he goes straight from the standing pose into the lunge. LANCE HEIGHT: during the wind-up, hit and freeze the lance stays level just above belt height, and its tip is always LOWER than his shoulders. He never points or stabs upward, never toward the sky, and never lifts the lance to his shoulder or head. Exactly one lance, always one rigid straight shaft, both hands always on it. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: NO CROUCH before the thrust: no squatting, no sinking down, no ducking; he goes straight from the standing pose into the lunge. LANCE HEIGHT: during the wind-up, hit and freeze the lance stays level just above belt height, and its tip is always LOWER than his shoulders. He never points or stabs upward, never toward the sky, and never lifts the lance to his shoulder or head. Exactly one lance, always one rigid straight shaft, both hands always on it. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -72,7 +72,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one sword and one shield; the shield never leaves his left arm. Heavy armour, slow wind-up, hard hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one sword and one shield; the shield never leaves his left arm. Heavy armour, slow wind-up, hard hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -110,7 +110,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one small axe, always in his right hand. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one small axe, always in his right hand. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -148,7 +148,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one bow, never bending the wrong way. Only one thin bowstring. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one bow, never bending the wrong way. Only one thin bowstring. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -186,7 +186,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one axe with ONE axe head, both hands always on the shaft. He feels heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one axe with ONE axe head, both hands always on the shaft. He feels heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -224,7 +224,7 @@ Exact timing:
 
 IMPORTANT: she attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one bow, never bending the wrong way. Only one thin bowstring. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one bow, never bending the wrong way. Only one thin bowstring. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -262,7 +262,7 @@ Exact timing:
 
 IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the pose before the thrust and the long lunge pose must be very big. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one spear, always one rigid straight shaft, and one round shield. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one spear, always one rigid straight shaft, and one round shield. It is a thrust, not a swing. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -300,7 +300,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one sword and one shield; the shield never leaves his left arm. The visor never opens. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one sword and one shield; the shield never leaves his left arm. The visor never opens. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -330,15 +330,15 @@ An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a chi
 
 Exact timing:
 0.0-0.4s HOLD: exactly the stance of the first frame, still.
-0.4-1.1s WIND-UP: he crouches lower and coils, pulling the dagger back behind his right hip.
-1.1-1.4s HIT: he slashes FAST across from right to upper-left in one short, sharp arc.
-1.4-2.0s FREEZE: he holds the end pose, cloak flaring.
-2.0-3.2s RECOVER: he slips back into the low ready crouch.
+0.4-1.1s WIND-UP: he lifts his RIGHT arm, the dagger rising along the RIGHT side of the image until the fist is above his right shoulder, higher than the hood. The dagger is clearly visible against the background. The empty left hand stays low in front.
+1.1-1.4s HIT: he stabs the dagger down FAST toward the LEFT edge of the image in one short overhand strike: the right arm swings over the front of his right shoulder and stretches forward, the torso leans forward, and the empty left hand pulls back to his left hip.
+1.4-2.0s FREEZE: he holds the strike pose: right arm stretched forward to the left at chest height with the dagger in its fist, left hand empty at his left hip. The clothes hang still.
+2.0-3.2s RECOVER: he brings the RIGHT arm back the same way it came, over the shoulder and down to the right side, the dagger still in the same fist, back to the ready stance.
 3.2-4.0s HOLD: exactly the same stance and position as the first frame.
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one short dagger. Quick and light: short wind-up. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one short dagger, in the RIGHT fist from the first frame to the last, same grip. It never passes to the other hand, is never dropped, never disappears. The LEFT hand is always EMPTY and never touches it. The sheath on the belt stays empty. CLOTHES: the hood has only a SHORT shoulder collar ending at the ribs, with a thin brass line at its edge. It stays exactly this short in every frame: it never grows, never flies up, no long cloth hangs behind him. The dark vest, belts, sheath and trousers are fully visible from behind in every frame. Quick and light. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -376,7 +376,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: No weapon, no staff. The face stays black with two eyes at all times. Do NOT draw any magic light: the game adds it later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: No weapon, no staff. The face stays black with two eyes at all times. Do NOT draw any magic light: the game adds it later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -414,7 +414,7 @@ Exact timing:
 
 IMPORTANT: she attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one sword. Precise and graceful, never wild. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one sword. Precise and graceful, never wild. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in her RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -452,7 +452,7 @@ Exact timing:
 
 IMPORTANT: she attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one sword. Precise and graceful, never wild. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one sword. Precise and graceful, never wild. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in her RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -490,7 +490,7 @@ Exact timing:
 
 IMPORTANT: she attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one staff with ONE golden ring holding ONE crystal. Do NOT draw any magic light, glow or particles: the game adds them later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one staff with ONE golden ring holding ONE crystal. Do NOT draw any magic light, glow or particles: the game adds them later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -528,7 +528,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one curved sabre, always the same length. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one curved sabre, always the same length. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -566,7 +566,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one hammer with ONE head and one shield. He feels extremely heavy: long wind-up, sudden hit. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -604,7 +604,7 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: No weapon, no staff. The face stays black with two eyes at all times. Do NOT draw any magic light, fire or ball: the game adds it later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: No weapon, no staff. The face stays black with two eyes at all times. Do NOT draw any magic light, fire or ball: the game adds it later. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
@@ -642,6 +642,6 @@ Exact timing:
 
 IMPORTANT: he attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: Exactly one slim straight sword. Cold and controlled, only one arm attacks. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: Exactly one slim straight sword. Cold and controlled, only one arm attacks. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```

@@ -50,8 +50,8 @@ C = [
 ("chip","奇普",3,"back","magenta","sheet","he","the young thief",
  "an olive-green hood that is always UP with a thin brass trim line, attached to a short olive shoulder cape that ends at the ribs, also with a thin brass line. Under it a dark-charcoal SLEEVELESS vest reaching the hips, over a cream-white shirt with loose puffed sleeves pushed up to the elbows. Brown leather bracers on both forearms, bare hands. Two brown leather belts, an EMPTY brown leather dagger sheath with a steel tip lying diagonally across the back of the belt, a small brown pouch at his RIGHT hip. Dark-brown trousers tucked into brown boots with wide folded cuffs below the knee and crossed leather straps around the shins. Slim and agile. No coin.",
  "Knees bent, heels light, ready to spring. One short dagger with a small brass guard and brown grip in his RIGHT hand (RIGHT side of the image), held in a reverse grip near his hip. His left hand is forward for balance.",
- ("crouches lower and coils, pulling the dagger back behind his right hip","slashes FAST across from right to upper-left in one short, sharp arc","holds the end pose, cloak flaring","slips back into the low ready crouch"),
- "Exactly one short dagger. Quick and light: short wind-up."),
+ ("lifts his RIGHT arm, the dagger rising along the RIGHT side of the image until the fist is above his right shoulder, higher than the hood. The dagger is clearly visible against the background. The empty left hand stays low in front","stabs the dagger down FAST toward the LEFT edge of the image in one short overhand strike: the right arm swings over the front of his right shoulder and stretches forward, the torso leans forward, and the empty left hand pulls back to his left hip","holds the strike pose: right arm stretched forward to the left at chest height with the dagger in its fist, left hand empty at his left hip. The clothes hang still","brings the RIGHT arm back the same way it came, over the shoulder and down to the right side, the dagger still in the same fist, back to the ready stance"),
+ "Exactly one short dagger, in the RIGHT fist from the first frame to the last, same grip. It never passes to the other hand, is never dropped, never disappears. The LEFT hand is always EMPTY and never touches it. The sheath on the belt stays empty. CLOTHES: the hood has only a SHORT shoulder collar ending at the ribs, with a thin brass line at its edge. It stays exactly this short in every frame: it never grows, never flies up, no long cloth hangs behind him. The dark vest, belts, sheath and trousers are fully visible from behind in every frame. Quick and light."),
 ("friar","僧侶（大地色）",3,"front","green","sprite","he","the hooded friar",
  "a flat wide-brimmed brown cap with ONE round yellow gem in the centre of the band, worn over a brown cloth hood that covers only the head and the tops of the shoulders; the face is completely black shadow with only two small warm glowing eyes; a plain light-tan monk's robe with wide sleeves and a brown rope belt with a hanging end; dark-brown shoes. Earth tones only. No beard, no visible skin on the face, no weapon.",
  "Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered.",
@@ -131,6 +131,7 @@ def video(c):
             f"{He} keeps facing the viewer and slightly toward the LOWER-RIGHT the entire time; {he} never turns {his} back.")
     move = (f"IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the pose before the thrust and the long lunge pose must be very big." if "lunge" in act[1] else
             f"IMPORTANT: {he} attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move.")
+    hold = f"The weapon stays in {his} RIGHT hand the whole time and never changes hands. " if i in ("gray","guard","knight","vera","vera_back","merc","heavy","lucian") else ""
     return f"""4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. {keep}
 
 Exact timing:
@@ -143,7 +144,7 @@ Exact timing:
 
 {move} Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: {rule} Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Rules: {rule} Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. {hold}Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 """
 
