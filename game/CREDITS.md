@@ -1,0 +1,10 @@
+# 第三方素材與授權
+
+遊戲上架時，標示「需署名」的項目必須列在遊戲內的製作名單。
+
+| 素材 | 作者 | 授權 | 來源 | 修改 |
+|---|---|---|---|---|
+| Slates v.2 [32x32px orthogonal tileset]（`assets/tiles/slates/`） | Ivan Voirol | CC-BY 4.0（**需署名**） | https://opengameart.org/content/slates-32x32px-orthogonal-tileset-by-ivan-voirol | `slates_v2_toned.png` 為調色版：降低草、水、木的飽和度，草偏橄欖色 |
+| Backgrounds（`assets/battle_bg/source/`，battleback1～10） | Nidhoggn | CC0 | https://opengameart.org/content/backgrounds-3 | 遊戲中會裁切、降色、像素化 |
+
+注意：CC-BY 4.0 不允許用技術手段（DRM）限制他人使用該素材。上 Steam 時不要對含此素材的檔案加 DRM 外殼；若要加，先取得作者另外同意。
