@@ -38,8 +38,25 @@ func _run() -> void:
 	var ok: bool = await map.request_move(Vector2i(6, 4))
 	check(ok, "移動指令被接受")
 	check(lorn.cell == Vector2i(6, 4), "移動後位於 (6,4)")
-	check(lorn.position == Vector2(6 * 48, 4 * 48), "像素位置對齊格子")
+	check(lorn.position == Vector2(6 * map.TILE, 4 * map.TILE), "像素位置對齊格子")
 	check(map.state == map.State.IDLE, "移動結束回到待命狀態")
+	check(lorn.facing == "down" and lorn.sprite.animation == "down", "抵達後一律轉回正面")
+	map.select_unit(lorn)
+	map.request_move(Vector2i(5, 4))
+	await process_frame
+	check(lorn.facing == "left", "移動途中才顯示側面")
+	while map.state != map.State.IDLE:
+		await process_frame
+	check(lorn.facing == "down", "再次抵達後仍是正面")
+
+	var ids := ["lorn", "neo", "gray", "nicole", "chip", "serene", "vera", "brugg", "lucian", "duke", "king", "masked", "dora", "ted"]
+	for id in ids:
+		var good := true
+		for dir in ["front", "side", "back", "right"]:
+			for i in 4:
+				var tex: Texture2D = load("res://assets/units/%s/%s_walk_%s_%d.png" % [id, id, dir, i])
+				good = good and tex != null and tex.get_size() == Vector2(map.TILE, map.TILE)
+		check(good, "%s 的 16 張走路圖都剛好一格" % id)
 
 	print("\n%d failure(s)" % failures)
 	quit(1 if failures > 0 else 0)

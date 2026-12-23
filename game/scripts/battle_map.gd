@@ -3,7 +3,7 @@ extends Node2D
 
 signal unit_moved(unit: Node2D, cell: Vector2i)
 
-const TILE := 48
+const TILE := 40  # 一格剛好站一人；640×360 畫面正好 16×9 格
 const MAP_W := 20
 const MAP_H := 11
 
@@ -47,12 +47,25 @@ var selected: Node2D = null
 var reachable: Dictionary = {}  # Vector2i -> 前一格（用來回推路徑）
 var hover_cell := Vector2i(-1, -1)
 var terrain: Array = []
+var camera: Camera2D
 
 
 func _ready() -> void:
 	_build_terrain()
 	for u in units():
 		u.place_at(u.start_cell)
+	_setup_camera()
+
+
+func _setup_camera() -> void:
+	camera = Camera2D.new()
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = MAP_W * TILE
+	camera.limit_bottom = MAP_H * TILE
+	camera.position = Vector2(TILE, TILE) / 2
+	if not units().is_empty():
+		units()[0].add_child(camera)  # 先跟著第一個單位，之後改為跟游標與行動者
 
 
 func _build_terrain() -> void:

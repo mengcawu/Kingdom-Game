@@ -1,7 +1,7 @@
 """地圖繪製器：把格子地形烘成一整張原創像素地圖（不使用任何外部圖磚）。
 
 用法：python3 bake.py <輸出.png> [種子]
-每格 32px。規則仍以格子判定，畫面邊界則由雜訊打碎，所以看不到接縫。
+每格 40px（一格剛好站一人）。規則仍以格子判定，畫面邊界則由雜訊打碎，所以看不到接縫。
 """
 import sys
 import numpy as np
@@ -9,7 +9,7 @@ from PIL import Image
 from scipy import ndimage as nd
 from scipy.spatial import cKDTree
 
-T = 32
+T = 40
 hexs = lambda s: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], float)
 RAMP = {
     "grass": hexs("28330a 374709 48590c 5a6d10 6f8318 889a26 a0ae3a"),
@@ -77,14 +77,14 @@ class Baker:
 
     def relief(self):
         """岩土：每塊碎石各自左上受光、右下陷入暗縫，兩種大小混雜。"""
-        big_, g1 = self.stones(9.5, 1, 1.25, .60, .13)
-        sml, g2 = self.stones(5.0, 1, 1.15, .60, .15)
+        big_, g1 = self.stones(10.5, 1, 1.2, .42, .15)
+        sml, g2 = self.stones(6, 1, 1.15, .45, .17)
         pick = self.noise(8) > .54
         v = np.where(pick, sml * .92, big_)
         gap = np.where(pick, g2, g1)
         v = np.where(gap, v * .35 + .10, v)
         v = nd.gaussian_filter(v, .45)
-        return np.clip(.45 + (v - v.mean()) * .78 + (self.px0 - .5) * .16 + (self.noise(40) - .5) * .10, 0, 1)
+        return np.clip(.45 + (v - v.mean()) * .78 + (self.px0 - .5) * .07 + (self.noise(40) - .5) * .10, 0, 1)
 
     # ---- 地形 ----
     def terrain(self):
@@ -92,9 +92,9 @@ class Baker:
         px = self.px0 = self.rng.rand(self.h, self.w)
         big, mid = self.noise(70), self.noise(18)
         # 草：均勻細顆粒，大塊明暗很淡
-        fine = nd.gaussian_filter(self.rng.rand(self.h, self.w), .55)
+        fine = nd.gaussian_filter(self.rng.rand(self.h, self.w), .66)
         fine = (fine - fine.mean()) / fine.std()
-        gv = .47 + fine * .125 + (big - .5) * .16 + (mid - .5) * .10
+        gv = .46 + fine * .112 + (big - .5) * .16 + (mid - .5) * .10
         img = ramp("grass", gv, .15)
         # 土路：整片粗糙岩土，用高度圖打光（左上受光）
         dirt = self.field("=B", 4, 11)
@@ -196,6 +196,7 @@ class Baker:
 
     def leaf_tree(self, cx, by, s=1.0):
         self.shadow(cx + 7 * s, by - 1, 21 * s, 8 * s)
+        before = self.img.copy()
         R = RAMP["wood"]
         for i, yy in enumerate(range(int(by - 16 * s), by + 1)):
             wv = int(3 * s) + (2 if yy > by - 3 else 0)
@@ -214,12 +215,12 @@ class Baker:
         m = val > -5
         lv = nd.uniform_filter(self.rng.rand(self.h, self.w), (2, 2))
         self.img[m] = ramp("leaf", val + (lv - .5) * .55)[m]
-        edge = m & ~nd.binary_erosion(m) & (self.y > by - 26 * s)
-        self.img[edge] = RAMP["leaf"][0]
+        self.ink(before)
 
     def pine(self, cx, by, s=1.0):
         """胖針葉樹：外形由三段裙擺組成，表面柔和打光加斜向枝條。"""
         self.shadow(cx + 6 * s, by - 1, 14 * s, 6 * s, .62)
+        before = self.img.copy()
         for yy in range(int(by - 6 * s), by + 1):
             for xx in range(cx - 3, cx + 4):
                 self.put(xx, yy, RAMP["wood"][int(np.clip(4 - (xx - cx + 3) * .6, 0, 5))])
@@ -239,13 +240,23 @@ class Baker:
         v = .74 - t * .32 - step * .20 + bough + (self.px - .5) * .16 + self.rng.uniform(-.06, .06)
         v = np.where(u > base - .05, v - .16, v)
         self.img[m] = ramp("pine", v, .2)[m]
-        e = m & ~nd.binary_erosion(m) & (dx > 0)
-        self.img[e] = RAMP["pine"][0]
+        self.ink(before)
 
     def grove(self, cx, by):
         """森林格：前後兩排小樹，密而不亂。"""
-        for ox, oy, k in ((-10, -14, .70), (9, -12, .74), (-1, 0, .84)):
+        for ox, oy, k in ((-12, -17, .88), (11, -15, .92), (-1, 0, 1.04)):
             self.pine(cx + ox + self.rng.randint(-2, 3), by + oy + self.rng.randint(-1, 2), k * self.rng.uniform(.94, 1.08))
+
+    INK = np.array([30, 19, 14.0])
+
+    def ink(self, before, mask_shadow=None):
+        """把這次新畫的物件外緣描上與人物相同的 1px 深框。"""
+        m = np.abs(self.img - before).sum(-1) > 0
+        if mask_shadow is not None:
+            m &= ~mask_shadow
+        m = nd.binary_opening(m, np.ones((2, 2)))
+        e = nd.binary_dilation(m) & ~m
+        self.img[e] = self.INK
 
     def put(self, x, y, c):
         if 0 <= x < self.w and 0 <= y < self.h:
@@ -258,33 +269,36 @@ class Baker:
 
     def house(self, cx0, cy0, wt=4):
         """左上角格子 (cx0, cy0)，寬 wt 格、高 3 格：上 2 格屋頂、下 1 格牆。"""
-        x0, y0, W = cx0 * T, cy0 * T + 4, wt * T
-        wall = y0 + 58
-        self.img[y0 + 44:wall + 38, x0 + W - 4:x0 + W + 9] *= .6
-        self.img[wall + 34:wall + 40, x0 + 6:x0 + W + 6] *= .55
-        self.rect(x0 + 5, wall, x0 + W - 5, wall + 34, "wall",
+        x0, W = cx0 * T, wt * T
+        WH = 54  # 牆高；門 47px，略高於 39px 的人物
+        wall = (cy0 + 3) * T - 2 - WH
+        y0 = wall - 62
+        self.img[y0 + 44:wall + WH + 4, x0 + W - 4:x0 + W + 10] *= .6
+        self.img[wall + WH:wall + WH + 7, x0 + 6:x0 + W + 6] *= .55
+        before = self.img.copy()
+        self.rect(x0 + 5, wall, x0 + W - 5, wall + WH, "wall",
                   lambda x, y: .82 - np.clip(1 - y / 9, 0, 1) * .75 + (self.noise(6)[:y.shape[0], :y.shape[1]] - .5) * .25)
         beam = lambda x, y: .55 - y * .0 - (x % 5) * .06
         for bx in (5, W // 3 - 2, 2 * W // 3 - 2, W - 10):
-            self.rect(x0 + bx, wall, x0 + bx + 5, wall + 34, "wood", beam)
+            self.rect(x0 + bx, wall, x0 + bx + 5, wall + WH, "wood", beam)
         self.rect(x0 + 5, wall + 13, x0 + W // 3, wall + 16, "wood", lambda x, y: .5 - y * .12)
         self.rect(x0 + 2 * W // 3, wall + 13, x0 + W - 5, wall + 16, "wood", lambda x, y: .5 - y * .12)
-        self.rect(x0 + 5, wall + 30, x0 + W - 5, wall + 35, "rock", lambda x, y: .62 - y * .08 - ((x + y // 3 * 4) % 9 == 0) * .4)
+        self.rect(x0 + 5, wall + WH - 5, x0 + W - 5, wall + WH + 1, "rock", lambda x, y: .62 - y * .08 - ((x + y // 3 * 4) % 9 == 0) * .4)
         dx = x0 + W // 2
-        self.rect(dx - 9, wall + 9, dx + 9, wall + 35, "wood", lambda x, y: np.where((x < 2) | (x > 15) | (y < 2), .15, .48 - (x % 4 == 0) * .22))
-        self.put(dx + 4, wall + 23, (201, 162, 78)); self.put(dx + 4, wall + 24, (140, 105, 50))
+        self.rect(dx - 14, wall + 8, dx + 14, wall + WH + 1, "wood", lambda x, y: np.where((x < 2) | (x > 25) | (y < 2), .15, .48 - (x % 5 == 1) * .22))
+        self.rect(dx + 8, wall + 32, dx + 10, wall + 34, 'wall', lambda x, y: .6 - y * .3)
         for wx in (x0 + W // 6 + 1, x0 + 5 * W // 6 - 1):
-            self.rect(wx - 8, wall + 17, wx + 8, wall + 29, "wood", lambda x, y: .22 + 0 * x)
-            self.rect(wx - 6, wall + 19, wx + 6, wall + 27, "water", lambda x, y: np.where((x == 5) | (x == 6) | (y == 4), .1, .72 - y * .05 - x * .02))
+            self.rect(wx - 11, wall + 19, wx + 11, wall + 39, "wood", lambda x, y: .22 + 0 * x)
+            self.rect(wx - 9, wall + 21, wx + 9, wall + 37, "water", lambda x, y: np.where((x == 8) | (x == 9) | (y == 7) | (y == 8), .1, .72 - y * .05 - x * .02))
         # 屋頂：上窄下寬，瓦片交錯
-        for y in range(62):
+        for y in range(66):
             ins = int(max(0, 9 - y * .22))
             a, b = x0 - 3 + ins, x0 + W + 3 - ins
             row, r = y // 6, y % 6
             for x in range(a, b):
                 q = (x + (row % 2) * 4 - x0) % 8
                 n = ((x - x0 + (row % 2) * 4) // 8 * 37 + row * 91) % 17 / 17
-                v = .66 - y * .0045 - r * .045 + (n - .5) * .28
+                v = .66 - y * .0042 - r * .045 + (n - .5) * .28
                 if r == 5: v = .10
                 elif q == 0: v -= .24
                 elif r == 0: v += .12
@@ -293,10 +307,11 @@ class Baker:
                 self.put(x, y0 + y, RAMP["roof"][int(np.clip(round(v * 5), 0, 5))])
         self.rect(x0 + W - 34, y0 - 9, x0 + W - 20, y0 + 16, "rock", lambda x, y: np.where(y < 4, .85, .60 - x * .025 - ((y % 5 == 4) | ((x + y // 5 * 4) % 8 == 0)) * .3))
         self.rect(x0 + W - 31, y0 - 8, x0 + W - 23, y0 - 6, "rock", lambda x, y: 0 * x)
+        self.ink(before)
 
     def stone_bridge(self, cx0, cx1, cy0, cy1):
         """東西向石橋：cx0..cx1、cy0..cy1（含）。"""
-        x0, x1, y0, y1 = cx0 * T - 6, (cx1 + 1) * T + 6, cy0 * T, (cy1 + 1) * T
+        x0, x1, y0, y1 = cx0 * T - 8, (cx1 + 1) * T + 14, cy0 * T, (cy1 + 1) * T
         L = x1 - x0
         cam = lambda x: np.round(-5 * np.sin(np.pi * np.clip((x - x0) / L, 0, 1))).astype(int)  # 微拱
         st, gap = self.stones(11, .8, 1.1, .25)
@@ -316,7 +331,7 @@ class Baker:
                 if gap[y, x]: v = .30
                 if y - t < 11: v -= .16 * (1 - (y - t) / 11)
                 self.put(x, y, RAMP["dirt"][int(np.clip(round(v * 5), 0, 5))] * .55 + RAMP["rock"][int(np.clip(round(v * 6), 0, 6))] * .45)
-            for base in (t - 5, b - 7):  # 欄牆
+            for base in (t - 7, b - 1):  # 欄牆
                 post = (x - x0) % 30 < 7 or x1 - x < 7
                 for k in range(-3 if post else 0, 10):
                     q = (x - x0 + (k // 5) * 6) % 12 == 0
@@ -329,7 +344,7 @@ class Baker:
 
     def fence(self, cx0, cx1, cy):
         for x in range(cx0 * T, (cx1 + 1) * T):
-            y = cy * T + 20
+            y = cy * T + 25
             for k, c in ((-9, 4), (-8, 3), (-7, 1), (-3, 4), (-2, 3), (-1, 1)):
                 self.put(x, y + k, RAMP["wood"][c])
             if (x - cx0 * T) % 16 < 4:
@@ -345,6 +360,28 @@ class Baker:
         self.img[m] = ramp("dirt", .34 - r * .02 + (self.px - .5) * .25)[m]
         lf = m & (r < 6) & (self.noise(6, 4) + (self.px - .5) * .5 > .40)
         self.img[lf] = ramp("leaf", .85 - r * .12 + (self.px - .5) * .35)[lf]
+
+    def place_unit(self, sprite, cx, cy):
+        """把小人物踩進場景：方向一致的落影、腳邊壓暗、草地會蓋住鞋底。"""
+        a = np.array(sprite.convert("RGBA")).astype(float)
+        px, py = int(round(cx * T)), int(round(cy * T))  # 可傳小數格，表示走到一半
+        x0, y0, fx, fy = px, py - 1, px + T // 2, py + T - 3
+        d = ((self.x - fx - 4) / 15) ** 2 + ((self.y - fy + 1) / 5.5) ** 2 + (self.n3 - .5) * .25
+        self.img[d < 1] *= .60
+        d = ((self.x - fx) / 10) ** 2 + ((self.y - fy) / 3) ** 2
+        self.img[d < 1] *= .72
+        for j in range(T):
+            for i in range(T):
+                X, Y = x0 + i, y0 + j
+                if a[j, i, 3] and 0 <= X < self.w and 0 <= Y < self.h:
+                    self.img[Y, X] = a[j, i, :3]
+        if self.grassm[min(fy, self.h - 1), fx]:  # 草葉長短不一，蓋過鞋底 1～3px
+            for X in range(fx - 13, fx + 14):
+                k = int(self.rng.choice([0, 1, 2, 2, 3]))
+                for q in range(k):
+                    Y = y0 + T - 2 - q
+                    if 0 <= X < self.w and Y < self.h:
+                        self.img[Y, X] = RAMP["grass"][min(2 + q, 4)]
 
     def image(self):
         v = np.clip(self.img, 0, 255).astype("uint8") >> 2  # 模擬 VGA 每色 6 位元
@@ -380,8 +417,8 @@ def demo(seed=3):
             b.house(8, 1, 4)
         else:
             j = b.rng.randint(-5, 6)
-            s = b.rng.uniform(.88, 1.12)
-            cx = o[2] * T + 16
+            s = b.rng.uniform(1.10, 1.36)
+            cx = o[2] * T + T // 2
             if o[1] == "P":
                 b.grove(cx, o[0])
             else:

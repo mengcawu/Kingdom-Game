@@ -1,5 +1,5 @@
 extends Node2D
-## 地圖單位：讀取 48×48 四方向走路圖（每方向 4 格、每格 180ms），沿路徑逐格移動。
+## 地圖單位：讀取 40×40（剛好一格）四方向走路圖（每方向 4 格、每格 180ms），沿路徑逐格移動。
 
 @export var unit_id := "lorn"
 @export var display_name := ""
@@ -18,6 +18,7 @@ var sprite: AnimatedSprite2D
 func _ready() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.centered = false
+	sprite.offset = Vector2(0, -1)  # 頭頂貼齊格子上緣，腳下留 2px
 	sprite.sprite_frames = _build_frames()
 	add_child(sprite)
 	face("down")
@@ -41,12 +42,12 @@ func face(dir: String) -> void:
 	sprite.play(dir)
 
 
-func place_at(c: Vector2i, tile := 48) -> void:
+func place_at(c: Vector2i, tile := 40) -> void:
 	cell = c
 	position = Vector2(c * tile)
 
 
-func walk_path(path: Array, tile := 48) -> void:
+func walk_path(path: Array, tile := 40) -> void:
 	for c in path:
 		var d: Vector2i = c - cell
 		if d == Vector2i.LEFT:
@@ -61,4 +62,4 @@ func walk_path(path: Array, tile := 48) -> void:
 		tw.tween_property(self, "position", Vector2(c * tile), step_time)
 		await tw.finished
 		cell = c
-	face("down")
+	face("down")  # 規則：側面與背面只在移動中出現，抵達後一律正面
