@@ -7,6 +7,11 @@ U = os.path.join(R, "game/assets/units/")
 
 # id, 名稱, 章, 視角, 背景, 參考圖種類, 代名詞, 身分, 外型, 站姿, 動作類型, 動作（四段）, 規則
 C = [
+("lorn","洛恩",1,"back","green","sheet","he","the young swordsman hero",
+ "short messy chestnut-brown hair, a dark navy sleeveless high-collar fitted vest, a brown leather strap crossing the back, one round steel shoulder plate on his RIGHT shoulder with a short royal-blue cape hanging from it, brown leather bracers, two brown belts, a brown scabbard, dark navy trousers, brown knee boots with folded cuffs.",
+ "Wide low stance, knees bent. A long straight steel sword held in both hands in front of him, the blade pointing diagonally up to the upper-left.",
+ ("raises the sword with both hands up and back over his RIGHT shoulder, torso twisting","cuts FAST in one big diagonal toward the lower-left","holds the end pose with the blade low, cape flaring","brings the sword back to the ready stance"),
+ "Exactly one sword, always the same length, both hands always on it."),
 ("neo","尼奧",1,"back","green","sheet","he","the young lancer",
  "short wine-red Caesar haircut, a small silver earring on his left ear, a long deep-maroon coat worn open with a very tall stand-up collar and thin silver trim, a slim brown belt, white trousers, dark-brown boots. From behind, the maroon coat covers his back. He is on foot: no horse.",
  "Feet apart, knees slightly bent. A long lance with a plain steel tip is held in both hands across his body at waist height, the tip pointing toward the upper-left, the butt behind him toward the lower-right.",
@@ -18,7 +23,7 @@ C = [
  ("lifts the broadsword slowly high above his right shoulder, the shield staying in front, his weight sinking","chops the sword down hard and FAST toward the lower-left","stays low with the blade down, heavy and still","raises the sword back to the ready position"),
  "Exactly one sword and one shield; the shield never leaves his left arm. Heavy armour, slow wind-up, hard hit."),
 ("bandit","山賊",1,"front","green","sprite","he","the mountain bandit",
- "messy dark-brown hair, a bright red cloth headband with two short tails, a plain dark GREY cloth mask covering the nose and mouth, a sleeveless reddish-BROWN vest, bare arms, a rope belt, baggy OLIVE-KHAKI trousers tucked into light-BEIGE cloth shin wraps, dark-brown shoes. A rough, dangerous man in his thirties, not a boy.",
+ "messy black-brown hair, a dark blood-red headband, a dark slate-grey cloth mask over nose and mouth, a ragged sleeveless chestnut-brown leather jerkin, a wide black belt with an iron buckle, one round blue-grey steel plate on his LEFT shoulder (RIGHT side of the image) with a brown strap, dark leather bracers, baggy dark-olive trousers, dull-beige shin wraps, heavy brown boots.",
  "Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him.",
  ("pulls the axe up and back behind his head","chops the axe down FAST toward the lower-right","holds the bent-over end pose","straightens up and returns to the ready stance"),
  "Exactly one small axe, always in his right hand."),
@@ -97,6 +102,14 @@ BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
 BIG = {"neo","guard","brugg","heavy"}  # 長兵器／大動作：人物縮小
 
+# 全角色共用，一個字都不要改；規則來源 docs/handoff/BATTLE_ART_RULES.md
+STYLE = """STYLE, hand-inked comic figure for an early-1990s medieval fantasy strategy game. Not a painting, not 3D, not pixel art, not modern anime:
+- LINES: solid pure black ink, uniform bold line around the figure and around EVERY separate part and armour piece. Muscles and cloth folds are only a few short tapered black strokes.
+- COLOUR: one single deep, dark, saturated colour per part. Neighbouring parts have clearly different colours. Black or very dark clothing is painted dark blue-grey or dark purple-grey, so it stays clearly lighter than the black lines.
+- SHADING: each part is rounded like a tube by a smooth airbrushed fade to a much darker tone of the same colour along its edges; the middle stays flat.
+- FORBIDDEN: texture, brush strokes, hatching, dirt, scratches, fabric or leather grain, noise, rim light, glow, white highlights.
+- BODY: heroic adult, small head (1/7 of the height), broad shoulders, long strong legs. Narrow eyes. Never chibi."""
+
 def still(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]; h = 45 if i in BIG else 52; top = 42 if i in BIG else 35
@@ -108,34 +121,21 @@ LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT s
         view = f"""VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. {He} is an ENEMY standing on the left side of a battle scene: {his} chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. {His} front is clearly visible. NOT a side profile, NOT seen from behind.
 LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LEFT side of the image and {his} LEFT hand is on the RIGHT side of the image."""
         comp = f"slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty."
-    design = "from the SECOND image (character design sheet)" if ref == "sheet" else "(described in words; the SECOND image is ONLY a guide for body proportions, camera angle and position in the frame, do NOT copy its painted style"+(", but keep its pose)" if i == "bandit" else ", clothes or face)")
-    return f"""Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: {who}.
-
-STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
+    design = "from the SECOND image (character design sheet): copy face, hair and outfit from it, but NOT its drawing style" if ref == "sheet" else "(described in words)"
+    return f"""Use the FIRST image ONLY for drawing style: same bold black ink lines, same flat dark colours with airbrushed dark edges, same small-head heroic proportions, same camera angle, same figure size in the frame. Draw a DIFFERENT character: {who}. Do NOT copy the first image's face, hair, clothes or weapon. One single character, full body.
 
 DESIGN {design}:
 {look}
 
 {view}
 
-POSE, a ready stance just before an attack: {pose}
+POSE: {pose}
 
-LOOK, early-1990s PC strategy game battle art: crisp comic-book INK lines filled with FLAT saturated colours. NOT modern anime, NOT a painting:
-- INK: clean solid black lines of even thickness around the figure AND between every separate part (hair, face, each armour plate, belt, sleeve, glove, boot). Every part is a closed shape.
-- COLOUR: each part has exactly ONE flat, saturated colour. Neighbouring parts have clearly DIFFERENT colours. Only 5 to 7 colours on the whole figure.
-- SHADING: a smooth darker tone of the same colour only along the edges next to the black lines, so each part looks round. No other shading.
-- CLOTH FOLDS: only a few short straight black strokes.
-- ABSOLUTELY NO texture: no brush strokes, no dirt, no scratches, no hatching, no noise, no fabric grain, no leather grain, no small highlights.
-- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Strong, realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
-- Eyes small and narrow. No big anime eyes.
-- Everything on the figure is sharp and in focus.
+{STYLE}
 
-COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
-- {His} full height from head to soles is about {h}% of the image height. Feet near the bottom edge, both feet fully visible.
-- {He} stands {comp}
-- Leave a LOT of empty space above: the top of {his} head is no higher than {top}% down from the top edge of the image. Weapon, hair and cloth are far away from every image edge.
+FRAME, 16:9: {his} full height is about {h}% of the image height, the top of {his} head is no higher than {top}% down from the top edge. {He} stands {comp} The whole weapon, hair and cloth stay far away from every image edge. Both feet fully visible near the bottom.
 
-BACKGROUND: completely flat solid {bn} {hx}, one single colour edge to edge. No {bg} light or reflection on the character. No ground, no shadow, no gradient, no effects, no text, no other characters.
+BACKGROUND: one completely flat {bn} {hx} edge to edge. No {bg} light on the character. No ground, no shadow, no gradient, no effects, no text.
 """
 
 T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
@@ -157,8 +157,8 @@ Exact timing:
 
 IMPORTANT: {he} attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
-Rules: {rule} Everything stays inside the frame. Same character, face, outfit, colours, proportions, drawing style and dark outline as the first frame in every frame.
-Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no motion blur, no sparks, no light effects, no shadow, no ground, no text, no sound.
+Rules: {rule} Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. Every frame looks like a separate hand-inked drawing: the same solid black ink lines around every part, the same flat colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 """
 
 def thumb(i, v):
@@ -171,12 +171,13 @@ def main():
     for ch in (1,2,3,4):
         cards.append(f"<h2>第 {ch} 章</h2>")
         for c in [c for c in C if c[2]==ch]:
-            r2 = f"{c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else None; r1 = "style_lorn.png"; r2t = f"　② {r2}" if r2 else "　② bandit_still.png（只取比例）"
+            r1 = "lorn_still.png" if c[3]=="back" else "bandit_still.png"; r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
+            done = os.path.exists(f"{O}still/{c[0]}_still.png")
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), video(c)
             md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
             def box(t, txt): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=7>{html.escape(txt)}</textarea></div>"
-            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p><p>參考圖：① {r1}{r2t}</p><p>存檔名：{c[0]}_still.png、{c[0]}_atk.mp4</p></div></header>{box('1. 站姿（FLOW，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v)}</section>")
+            cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p>{"" if done else f"<p>參考圖：① {r1}{r2t}</p>"}<p>存檔名：{c[0]}_still.png、{c[0]}_atk.mp4</p></div></header>{"<p>站姿已有標準圖："+c[0]+"_still.png，直接做影片。</p>" if done else box('1. 站姿（FLOW，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v)}</section>")
     open(O+"PROMPTS.md","w").write("\n".join(md))
     page = """<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰鬥圖提示詞 第1-4章</title><style>
 :root{color-scheme:light dark}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;background:light-dark(#f6f3ec,#1b1917);color:light-dark(#26211b,#ece6da)}
@@ -184,7 +185,7 @@ h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。先做<b>山賊</b>：第 1 段的參考圖放 ① style_lorn.png ② bandit_still.png（只取姿勢和比例）。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。畫風段落全角色相同，不要改字。背面角色一律參考 lorn_still.png，正面角色一律參考 bandit_still.png，不要拿其他成品當畫風參考。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))
