@@ -378,7 +378,7 @@ class Baker:
                     self.img[Y, X] = a[j, i, :3]
         if self.grassm[min(fy, self.h - 1), fx]:  # 草葉長短不一，蓋過鞋底 1～3px
             for X in range(fx - 13, fx + 14):
-                k = int(self.rng.choice([0, 1, 2, 2, 3]))
+                k = (0, 1, 2, 2, 3)[(X * 7919 + py * 104729) % 5]  # 依位置固定，動畫時草不會跳
                 for q in range(k):
                     Y = y0 + T - 2 - q
                     if 0 <= X < self.w and Y < self.h:

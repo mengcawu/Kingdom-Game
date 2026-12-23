@@ -52,7 +52,9 @@ def outline(rgb, m):
     grow = nd.binary_dilation(bright, C4) & ~m
     rgb = rgb.copy()
     rgb[grow] = INK
+    grow[-1] = False  # 最底列留空，腳底亮的地方直接壓暗
     m2 = m | grow
+    rgb[-2][m2[-2] & (lum(rgb[-2]) > 48)] *= .4
     b = np.zeros_like(m); b[0], b[:, 0], b[:, -1] = True, True, True
     rgb[m2 & b & (lum(rgb) > 48)] *= .4
     return rgb, m2

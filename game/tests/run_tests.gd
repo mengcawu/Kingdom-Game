@@ -60,6 +60,19 @@ func _run() -> void:
 				var tex: Texture2D = load("res://assets/units/%s/%s_walk_%s_%d.png" % [id, id, dir, i])
 				good = good and tex != null and tex.get_size() == Vector2(map.TILE, map.TILE)
 		check(good, "%s 的 16 張走路圖都剛好一格" % id)
+		# 上半身必須是同一張圖整塊上提 1px，否則踏步時頭髮與輪廓會抖
+		var moved := 0
+		for dir in ["front", "side", "back", "right"]:
+			var stand: Image = load("res://assets/units/%s/%s_walk_%s_1.png" % [id, id, dir]).get_image()
+			for i in [0, 2]:
+				var step: Image = load("res://assets/units/%s/%s_walk_%s_%d.png" % [id, id, dir, i]).get_image()
+				for y in range(1, 28):
+					for x in map.TILE:
+						var a := stand.get_pixel(x, y)
+						var b := step.get_pixel(x, y - 1)
+						if a.a != b.a or (a.a > 0 and a != b):
+							moved += 1
+		check(moved == 0, "%s 踏步時上半身零抖動（差異 %d 像素）" % [id, moved])
 
 	print("\n%d failure(s)" % failures)
 	quit(1 if failures > 0 else 0)
