@@ -7,7 +7,6 @@ const BAND := 196.0  # 文字帶上緣
 var rise := 0.0  # 文字帶升起的程度
 var slide := 1.0
 var bust: Texture2D
-var mob := {}
 var _who := ""
 var name_s := ""
 var body: PackedStringArray = []
@@ -30,22 +29,13 @@ func _ready() -> void:
 	_pic.show_behind_parent = true  # 立繪在文字帶後面、地圖前面
 
 
-## 立繪靠右下，右緣貼齊畫面，下緣藏在文字帶後；換人說話時從右邊滑入
+## 立繪靠右，圖的底邊貼齊對話框上緣；換人說話時從右邊滑入。沒有頭像的人不放圖
 func _paint_bust(c: Node2D) -> void:
-	if phase != 2 or bust == null and mob.is_empty():
+	if phase != 2 or bust == null:
 		return
-	var x := (1.0 - ease(slide, 0.3)) * 46.0
-	var tone := Color(1, 1, 1, clampf(slide * 1.6, 0, 1))
-	if bust:
-		var z := bust.get_size() / 3.5
-		c.draw_texture_rect(bust, Rect2(Vector2(512 - z.x + x, 262 - z.y), z), false, tone)
-	else:  # 小兵沒有立繪：用戰鬥圖的上半身，左右翻過來朝向畫面中央
-		var t: Texture2D = mob.tex
-		var h := t.get_height()
-		var z := Vector2(t.get_width(), h) / 1.6
-		c.draw_set_transform(Vector2(512 + 14 + x, 256 - z.y * 0.62), 0, Vector2(-1, 1))
-		c.draw_texture_rect_region(t, Rect2(Vector2.ZERO, z), Rect2(0, 0, t.get_width(), h), tone)
-		c.draw_set_transform(Vector2.ZERO)
+	var z := bust.get_size() / 3.5
+	var at := Vector2(512 - z.x + (1.0 - ease(slide, 0.3)) * 46.0, BAND - z.y)
+	c.draw_texture_rect(bust, Rect2(at, z), false, Color(1, 1, 1, clampf(slide * 1.6, 0, 1)))
 
 
 func _process(delta: float) -> void:
@@ -78,7 +68,6 @@ func say(who: String, s: String, label: String, _origin := Vector2(-1, -1)) -> v
 	if skip or G.turbo:
 		return
 	bust = G.tex("busts/" + who) if ResourceLoader.exists("res://assets/busts/%s.webp" % who) else null
-	mob = {"tex": G.tex("battle/%s/0" % who)} if bust == null and ResourceLoader.exists("res://assets/battle/%s/0.webp" % who) else {}
 	if who != _who:
 		slide = 0.0
 	_who = who

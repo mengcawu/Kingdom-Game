@@ -1,6 +1,6 @@
 """對話立繪：把 2048 頭像原圖去背、統一臉的大小。用法：bust.py 原圖資料夾 isnet-anime.onnx
 模型：https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx（需 onnxruntime）。
-輸出 game/assets/busts/<id>.webp，每單位 3.5 像素；臉高（頭頂到下巴）統一 144 單位，下緣對齊原圖下緣。"""
+輸出 game/assets/busts/<id>.webp，每單位 3.5 像素；臉高（頭頂到下巴）約 104～124 單位，下緣對齊原圖下緣。"""
 import os, sys
 import numpy as np, onnxruntime as ort
 from PIL import Image
@@ -8,7 +8,7 @@ from scipy import ndimage as nd
 # 原圖上的頭頂 y、下巴 y、臉中心 x（同 portrait_norm.py）
 M = {'01_lorn':(235,1395,945),'02_neo':(120,1450,930),'03_gray':(150,1400,945),'04_nicole':(150,1265,875),'05_chip':(150,1270,830),'06_serene':(150,1225,915),
      '50_vera':(95,1230,950),'51_brugg':(110,1370,945),'52_lucian':(135,1420,910),'90_duke':(150,1370,945),'91_king':(160,1180,910),'92_masked':(200,1480,855),'93_dora':(250,1290,955),'94_ted':(330,1360,910)}
-K = 3.5; FACE = 144
+K = 3.5; FACE = 124  # 臉高上限；太高的（帽兜、長髮）縮到整張半身剛好放進對話框上方 196 單位
 # 頭髮區（原圖座標 x0,y0,x1,y1）：髮絲之間、馬尾後面殘留的藍底只在這裡用顏色挖掉；眼睛、衣服不在區內，不會被誤挖
 ALL = (0, 0, 2048, 2048)
 HAIR = {'lorn':[(0,0,2048,1230)], 'neo':[(0,0,2048,1200)], 'gray':[(0,0,2048,1200)], 'nicole':[ALL], 'dora':[ALL],
@@ -62,8 +62,9 @@ def one(k):
     m[-3:] = m[-4]; m[:, -3:] = m[:, -4:-3]
     bg = np.median(a[5:80, 5:80].reshape(-1, 3), 0); e = (m > .02) & (m < .98)
     a[e] = np.clip((a[e] - (1 - m[e])[:, None] * bg) / np.maximum(m[e], .3)[:, None], 0, 255)  # 邊緣去掉藍底
-    s = FACE * K / (c - t); w = round(2048 * s); P = Image.fromarray((np.dstack([a * m[..., None], m * 255])).astype("uint8"), "RGBA").resize((w, w), Image.LANCZOS)
-    p = np.asarray(P).astype(np.float32); al = p[..., 3:] / 255; p[..., :3] = np.clip(p[..., :3] / np.maximum(al, .02), 0, 255); p[-200:, :, 3] *= np.linspace(1, 0, 200)[:, None]; p[p[..., 3] < 6] = 0  # 下緣漸淡，藏進文字帶
+    top = {"chip": 0, "ted": 80, "dora": 100, "nicole": 65}.get(k[3:], t - 20)  # 帽兜、帽子、髮髻比頭頂高
+    s = K * min(FACE / (c - t), (193 if top else 196) / (2048 - top)); w = round(2048 * s); P = Image.fromarray((np.dstack([a * m[..., None], m * 255])).astype("uint8"), "RGBA").resize((w, w), Image.LANCZOS)
+    p = np.asarray(P).astype(np.float32); al = p[..., 3:] / 255; p[..., :3] = np.clip(p[..., :3] / np.maximum(al, .02), 0, 255); p[p[..., 3] < 6] = 0
     Image.fromarray(p.astype("uint8"), "RGBA").save(f"{out}/{k[3:]}.webp", quality=92)
 
 
