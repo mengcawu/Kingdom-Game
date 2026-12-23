@@ -18,7 +18,7 @@ C = [
  ("lifts the broadsword slowly high above his right shoulder, the shield staying in front, his weight sinking","chops the sword down hard and FAST toward the lower-left","stays low with the blade down, heavy and still","raises the sword back to the ready position"),
  "Exactly one sword and one shield; the shield never leaves his left arm. Heavy armour, slow wind-up, hard hit."),
 ("bandit","山賊",1,"front","green","sprite","he","the mountain bandit",
- "messy dark-brown hair, a bright red cloth headband with two short tails, a brown cloth mask covering the nose and mouth, a rough sleeveless brown vest, bare arms, a rope belt, tan trousers, dark-brown shoes. Very baggy trousers tucked into cloth-wrapped shins, the vest thick and hanging loose, a broad chest. A rough, dangerous man in his thirties, not a boy.",
+ "messy dark-brown hair, a bright red cloth headband with two short tails, a plain dark GREY cloth mask covering the nose and mouth, a sleeveless reddish-BROWN vest, bare arms, a rope belt, baggy OLIVE-KHAKI trousers tucked into light-BEIGE cloth shin wraps, dark-brown shoes. A rough, dangerous man in his thirties, not a boy.",
  "Feet apart, crouching a little like a brawler. A small one-handed axe in his RIGHT hand (LEFT side of the image), raised beside his head. His left hand is open in front of him.",
  ("pulls the axe up and back behind his head","chops the axe down FAST toward the lower-right","holds the bent-over end pose","straightens up and returns to the ready stance"),
  "Exactly one small axe, always in his right hand."),
@@ -108,7 +108,7 @@ LEFT / RIGHT: because we see {him} from behind, {his} LEFT hand is on the LEFT s
         view = f"""VIEWPOINT: seen from the FRONT, a front three-quarter view from slightly above. {He} is an ENEMY standing on the left side of a battle scene: {his} chest and face are turned toward the viewer and slightly toward the LOWER-RIGHT, where an unseen opponent stands. {His} front is clearly visible. NOT a side profile, NOT seen from behind.
 LEFT / RIGHT: because we see {him} from the front, {his} RIGHT hand is on the LEFT side of the image and {his} LEFT hand is on the RIGHT side of the image."""
         comp = f"slightly LEFT of center: body centered at about 40% of the image width. At least 25% of the width to the LEFT and 35% to the RIGHT is empty."
-    design = "from the SECOND image (character design sheet)" if ref == "sheet" else "(described in words)"
+    design = "from the SECOND image (character design sheet)" if ref == "sheet" else "(described in words; the SECOND image is ONLY a guide for body proportions, camera angle and position in the frame, do NOT copy its painted style"+(", but keep its pose)" if i == "bandit" else ", clothes or face)")
     return f"""Battle sprite for a 1990s tactical RPG battle scene. ONE single character only, full body: {who}.
 
 STYLE from the FIRST image: copy its line thickness, camera angle and EXACT head-to-body proportions. Do NOT copy that person's face, hair, clothes or weapon.
@@ -120,14 +120,15 @@ DESIGN {design}:
 
 POSE, a ready stance just before an attack: {pose}
 
-LOOK, early-1990s hand-painted PC strategy game battle art, NOT modern anime:
-- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
-- Big simple shapes: loose heavy cloth with only a few large folds, chunky equipment. No tiny straps, no scratches, no small wrinkles.
-- Rounded volume shading in 4-5 tones like a painted miniature: bright spot at the upper-left of every form, falling into a deep dark side at the lower-right.
-- Deep, muted, slightly dirty colours. No bright pastel colours, no glossy anime highlights.
-- Eyes small and narrow, the upper face partly in shadow. No big anime eyes.
-- Clean, even colour areas. No brush strokes, no painted texture, no dirt marks, no sketchy hatching lines.
-- Thin solid black outlines around every big shape.
+LOOK, early-1990s PC strategy game battle art: crisp comic-book INK lines filled with FLAT saturated colours. NOT modern anime, NOT a painting:
+- INK: clean solid black lines of even thickness around the figure AND between every separate part (hair, face, each armour plate, belt, sleeve, glove, boot). Every part is a closed shape.
+- COLOUR: each part has exactly ONE flat, saturated colour. Neighbouring parts have clearly DIFFERENT colours. Only 5 to 7 colours on the whole figure.
+- SHADING: a smooth darker tone of the same colour only along the edges next to the black lines, so each part looks round. No other shading.
+- CLOTH FOLDS: only a few short straight black strokes.
+- ABSOLUTELY NO texture: no brush strokes, no dirt, no scratches, no hatching, no noise, no fabric grain, no leather grain, no small highlights.
+- PROPORTIONS, very important: the head is SMALL, only 1/6 of the full standing height. Long legs, about half of the body height. Strong, realistic adult body like the FIRST image. NOT chibi, no big head, no short legs.
+- Eyes small and narrow. No big anime eyes.
+- Everything on the figure is sharp and in focus.
 
 COMPOSITION, 16:9, the whole weapon must stay inside the frame during the attack:
 - {His} full height from head to soles is about {h}% of the image height. Feet near the bottom edge, both feet fully visible.
@@ -160,25 +161,17 @@ Rules: {rule} Everything stays inside the frame. Same character, face, outfit, c
 Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no motion blur, no sparks, no light effects, no shadow, no ground, no text, no sound.
 """
 
-def refs():
-    for c in C:
-        if c[5] != "sprite": continue
-        im = Image.new("RGB", (3*44+4, 48), (255,255,255))
-        for k,v in enumerate(("front","side","back")):
-            s = Image.open(f"{U}{c[0]}/{c[0]}_walk_{v}_1.png").convert("RGBA"); im.paste(s,(k*44+4,4),s)
-        im.resize((im.width*10, im.height*10), 0).save(f"{O}ref/{c[0]}_ref.png")
-
 def thumb(i, v):
     i = i.replace("_back",""); s = Image.open(f"{U}{i}/{i}_walk_{v}_1.png").convert("RGBA").resize((80,80),0)
     b = io.BytesIO(); s.save(b,"PNG"); return base64.b64encode(b.getvalue()).decode()
 
 def main():
-    os.makedirs(O+"ref", exist_ok=True); refs()
+    os.makedirs(O+"ref", exist_ok=True)
     md = ["# 第 1～4 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）\n"]; cards = []
     for ch in (1,2,3,4):
         cards.append(f"<h2>第 {ch} 章</h2>")
         for c in [c for c in C if c[2]==ch]:
-            r2 = f"{c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else None; r1 = "style_lorn.png" if c[3]=="back" else "style_enemy.png"; r2t = f"　② {r2}" if r2 else "　（只放這一張，不要放 Q 版小人物）"
+            r2 = f"{c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else None; r1 = "style_lorn.png"; r2t = f"　② {r2}" if r2 else "　② bandit_still.png（只取比例）"
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), video(c)
             md += [f"\n## 第 {ch} 章｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n"]
@@ -191,7 +184,7 @@ h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。<b>山賊</b>站姿已完成，直接用 bandit_still.png 做影片（第 2 段）。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先用 FLOW 出站姿，再把站姿當第一格放進 MUSE。參考圖順序不能對調。先做<b>山賊</b>：第 1 段的參考圖放 ① style_lorn.png ② bandit_still.png（只取姿勢和比例）。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C))
