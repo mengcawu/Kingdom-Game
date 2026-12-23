@@ -239,7 +239,7 @@ Edit the FIRST image: replace the character with the city guard spearman.
 
 KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
 
-NEW CHARACTER: a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short white cloth below the belt, dark-brown boots.
+NEW CHARACTER: a round open-faced grey steel helmet covering the ears, a young clean-shaven face, a completely plain royal-blue tabard with no emblem and no pattern over grey chain-mail sleeves, a dark belt with a light-grey highlight, a short grey chain-mail apron below the belt, dark-brown boots.
 
 NEW POSE: Feet apart in a disciplined military stance. A long spear in his RIGHT hand (LEFT side of the image), the tip pointing toward the lower-right at chest height. A small round grey steel shield on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
@@ -277,7 +277,7 @@ Edit the FIRST image: replace the character with the kingdom knight.
 
 KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
 
-NEW CHARACTER: a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, steel boots. The face is never visible.
+NEW CHARACTER: a closed polished-steel great helm with one narrow dark eye slit and breathing holes, a blue feather plume on top, silver plate armour, a royal-blue tabard with a thin gold edge and no emblem, open down the middle at the front, a brown leather belt with a light-brown buckle, steel boots. The face is never visible.
 
 NEW POSE: Feet apart, upright and disciplined. A straight steel longsword in his RIGHT hand (LEFT side of the image), blade upright. A royal-blue heater shield with a gold border and no emblem on his LEFT arm (RIGHT side of the image) in front of his body. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
