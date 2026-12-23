@@ -75,4 +75,4 @@ def run(_, feed):
 
 if __name__ == "__main__":
     from multiprocessing import Pool
-    with Pool(4) as p: p.map(one, M)
+    with Pool(4) as p: p.map(one, [k for k in M if len(sys.argv) < 4 or k[3:] in sys.argv[3:]])

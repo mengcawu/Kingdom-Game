@@ -16,8 +16,8 @@ const ITEM := {"potion": {"name": "傷藥", "ic": "potion", "heal": 30}}
 # 名稱、移動耗費（-1 不能走）、攻擊修正、防禦修正、閃避加成
 const TERRAIN := {
 	"grass": ["草地", 1, 0.05, 0.0, 0], "road": ["山道", 1, 0.05, 0.0, 0], "forest": ["樹林", 2, -0.05, 0.10, 12],
-	"rock": ["碎石堆", 2, 0.0, 0.05, 5], "wall": ["無法通行", -1, 0.0, 0.0, 0], "water": ["水面", -1, 0.0, 0.0, 0]}
-const TCHAR := {".": "grass", "=": "road", ",": "road", "d": "road", "c": "road", "r": "rock", "~": "water",
+	"cliff": ["懸崖", -1, 0.0, 0.0, 0], "wall": ["無法通行", -1, 0.0, 0.0, 0], "water": ["水面", -1, 0.0, 0.0, 0]}
+const TCHAR := {".": "grass", "=": "road", ",": "road", "d": "road", "c": "road", "~": "water", "r": "cliff", "R": "cliff",
 	"P": "forest", "u": "forest", "Q": "forest", "f": "forest", "p": "forest", "o": "forest"}
 
 
@@ -25,8 +25,11 @@ static func terrain(c: String) -> Array:
 	return TERRAIN[TCHAR.get(c, "wall")]
 
 
-static func cost(c: String, horse: bool) -> int:
+## 走進這格要花的移動力；-1 不能走。飛行部隊越過懸崖、水面、樹林都只花 1，建築和城牆一樣擋住
+static func cost(c: String, horse: bool, fly := false) -> int:
 	var v: int = terrain(c)[1]
+	if fly:
+		return 1 if v >= 0 or TCHAR.get(c, "wall") in ["cliff", "water"] else -1
 	return 3 if horse and v == 2 else v
 
 

@@ -220,14 +220,14 @@ class Baker:
         self.img[m] = ramp("leaf", val + (lv - .5) * .55)[m]
         self.ink(before)
 
-    def pine(self, cx, by, s=1.0, pal="pine"):
+    def pine(self, cx, by, s=1.0, pal="pine", wide=1.42):
         """胖針葉樹：外形由三段裙擺組成，表面柔和打光加斜向枝條。"""
         self.shadow(cx + 6 * s, by - 1, 14 * s, 6 * s, .62)
         before = self.img.copy()
         for yy in range(int(by - 6 * s), by + 1):
             for xx in range(cx - 3, cx + 4):
                 self.put(xx, yy, RAMP["wood"][int(np.clip(4 - (xx - cx + 3) * .6, 0, 5))])
-        hh, half = 46 * s, 17.5 * s
+        hh, half = 46 * s, 17.5 * s * wide
         u = (self.y - (by - 4 * s - hh)) / hh
         dx = self.x - cx
         prof = np.zeros_like(u)
@@ -242,14 +242,14 @@ class Baker:
         bough = np.sin((self.y + np.abs(dx) * -.55) * 1.15 / s + self.n3 * 5) * .07
         v = .74 - t * .32 - step * .20 + bough + (self.px - .5) * .16 + self.rng.uniform(-.06, .06)
         v = np.where(u > base - .05, v - .16, v)
-        self.img[m] = ramp(pal, v, .2)[m]
+        self.img[m] = ramp(pal, v, .2)[m] + self.rng.rand() * .3  # 微小差值：和後面那棵同色的像素也算這棵的，描邊才不會破洞
         self.ink(before)
 
     def grove(self, cx, by, pal="pine"):
         """森林格：一前一後兩棵，看得出一棵一棵的樹。"""
-        q = self.rng.choice([-1, 1])
-        self.pine(cx - 9 * q + self.rng.randint(-2, 3), by - 15 + self.rng.randint(-2, 3), self.rng.uniform(.98, 1.08), pal)
-        self.pine(cx + 8 * q + self.rng.randint(-2, 3), by + self.rng.randint(-2, 2), self.rng.uniform(1.04, 1.16), pal)
+        q = self.rng.choice([-1, 1])  # 兩棵都收在自己那一格內，不蓋到後排的人
+        self.pine(cx - 9 * q + self.rng.randint(-1, 2), by - 6, self.rng.uniform(.68, .72), pal)
+        self.pine(cx + 8 * q + self.rng.randint(-1, 2), by, self.rng.uniform(.76, .81), pal)
 
     INK = np.array([30, 19, 14.0])
 

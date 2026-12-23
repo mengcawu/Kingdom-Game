@@ -36,6 +36,7 @@ var lv := 1
 var xp := 0
 var boss := false
 var horse := false
+var fly := false
 
 
 func setup(uid: String, c: Vector2i, s := 0) -> void:
@@ -51,6 +52,7 @@ func setup(uid: String, c: Vector2i, s := 0) -> void:
 			set(k, d[k])
 		boss = d.get("boss", false)
 		horse = d.get("horse", false)
+		fly = d.get("fly", false)
 		hp = hp_max
 
 

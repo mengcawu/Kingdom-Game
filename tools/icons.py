@@ -97,5 +97,7 @@ if __name__ == "__main__":
     R = dict(sword=sword, greatsword=greatsword, lance=lance, axe=axe, bigaxe=bigaxe, bow=bow, armor=armor)
     for k, f in R.items(): badge(f, RED, 28, 24, 20).save(U + f"ic_{k}.png")
     badge(potion, BLUE, 28, 24, 20).save(U + "ic_potion.png")
-    for k, f, c in (("atk", atk, RED), ("magic", magic, RED), ("item", item, BLUE), ("wait", wait, BLUE), ("skill", skill, BLUE), ("end", end, RED), ("goal", goal, BLUE), ("config", config, BLUE), ("save", save, BLUE)):
-        badge(f, c, 44, 44, 34).save(U + f"m_{k}.png")
+    # 指令圖示：能用＝藍底，不能用＝紅底（檔名加 _x）
+    for k, f in dict(atk=atk, magic=magic, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save).items():
+        badge(f, BLUE, 44, 44, 34).save(U + f"m_{k}.png")
+        badge(f, RED, 44, 44, 34).save(U + f"m_{k}_x.png")

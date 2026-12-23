@@ -241,7 +241,7 @@ func _reach(u, through: bool) -> Dictionary:
 				var n: Vector2i = c + q
 				if not inside(n):
 					continue
-				var k := DB.cost(rows[n.y][n.x], u.horse)
+				var k := DB.cost(rows[n.y][n.x], u.horse, u.fly)
 				if k < 0 or d + k > u.mv or occ.has(n) and (not through or occ[n].side != u.side):
 					continue
 				if not best.has(n) or d + k < best[n]:
@@ -278,13 +278,13 @@ func ring(cells: Dictionary, r: Array) -> Dictionary:
 		for y in range(-r[1], r[1] + 1):
 			for x in range(-r[1], r[1] + 1):
 				var n: Vector2i = c + Vector2i(x, y)
-				if absi(x) + absi(y) >= r[0] and absi(x) + absi(y) <= r[1] and inside(n) and terrain(n)[1] >= 0:
+				if absi(x) + absi(y) >= r[0] and absi(x) + absi(y) <= r[1] and inside(n) and (terrain(n)[1] >= 0 or unit_at(n)):
 					out[n] = true
 	return out
 
 
 ## 從目標往外算的路程表（給電腦接近目標用，不管單位擋路）
-func flow(to: Vector2i, horse: bool) -> Dictionary:
+func flow(to: Vector2i, horse: bool, fly := false) -> Dictionary:
 	var best := {to: 0}
 	var bucket := {0: [to]}
 	var d := 0
@@ -292,10 +292,10 @@ func flow(to: Vector2i, horse: bool) -> Dictionary:
 		for c in bucket.get(d, []):
 			if best[c] != d:
 				continue
-			var k := maxi(1, DB.cost(rows[c.y][c.x], horse))
+			var k := maxi(1, DB.cost(rows[c.y][c.x], horse, fly))
 			for q in DIR4:
 				var n: Vector2i = c + q
-				if inside(n) and terrain(n)[1] >= 0 and (not best.has(n) or d + k < best[n]):
+				if inside(n) and DB.cost(rows[n.y][n.x], horse, fly) >= 0 and (not best.has(n) or d + k < best[n]):
 					best[n] = d + k
 					bucket.get_or_add(d + k, []).append(n)
 		d += 1
@@ -786,7 +786,7 @@ func _ai(u) -> void:
 		for t in foes:
 			if dist(t.cell, u.cell) < dist(goal.cell, u.cell):
 				goal = t
-		var f := flow(goal.cell, u.horse)
+		var f := flow(goal.cell, u.horse, u.fly)
 		for c in st:
 			if f.get(c, 999) < f.get(to, 999):
 				to = c

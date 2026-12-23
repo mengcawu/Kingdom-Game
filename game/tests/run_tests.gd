@@ -45,6 +45,17 @@ func _run() -> void:
 	var r: Dictionary = st.reach(lorn)
 	check(r.has(Vector2i(8, 12)) and not r.has(Vector2i(9, 12)), "洛恩在山道上最多走 5 格")
 	check(not r.has(Vector2i(8, 15)), "水面不能走")
+	var home: Vector2i = lorn.cell
+	lorn.cell = Vector2i(17, 11)  # 崖壁 (17,8)～(17,10) 的正下方
+	r = st.reach(lorn)
+	check(not r.has(Vector2i(17, 10)) and not r.has(Vector2i(17, 8)), "懸崖不能直接穿越")
+	lorn.fly = true
+	r = st.reach(lorn)
+	check(r.has(Vector2i(17, 10)) and r.has(Vector2i(17, 8)), "飛行部隊可以越過懸崖")
+	lorn.fly = false
+	lorn.cell = home
+	r = st.reach(lorn)
+	check(DBS.cost("~", false, true) == 1 and DBS.cost("H", false, true) == -1, "飛行可過水面，建築照樣擋")
 	check(DBS.cost("P", false) == 2 and DBS.cost("P", true) == 3, "樹林耗 2，騎兵耗 3")
 	check(r.has(neo.cell) and not st.stops(lorn, r).has(neo.cell), "可以穿過同伴，但不能停在同一格")
 	check(st.path(r, Vector2i(6, 12), lorn.cell).size() == 3, "路徑是最短路")

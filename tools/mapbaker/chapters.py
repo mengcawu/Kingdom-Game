@@ -51,13 +51,13 @@ PPpPu....RRRRRRRR...oPuPPP
 PuP...f..RRRRRRRR.....oPPP
 Pp.......RRRRRR...iiii.pPP
 p...........o....C...L..oP
-..f...rrr........==......p
-.....rr..rr.....===F==...P
+..f..rrrrrr......==......p
+.....r....r.....===F==...P
 P....r....r..o..======..uP
 Pp.......................o
-PuP..PP......===..rrr.....
-PP...PuP...====..rr.rrr..p
-p....pP...====...r....rrrP
+PuP..PP......===.rrr..rrr.
+PP...PuP...====..r.......p
+p....pP...====...r.......P
 ....====.====..p.......oPP
 ===========..............P
 ====..====..f..L....p..PuP
@@ -80,7 +80,7 @@ PPuPPP...PPPPPu..PPPPuPPPPPP
 PPPu.....uPPPP....PPP...PPPP
 PPp...p...PPP......o.....pPP
 Pu..rrrr...p..PP.......PP..P
-P..rr..rr....PPuP..rr..uPP.p
+P..rr..rr....PPuP..rrr.uPP.p
 p......PPP...uPP..rr.r..P...
 ...PP..PuPP......rr..rr.....
 ..PPuP..PP...===......f....=
@@ -91,7 +91,7 @@ PP.....====..PuPP...==...PP.
 P...======...PPPu......pPuPP
 p..=====..f...PP..~~~...PPPP
 ..====.......rr..~~~~~~..uPP
-=====..PP...rr.r~~~~~~~~..PP
+=====..PP...rr..~~~~~~~~..PP
 ===..PPuPP..r..~~~~~~~~~.pPP
 ==..PPPPPPu...~~~~~~~~~~PPPP""")),
     "ch4": dict(seed=31, build=[("manor", 3, 0, 8, "roofb"), ("house", 12, 1, 4, "roof")],
@@ -141,7 +141,7 @@ class CBaker(Baker):
             for x, c in enumerate(r):
                 if c in "lsbxOLiSp" or c in "uo":
                     near = [rows[j][i] for i, j in ((x - 1, y), (x + 1, y), (x, y + 1), (x, y - 1)) if 0 <= i < len(r) and 0 <= j < len(rows)]
-                    near = [n for n in near if n in ",.=d"] or [","]
+                    near = [n for n in near if n in ",.=d"] or (["."] if any(n in "PUQpuo" for n in [rows[j][i] for i, j in ((x - 1, y), (x + 1, y), (x, y + 1), (x, y - 1)) if 0 <= i < len(r) and 0 <= j < len(rows)]) else [","])
                     g[y][x] = max(set(near), key=near.count)
         self.base = ["".join(r) for r in g]
         self.owner = np.full((self.h, self.w), -1)
@@ -248,32 +248,47 @@ class CBaker(Baker):
                     dx = X0 + 9 if left else X0 + T - 16  # 敞開的門板
                     self.rect(dx, Y0 - 8, dx + 7, Y0 + T - 4, "wood", lambda a, b: .45 - (a % 3 == 0) * .2 - (b % 14 < 2) * .25)
 
-    def lines(self, ch, name, th, hh):
-        """矮崖／石堆牆：沿著同字元的格子中心連成蜿蜒的線。"""
-        pts = [(x, y) for y, r in enumerate(self.g) for x, c in enumerate(r) if c == ch]
-        if not pts: return
-        m = np.full((self.h, self.w), 99.)
-        wx = self.x + (self.n1 - .5) * 22 + (self.n3 - .5) * 8; wy = self.y + (self.n2 - .5) * 22 + (self.n4 - .5) * 8
-        P = set(pts)
-        for x, y in pts:
-            X, Y = x * T + 20, y * T + 22
-            for dx, dy in ((1, 0), (0, 1), (1, 1), (-1, 1), (0, 0)):
+    def ledge(self, ch="r"):
+        """懸崖線：上下地面有高低差，地面部隊不能穿越（飛行可以）。天然崖壁：崖頂垂草、受光的崖緣、往下變暗的岩面、崖腳落影。"""
+        P = {(x, y) for y, r in enumerate(self.g) for x, c in enumerate(r) if c == ch}
+        if not P: return
+        wx = self.x + (self.n1 - .5) * 12 + (self.n3 - .5) * 8; wy = self.y + (self.n2 - .5) * 9 + (self.n4 - .5) * 8
+        m = np.zeros((self.h, self.w), bool)
+        for x, y in P:
+            X, Y = x * T + 20, y * T + 23
+            for dx, dy in ((1, 0), (0, 1), (0, 0)):
                 if (x + dx, y + dy) not in P: continue
-                if dx and dy and ((x + dx, y) in P or (x, y + dy) in P): continue
-                L = max(dx * dx + dy * dy, 1e-6) * T * T
-                k = np.clip(((wx - X) * dx * T + (wy - Y) * dy * T) / L, 0, 1)
-                m = np.minimum(m, np.hypot(wx - X - k * dx * T, wy - Y - k * dy * T))
-        a = m < th
-        sh = np.zeros_like(a); sh[5:, 4:] = a[:-5, :-4]
-        self.img[sh & ~a] *= .62
-        st, gap = self.stones(9 if name == "stone" else 7, .9, 1.2, .42, .16)
-        v = np.where(gap, .10, .60 + (st - .5) * .8)
-        up = np.zeros_like(a); up[3:] = a[:-3]
-        v = np.where(a & ~up, v + .22, v)
-        self.img[a] = ramp(name, v, .2)[a]
-        e = nd.binary_dilation(a) & ~a
-        self.img[e] = self.img[e] * .5
-        self.grassm &= ~a
+                k = 0 if dx or dy else 2
+                m |= (wx > X - 10 - k) & (wx < X + dx * T + 10 + k) & (wy > Y - 17) & (wy < Y + dy * T + 15)
+        m = nd.binary_opening(m, iterations=2)
+        depth = np.zeros((self.h, self.w)); run = np.zeros(self.w)  # 從崖頂往下幾像素
+        for y in range(self.h):
+            run = np.where(m[y], run + 1, 0); depth[y] = run
+        below = np.zeros((self.h, self.w)); run = np.zeros(self.w)  # 離崖腳幾像素
+        for y in range(self.h - 1, -1, -1):
+            run = np.where(m[y], run + 1, 0); below[y] = run
+        sh = np.zeros_like(m)
+        for k in range(1, 9): sh[k:, k // 2:] |= m[:-k, :self.w - k // 2]
+        self.img[sh & ~m] *= .56
+        st, gap = self.stones(13, 1.1, .85, .46, .07)
+        st2, gap2 = self.stones(6, .8, 1.4, .46, .12)
+        rel = np.clip(depth / 26, 0, 1)
+        v = .16 + st * .58 + st2 * .30 - rel * .24 + (self.px - .5) * .08
+        v = np.where(gap2, v - .12, v); v = np.where(gap, .10, v)
+        v = np.where(below < 4, v - .16, v)
+        self.img[m] = ramp("rock", v)[m]
+        e = nd.binary_dilation(m) & ~m
+        self.img[e] = self.INK
+        hang = 4 + self.n3 * 5 + self.rng.rand(self.w)[None, :] * 5  # 崖頂的草皮蓋過邊緣垂下來
+        g = m & (depth < hang)
+        self.img[g] = ramp("grass", .74 - depth / 16 + (self.px - .5) * .4)[g]
+        up = np.zeros_like(m); up[:-1] = m[1:]
+        g = up & ~m; self.img[g] = ramp("grass", .78 + (self.px - .5) * .3)[g]
+        self.img[m & (depth >= hang) & (depth < hang + 2)] = RAMP["rock"][0]
+        self.img[m & (depth >= hang + 2) & (depth < hang + 4)] = RAMP["rock"][-2]
+        foot = m & (below < 5) & (self.noise(8, 4) > .62)
+        self.img[foot] = ramp("grass", .30 + (self.px - .5) * .5)[foot]
+        self.grassm &= ~m
 
     def tiles(self, x, y, h, name):
         row, r = y // 6, y % 6
@@ -577,8 +592,7 @@ class CBaker(Baker):
         self.g = full
         self.walls()
         if any("B" in r for r in self.g): pass
-        self.lines("r", "rock", 8.5, 0)
-        self.lines("w", "stone", 10, 0)
+        self.ledge()
         obj = [((cy + SIZE[k]) * T, k, cx, cy, w, n) for k, cx, cy, w, n in houses]
         for y, r in enumerate(self.g):
             for x, c in enumerate(r):
@@ -595,8 +609,8 @@ class CBaker(Baker):
             elif c == "L": self.logs(x * T, by)
             elif c == "i": self.palisade(x * T, by)
             elif c in "PUQ": self.grove(cx, by, ("pine", "pineb", "pineo")["PUQ".index(c)])
-            elif c == "f": self.leaf_tree(cx, by, self.rng.uniform(1.05, 1.2))
-            elif c in "puo": self.pine(cx, by, self.rng.uniform(1.1, 1.25), ("pine", "pineb", "pineo")["puo".index(c)])
+            elif c == "f": self.leaf_tree(cx, by, self.rng.uniform(.84, .88))
+            elif c in "puo": self.pine(cx, by, self.rng.uniform(.79, .83), ("pine", "pineb", "pineo")["puo".index(c)])
             elif c == "l": self.lamp(cx, by)
             elif c == "s": self.stall(x * T, by)
             elif c == "b": self.barrel(x * T, by)

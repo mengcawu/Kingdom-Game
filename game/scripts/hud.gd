@@ -177,7 +177,7 @@ func _draw() -> void:
 		var r := _menu_rect(i)
 		var sel := i == menu_i
 		var q := (r.get_center() - Vector2(22, 22)).round()
-		draw_texture(G.tex("ui/m_%s" % menu[i].ic), q, Color.WHITE if sel else Color(0.86, 0.86, 0.86) if menu[i].on else Color(0.40, 0.38, 0.42))
+		draw_texture(G.tex("ui/m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"]), q)  # 藍＝能用，紅＝不能用
 		if sel:
 			draw_rect(Rect2(q - Vector2(2, 2), Vector2(48, 48)), Color8(255, 246, 214), false, 2)
 	if not menu.is_empty():  # 選中的指令名稱

@@ -50,7 +50,7 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90}[part]
 	if part == "title":
 		G.clear_save()
 		await _title()
@@ -134,8 +134,32 @@ func _stage(part: String) -> void:
 			await sec(1.0)
 			await shot("boss")
 		return
+	if part == "cliff":  # 懸崖擋路、樹後站人、能攻擊時的藍色圖示
+		G.turbo = true
 	st.run()
 	await sec(2.0)
+	if part == "cliff":
+		G.turbo = false
+		st.find("lorn").place_at(Vector2i(18, 10))
+		st.find("gray").place_at(Vector2i(15, 10))
+		neo.place_at(Vector2i(20, 9))
+		arc.place_at(Vector2i(18, 11))
+		st.cam = st.center_of(Vector2i(18, 9))
+		await sec(0.5)
+		await ok(st.screen(Vector2i(18, 10)))
+		await sec(0.4)
+		await shot("range")
+		await ok(st.screen(Vector2i(18, 10)))
+		await sec(0.6)
+		await shot("menu")
+		G.inp.emit({"k": "back", "mouse": false})
+		await frames(3)
+		G.inp.emit({"k": "back", "mouse": false})
+		await frames(3)
+		st.say("lorn", "這道懸崖過不去，得繞路。")
+		await sec(1.5)
+		await shot("say")
+		return
 	await hover(st.screen(Vector2i(3, 12)))
 	await shot("map")
 	await ok(st.screen(Vector2i(3, 12)))
