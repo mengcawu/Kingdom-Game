@@ -505,7 +505,7 @@ Edit the FIRST image: replace the character with the hired swordsman.
 
 KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
 
-NEW CHARACTER: short spiky jet-black hair, sharp dark eyes, a small scar on one cheek, a dark-purple scarf and a short dark-purple cape, small grey steel shoulder plates, fitted black leather armour, a brown belt pouch, black trousers and boots.
+NEW CHARACTER: short spiky jet-black hair, BOTH sharp dark eyes open and clearly visible (no eyepatch, no hair covering an eye), a thin short scar on the cheek only, a dark-purple scarf and a short dark-purple cape, small grey steel shoulder plates, fitted black leather armour, a thin brown belt with a small steel buckle and NO pouch at the front, black trousers and boots.
 
 NEW POSE: Feet apart, loose and dangerous. One curved sabre in his RIGHT hand (LEFT side of the image), blade up beside his shoulder. His left hand is low and open. Viewpoint unchanged: seen from the FRONT, turned slightly toward the LOWER-RIGHT. His RIGHT hand is on the LEFT side of the image, his LEFT hand on the RIGHT side.
 
