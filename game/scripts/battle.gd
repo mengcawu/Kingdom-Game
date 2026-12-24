@@ -229,12 +229,16 @@ func _melee(b: Dictionary) -> void:
 		return
 	var o := Vector2.ZERO
 	if j.kind == "dash":
-		o = Vector2(-56, -12)
-		_shot({a: {"f": 3, "o": o / 2}}, 50)
+		o = Vector2(-172, -48)  # 匕首短，要縱身貼到對手面前
+		_shot({a: {"f": 2, "o": o * 0.3 + Vector2(0, -10)}}, 45)
+		_shot({a: {"f": 3, "o": o * 0.7 + Vector2(0, -12)}}, 45)
 	var s := _pt(a, j.a) + o
 	e += o
 	_shot({a: {"f": h, "o": o}}, 50, {"fx": func(c): fan(c, 0, 0.62, s, e, a == 0), "snd": "swing"})
 	_hit(b, h, hold, o, func(c): fan(c, 0.12, 1, s, e, a == 0), func(c): fan(c, 0.6, 1, s, e, a == 0))
+	if j.kind == "dash":  # 跳回原位
+		_shot({a: {"f": 0, "o": o * 0.6 + Vector2(0, -12)}}, 45)
+		_shot({a: {"f": 0, "o": o * 0.25 + Vector2(0, -8)}}, 45)
 
 
 ## 法術：手上聚光，光柱落在對手腳邊

@@ -95,9 +95,9 @@ C = [
 # 之後章節的頭目
 ("duke","奧德蘭公爵",17,"front","green","sheet","he","the duke, a cold and dignified nobleman in his fifties",
  "silver-grey hair slicked back and tied in a low ponytail, one or two loose strands at the forehead, clean-shaven lean face, cold amber eyes. A long deep-purple coat to the calves, worn open, with silver scroll embroidery down both front edges and on the cuffs, a high purple collar with silver trim, and a big black fur collar over both shoulders. A silver clasp shaped like a crescent with a small sword at the throat. Under the coat a fitted black tunic with a silver line down the middle, black trousers, tall black leather boots, black gloves.",
- "Calm and superior: standing upright, back straight, chin slightly raised, one foot half a step forward toward the lower-right, knees almost straight. His walking cane is a SWORD CANE and is already drawn: his RIGHT hand (LEFT side of the image) holds a slim straight steel blade with a round GOLDEN KNOB grip and no cross-guard, the blade pointing diagonally down toward the LOWER-RIGHT. His LEFT hand (RIGHT side of the image) holds the empty black cane tube with its golden ring, low beside his hip.",
- ("raises the blade with his RIGHT arm in one slow, controlled movement above his right shoulder on the LEFT side of the image, the body staying upright, the left hand with the black cane tube not moving","cuts FAST in one clean diagonal line down toward the LOWER-RIGHT, only the arm and shoulders moving, cold and economical","holds the end pose, blade low at the lower-right, back still straight, looking down at the enemy","brings the blade back the same way into the calm stance of the first frame"),
- "Exactly one slim blade in the RIGHT hand and one black cane tube in the LEFT hand; they never swap, never join, never disappear. The blade is always rigid and the same length. He keeps the three-quarter FRONT view, chest and both eyes always visible. The coat and the fur collar keep the same size and move only a little. Calm, never wild."),
+ "Calm and superior: standing upright, back straight, chin slightly raised, one foot half a step forward toward the lower-right, knees almost straight. His walking cane stands VERTICALLY on the ground in front of him, in front of his belly: a straight slim BLACK cane with a round GOLDEN KNOB on top, golden rings under the knob and a small golden tip at the bottom. BOTH gloved hands rest on the top of the cane at belt height: the palm of his RIGHT hand lies on top of the golden knob, his LEFT hand is directly below it, closed around the top end of the black cane. The cane is closed: NO blade is visible, no sword anywhere. Wide empty space on the right side of the image.",
+ ("", "", "", ""),
+ "THE CANE IS A SWORD CANE with two parts. PART 1, the BLACK TUBE: always vertical, its golden tip always on the same spot on the ground, his LEFT hand always closed around its top end. The tube and the left hand do NOT move at all in the whole clip. PART 2, the SWORD: the golden knob with one slim straight steel blade, as long as his arm, no cross-guard, always in his RIGHT hand. The knob always sits in his palm and the blade always continues the straight line of his RIGHT forearm. The blade tip is ALWAYS LOWER than his right hand; the blade never points up, never spins, never bends, never changes length. Exactly one blade and one tube; they never swap hands and never disappear. The left hand never holds the blade. He keeps the three-quarter FRONT view, chest and both eyes always visible. The coat and the fur collar keep the same size and move only a little. Cold and precise, never wild."),
 # 只會被攻擊的角色：只要站姿，不做影片（被打由程式做：紅色剪影＋後退）
 ("king","艾德溫四世（國王）",5,"back","magenta","sheet","he","the old king",
  "shoulder-length wavy white hair with a plain golden circlet around the head, a long white beard (from behind only its edge at the jaw may show). A big deep-green royal cloak covering the whole back down to the ankles, with a white fur band across the shoulders and a white fur hem at the bottom. Under it, visible at the right arm and below the cloak, a cream-white robe with wide sleeves and broad gold embroidered bands on cuff and hem. Brown leather shoes.",
@@ -158,6 +158,13 @@ OLD = {"back":"the brown hair, the navy vest, the bright-blue half cape, the sin
 
 T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "knife": ((0.4,1.0,1.3,2.0,3.2)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
 KIND = {"chip":"knife","gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
+# 段落和一般攻擊不同的角色：自己的時間表與移動規則。公爵收劍由遊戲把拔劍格倒放，不叫 AI 做
+TIMELINE = {"duke": ("""0.0-0.5s HOLD: exactly the stance of the first frame, both hands on top of the closed cane, still.
+0.5-1.3s DRAW: his RIGHT hand lifts the golden knob STRAIGHT UP out of the black tube. A slim steel blade slides out of the tube below the knob, more and more steel becoming visible, until the tip leaves the tube. At the end his right fist is beside his head on the LEFT side of the image, at forehead height, elbow bent and raised, the blade hanging down from the fist. The black tube stays standing in his left hand.
+1.3-1.6s AIM: only the right wrist and forearm turn a little, until the blade points diagonally down toward the LOWER-RIGHT corner. The fist stays at forehead height. He holds still for a moment, eyes on the enemy.
+1.6-1.8s THRUST: one very FAST straight stab toward the LOWER-RIGHT: the front foot takes one half step forward, the torso leans forward, the right shoulder drives in and the right arm shoots out to full length, passing ABOVE the left hand and the tube. Shoulder, arm and blade form ONE straight sloping line, about 25 degrees below horizontal, the tip far out on the right.
+1.8-4.0s FREEZE: he stays completely still in the thrust pose until the clip ends: arm and blade stretched out toward the LOWER-RIGHT, left hand still on the standing black tube, cold expression. He does NOT pull the blade back and does NOT put it away.""",
+ "IMPORTANT: no running, no jumping, no turning around. The back foot stays planted; only the front foot moves once, during the thrust. The thrust must be sudden: the difference between the AIM pose and the THRUST pose is very big.")}
 def video(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]; t = T[KIND.get(i,"norm")]
@@ -166,15 +173,17 @@ def video(c):
     move = (f"IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foot stays planted in the same place the whole time; only the front foot steps forward ONCE and comes back. No running, no jumping. The difference between the pose before the thrust and the long lunge pose must be very big." if "lunge" in act[1] else
             f"IMPORTANT: {he} attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move.")
     hold = f"The weapon stays in {his} RIGHT hand the whole time and never changes hands. " if i in ("gray","guard","knight","vera","vera_back","merc","heavy","lucian","duke") else ""
-    return f"""4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. {keep}
-
-Exact timing:
-0.0-{t[0]}s HOLD: exactly the stance of the first frame, still.
+    if i in TIMELINE: tl, move = TIMELINE[i]
+    else: tl = f"""0.0-{t[0]}s HOLD: exactly the stance of the first frame, still.
 {t[0]}-{t[1]}s WIND-UP: {he} {act[0]}.
 {t[1]}-{t[2]}s HIT: {he} {act[1]}.
 {t[2]}-{t[3]}s FREEZE: {he} {act[2]}.
 {t[3]}-{t[4]}s RECOVER: {he} {act[3]}.
-{t[4]}-4.0s HOLD: exactly the same stance and position as the first frame.
+{t[4]}-4.0s HOLD: exactly the same stance and position as the first frame."""
+    return f"""4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. {keep}
+
+Exact timing:
+{tl}
 
 {move} Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
 
@@ -198,7 +207,7 @@ def main():
             own = c[0] in REPOSE
             if own: r1, r2t = f"{c[0]}_still.png（他自己目前的站姿圖）", "，只放這一張"
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
-            s,v = still(c), (video(c) if c[10] else None)
+            s,v = still(c), (video(c) if c[10] or c[0] in TIMELINE else None)
             md += [f"\n## {T1}｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n" if v else ""]
             def box(t, txt): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=7>{html.escape(txt)}</textarea></div>"
             cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p>{"" if done else f"<p>參考圖：① {r1}{r2t}</p>"}<p>存檔名：{c[0]}_still.png{f'、{c[0]}_atk.mp4' if v else ''}</p></div></header>{"<p>站姿已完成（你的 FLOW 圖）："+c[0]+"_still.png，直接做影片。</p>" if done else box('1. 站姿（FLOW 編輯圖片，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v) if v else ''}</section>")

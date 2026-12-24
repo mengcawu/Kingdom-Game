@@ -50,10 +50,10 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360}[part]
 	if part in ["day", "night", "fight2", "out2"]:
 		await _ch2(part)
-	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave"]:
+	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave", "knife"]:
 		await _ch3(part)
 	elif part in ["ttl", "sub"]:
 		var t = load("res://scripts/title.gd").new()
@@ -242,7 +242,7 @@ func _ch2(part: String) -> void:
 	match part:
 		"day":
 			ch.prologue()
-			for i in 34:
+			for i in 16:
 				await sec(1.0)
 				if i % 3 == 0:
 					await shot("day")
@@ -378,6 +378,16 @@ func _ch3(part: String) -> void:
 		st.hud.status(neo, [neo])
 		await sec(0.3)
 		await shot("spear")
+		return
+	if part == "knife":
+		chip.place_at(Vector2i(13, 8))
+		g.place_at(Vector2i(14, 8))
+		st.cam = st.center_of(chip.cell)
+		seed(3)
+		st.attack(chip, g)
+		for i in 16:
+			await frames(2)
+			await shot("k")
 		return
 	if part == "wave":
 		ch.on_turn(3)
