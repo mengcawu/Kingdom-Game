@@ -56,7 +56,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 
 ## 03｜尼奧｜5.5–7 秒
 
-附圖：① 尼奧的三視圖、② 你做好的第 02 鏡　存檔名：intro_03.png　
+附圖：① 尼奧的三視圖、② 你做好的第 02 鏡　存檔名：intro_03.png、intro_03.mp4　
 
 ### 圖片（16:9）
 ```
@@ -77,6 +77,18 @@ DRAWING STYLE: one still FRAME from the opening of an early-2000s Japanese TV fa
 - One strong light source with a soft glow that bleeds over the edges. Clear, fresh colours.
 It must look like a paused TV anime, NOT like an illustration: not a poster, not key art, not a trading card, not a western comic, no thick black inking, no painterly rendering, no 3D, no photo, no chibi, no pixel art.
 FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
+```
+
+### 影片（4 秒，第一格放上面那張圖）
+```
+4-second shot. The camera is almost still, only a very slow drift closer to his face.
+0-1s: he holds the steel lance tip still in front of his face, one eye half closed; dust drifts through the orange window light.
+1-2s: his wrist turns the lance only a few degrees; ONE bright glint of light runs once along the edge of the steel tip, from the bottom to the point, and shines for a moment on his cheek.
+2-3s: the half-closed eye opens; he looks past the steel tip straight at the camera, one eyebrow goes up a little.
+3-4s: his half smile grows slightly wider, lips closed; he holds the pose.
+The lance stays in the same hand, keeps the same shape and length and does not touch his face. He stays seated; no standing up, no swinging, no thrust.
+Sound: a quiet wooden inn, one soft ring of steel.
+Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
 ```
 
 
@@ -118,7 +130,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 
 ## 05｜奇普｜8.5–10 秒
 
-附圖：① 奇普的三視圖、② 你做好的第 02 鏡　存檔名：intro_05.png　
+附圖：① 奇普的三視圖、② 你做好的第 02 鏡　存檔名：intro_05.png、intro_05.mp4　
 
 ### 圖片（16:9）
 ```
@@ -141,10 +153,21 @@ It must look like a paused TV anime, NOT like an illustration: not a poster, not
 FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
 ```
 
+### 影片（4 秒，第一格放上面那張圖）
+```
+4-second shot. Fixed camera.
+0-2s: the gold coin spins in the air in front of his face, rises a little, stops at the top and falls; its light flashes over his cheek; his green eyes follow it.
+2-2.5s: he snatches the coin out of the air with one quick movement of the SAME hand and closes his fist.
+2.5-4s: he looks at the camera over his fist and winks once with his cheeky closed-teeth grin.
+Behind him the lanterns sway gently, the crowd is only a soft moving blur. He stays crouched; the hood stays up. One coin only.
+Sound: distant festival drums and voices, one ring of the coin.
+Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
+```
+
 
 ## 06｜瑟琳｜10–11.5 秒
 
-附圖：① 瑟琳的三視圖、② 你做好的第 02 鏡　存檔名：intro_06.png　
+附圖：① 瑟琳的三視圖、② 你做好的第 02 鏡　存檔名：intro_06.png、intro_06.mp4　
 
 ### 圖片（16:9）
 ```
@@ -167,10 +190,21 @@ It must look like a paused TV anime, NOT like an illustration: not a poster, not
 FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
 ```
 
+### 影片（4 秒，第一格放上面那張圖）
+```
+4-second shot. The camera drifts very slowly closer to her face.
+0-2s: she prays without moving, eyes closed; the coloured light beams shimmer softly; two or three white petals float down; a few strands of her long hair move in a light draft.
+2-3s: the light on her face grows a little brighter; the gold ring of her staff catches one soft gleam.
+3-4s: she slowly opens her eyes and lifts her head a little toward the light on the left.
+Her hands stay folded around the staff; the staff does not move. No magic effects.
+Sound: quiet chapel, one distant bell.
+Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
+```
+
 
 ## 07｜葛雷｜11.5–13 秒
 
-附圖：① 葛雷的三視圖、② 你做好的第 02 鏡　存檔名：intro_07.png　臉藏一半，替後面的劇情埋伏筆
+附圖：① 葛雷的三視圖、② 你做好的第 02 鏡　存檔名：intro_07.png、intro_07.mp4　臉藏一半，替後面的劇情埋伏筆
 
 ### 圖片（16:9）
 ```
@@ -191,6 +225,17 @@ DRAWING STYLE: one still FRAME from the opening of an early-2000s Japanese TV fa
 - One strong light source with a soft glow that bleeds over the edges. Clear, fresh colours.
 It must look like a paused TV anime, NOT like an illustration: not a poster, not key art, not a trading card, not a western comic, no thick black inking, no painterly rendering, no 3D, no photo, no chibi, no pixel art.
 FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
+```
+
+### 影片（4 秒，第一格放上面那張圖）
+```
+4-second shot. Fixed camera.
+0-2s: rain falls in thin straight lines, drops splash on his armour, water runs down the old sword; he kneels without moving, his shoulders rise and sink with one heavy breath.
+2-3s: the steel gauntlet on the sword pommel slowly tightens.
+3-4s: his head sinks a little lower; the shadow still hides his eyes.
+His eyes are never shown. He does not stand up, does not pull out the sword. No lightning.
+Sound: heavy rain, one creak of steel.
+Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
 ```
 
 
@@ -233,7 +278,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 
 ## 10｜地底的封印之門｜14.5–16 秒
 
-附圖：① 你做好的第 02 鏡、② 第 01 鏡（intro_01）　存檔名：intro_10.png　改成封印之門，不出現魔神形象，和第 01 鏡的「空」符紋呼應
+附圖：① 你做好的第 02 鏡、② 第 01 鏡（intro_01）　存檔名：intro_10.png、intro_10.mp4　改成封印之門，不出現魔神形象，和第 01 鏡的「空」符紋呼應
 
 ### 圖片（16:9）
 ```
@@ -254,6 +299,17 @@ DRAWING STYLE: one still FRAME from the opening of an early-2000s Japanese TV fa
 - One strong light source with a soft glow that bleeds over the edges. Clear, fresh colours.
 It must look like a paused TV anime, NOT like an illustration: not a poster, not key art, not a trading card, not a western comic, no thick black inking, no painterly rendering, no 3D, no photo, no chibi, no pixel art.
 FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
+```
+
+### 影片（4 秒，第一格放上面那張圖）
+```
+4-second shot. The camera drifts back very slowly, so the door looks even bigger.
+0-1.5s: almost dark; the thin crack in the door glows weakly; dust floats in the light.
+1.5-3s: the cold white light in the crack and in the carved groove grows brighter in one slow pulse, like one breath; small stones and dust fall from the top; the broken chains tremble.
+3-4s: the light fades a little; the tiny man lowers his lantern and does not step back.
+The door stays CLOSED. The carved sign keeps exactly the same shape and does not turn. Nothing comes out: no creature, no hand, no eye, no face.
+Sound: one very deep rumble, falling pebbles.
+Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
 ```
 
 
