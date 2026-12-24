@@ -20,7 +20,7 @@ func _init() -> void:
 	GOAL = ["勝利：洛恩抵達西城門（金色格子）", "失敗：洛恩或妮可倒下", "援兵會從街口不斷出現，別停下來纏鬥", "民宅之間的窄巷裡有一只寶箱"]
 	TITLE = "第二章　王都，慶典之夜"
 	LOST = "灰鷹的名字，成了刺客的名字……"
-	NEXT_TITLE = "第三章"
+	NEXT_TITLE = "第三章　騎士與遺物"
 	MUSIC = ["escape", "escape"]
 
 
@@ -201,19 +201,6 @@ func hint(u) -> String:
 		return "洛恩走到西城門的金色格子就過關，不必打倒所有敵人" if st.turn == 1 else "援兵會一直來。擋路的打，不擋路的甩開"
 	return {"lorn": "洛恩是唯一要抵達城門的人，也最不能倒下", "neo": "尼奧跑得快，可以隔一格刺擊，先替大家開路",
 		"nicole": "妮可能打兩、三格外的敵人，但打不到相鄰的，要站在同伴後面"}.get(u.id, "")
-
-
-func _enter(id: String, c: Vector2i, from: Vector2i, s := 1):
-	for k in [c, c + Vector2i(from.y, from.x), c - Vector2i(from.y, from.x), c + Vector2i(from.y, from.x) * 2]:
-		if st.inside(k) and st.unit_at(k) == null and st.terrain(k)[1] > 0:
-			var u = st.add_ally(id, k, st.reserve if s == 0 and not st.reserve.get(id, {}).is_empty() else {}, 4) if s == 0 else st.add_unit(id, k, 1)
-			u.place_at(k + from)
-			u.awake = true
-			await st.pan_to(k)
-			await u.walk_path([k])
-			u.place_at(k)
-			return u
-	return null
 
 
 func on_turn(n: int) -> void:

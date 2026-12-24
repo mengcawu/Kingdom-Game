@@ -37,6 +37,11 @@ var xp := 0
 var boss := false
 var horse := false
 var fly := false
+var light := false  # 樹林不減速
+var wid := ""  # 目前兵器的道具 id（能換兵器的人才有）
+var wpn := ""
+var wic := ""
+var wap := 0
 
 
 func setup(uid: String, c: Vector2i, s := 0) -> void:
@@ -53,6 +58,11 @@ func setup(uid: String, c: Vector2i, s := 0) -> void:
 		boss = d.get("boss", false)
 		horse = d.get("horse", false)
 		fly = d.get("fly", false)
+		light = d.get("light", false)
+		wid = d.get("wid", "")
+		wpn = d.wpn
+		wic = d.ic
+		wap = d.wap
 		hp = hp_max
 
 
@@ -157,6 +167,32 @@ func vanish() -> void:
 	await tw.finished
 
 
+func _wield(it: String) -> void:
+	wid = it
+	wpn = DB.ITEM[it].name
+	wic = DB.ITEM[it].ic
+	wap = DB.ITEM[it].ap
+
+
+## 換兵器：AP 跟著變，舊的那把收進道具
+func equip(it: String) -> void:
+	items.append(wid)
+	ap += DB.ITEM[it].ap - wap
+	_wield(it)
+
+
+## 頭目敗退：往外跑開，不是倒下
+func leave() -> void:
+	if G.turbo:
+		return
+	moving = true
+	face("right")
+	var tw := create_tween().set_parallel()
+	tw.tween_property(self, "position:x", position.x + 130, 0.75)
+	tw.tween_property(self, "modulate:a", 0.0, 0.75)
+	await tw.finished
+
+
 func gain(e: int) -> Dictionary:  # 回傳升級增加的數值；沒升級為空
 	xp += e
 	if xp < 100:
@@ -186,7 +222,7 @@ func train(to: int) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold}
+	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold, "wid": wid}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -196,3 +232,5 @@ func from_dict(d: Dictionary) -> void:
 	items = d["items"]
 	awake = d.awake
 	hold = d.hold
+	if d.get("wid", wid) != wid:
+		_wield(d.wid)

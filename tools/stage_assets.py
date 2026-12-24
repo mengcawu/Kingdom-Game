@@ -47,4 +47,4 @@ def logo(txt, px, fn, gap=4):
     for y in range(H): o[y, m[y]] = (*ramp[min(4, int((y - 3) / (H - 8) * 5))], 255)
     hi = m & ~sh(m, 1, 0); o[hi] = (255, 253, 236, 255); lo = m & ~sh(m, -1, 0); o[lo] = (96, 58, 30, 255)
     Image.fromarray(o).save(U + fn); print(fn, W, H)
-logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("第二章", 34, "ch2.png"); logo("完", 58, "fin.png")
+logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("第二章", 34, "ch2.png"); logo("第三章", 34, "ch3.png"); logo("完", 58, "fin.png")

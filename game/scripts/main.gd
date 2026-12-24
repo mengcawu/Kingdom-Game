@@ -2,7 +2,7 @@ extends Node
 ## 標題與章節流程
 
 const Stage := preload("res://scripts/stage.gd")
-const CH := {"ch1": preload("res://scripts/ch1.gd"), "ch2": preload("res://scripts/ch2.gd")}
+const CH := {"ch1": preload("res://scripts/ch1.gd"), "ch2": preload("res://scripts/ch2.gd"), "ch3": preload("res://scripts/ch3.gd")}
 const Title := preload("res://scripts/title.gd")
 
 var stage
@@ -20,9 +20,9 @@ func loop() -> void:
 		var t := Title.new()
 		t.has = CH.has(G.load_save().get("chapter", ""))
 		add_child(t)
-		var m: int = await t.pick()
+		var m: String = await t.pick()
 		t.queue_free()
-		var d: Dictionary = [{"chapter": "ch1", "start": true}, G.load_save(), {"chapter": "ch2", "start": true}][m]
+		var d: Dictionary = G.load_save() if m == "" else {"chapter": m, "start": true}
 		while CH.has(d.get("chapter", "")):
 			d = await play(d)
 		if loop_once:

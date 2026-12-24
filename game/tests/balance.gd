@@ -1,6 +1,6 @@
 extends SceneTree
-## 電腦自動打一章多次，檢查能破關與平衡。godot --headless --path game -s tests/balance.gd -- 次數 [ch1|ch2] [起始亂數]
-## ch2 的隊伍先由電腦打贏一次第一章帶過來
+## 電腦自動打一章多次，檢查能破關與平衡。godot --headless --path game -s tests/balance.gd -- 次數 [ch1|ch2|ch3] [起始亂數]
+## 後面章節的隊伍，先由電腦打贏前面的章節帶過來
 
 
 func _initialize() -> void:
@@ -26,14 +26,17 @@ func _run() -> void:
 	for i in n:
 		seed(from + i)
 		var team := {}
-		if id != "ch1":
+		for pre in ["ch1", "ch2", "ch3"]:
+			if pre == id:
+				break
 			for k in 20:
-				var a = await _play("ch1", {})
-				if a[0] == "win":
+				var a = await _play(pre, team.duplicate(true))
+				var won: bool = a[0] == "win"
+				if won:
 					team = a[1].party()
-					a[1].queue_free()
-					break
 				a[1].queue_free()
+				if won:
+					break
 		var q = await _play(id, team)
 		var st = q[1]
 		for k in st.fallen:

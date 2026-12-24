@@ -86,6 +86,7 @@ func _run() -> void:
 	s2.queue_free()
 
 	await _ch2(DBS)
+	await _ch3(DBS)
 
 	var used: Rect2i = load("res://assets/units/lorn/lorn_walk_front_1.png").get_image().get_used_rect()
 	var foot: float = (used.end.y - 9) / 40.0
@@ -173,3 +174,67 @@ func _ch2(DBS) -> void:
 	check(DBS.in_range(nicole, 2) and DBS.in_range(nicole, 3) and not DBS.in_range(nicole, 1), "妮可打兩、三格，不能打相鄰")
 	st.queue_free()
 	s2.queue_free()
+
+
+func _ch3(DBS) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch3.gd").new()
+	ch.st = st
+	st.chapter = ch
+	# 第二章破關時存的舊隊伍（沒有兵器欄位）也要能接
+	ch.setup({"neo": {"id": "neo", "side": 0, "x": 0, "y": 0, "hp": 80, "hp_max": 80, "ap": 44, "dp": 20, "dx": 18, "lv": 7, "xp": 0, "items": [], "awake": true, "hold": false}})
+	var neo = st.find("neo")
+	var chip = st.find("chip")
+	var vera = st.find("vera")
+	check(neo.lv == 7 and neo.ap == 44 and neo.wpn == "騎槍" and st.side(0).size() == 5, "第三章：五人到齊，第二章的舊存檔接得上")
+	var ok := true
+	for u in st.units:
+		ok = ok and st.terrain(u.cell)[1] > 0
+	var f: Dictionary = st.flow(chip.cell, false)
+	check(ok and st.chests.all(func(c): return f.has(c.cell)), "第三章：站位合法，兩只寶箱都走得到")
+	check(DBS.cost("P", false, false, true) == 1 and DBS.cost("P", true) == 3, "樹林：奇普耗 1，騎士耗 3")
+	chip.place_at(Vector2i(6, 4))
+	neo.place_at(st.chests[0].cell)
+	await st._open_chest(neo)
+	check(not st.chests[0].open and neo.items == ["potion"], "上鎖的寶箱尼奧打不開")
+	neo.place_at(Vector2i(6, 5))
+	chip.place_at(st.chests[0].cell)
+	await st._open_chest(chip)
+	check(st.chests[0].open and chip.items.has("spear"), "奇普打得開，得到鐵槍")
+	await st.give_weapon(chip, neo, chip.items.find("spear"))
+	check(neo.wpn == "鐵槍" and neo.ap == 49 and neo.items.has("lance0") and not chip.items.has("spear"), "交給尼奧換上：AP +5，舊槍收進道具")
+	var s2 = load("res://scripts/stage.gd").new()
+	root.add_child(s2)
+	s2.chapter = ch
+	s2.load_map("ch3")
+	s2.restore(JSON.parse_string(JSON.stringify(st.snapshot())))
+	check(s2.find("neo").wpn == "鐵槍" and s2.find("neo").ap == 49 and s2.chests[0].open and s2.chests[0].lock, "讀檔後兵器與寶箱狀態不變")
+	s2.queue_free()
+	seed(1)
+	var n0: int = chip.items.size()
+	for i in 12:
+		if not vera.items.is_empty():
+			await st.steal(chip, vera)
+	check(vera.items.is_empty() and chip.items.size() == n0 + 1, "偷竊：道具從對方轉到奇普身上")
+	var fr = st.find("friar")
+	var g = st.find("guard")
+	g.place_at(Vector2i(24, 9))
+	g.hp = 10
+	await st._ai(fr)
+	check(g.hp == 40, "僧侶優先治療受傷的同伴（實得 %d）" % g.hp)
+	g.hp = g.hp_max
+	var gr: Array = DBS.TERRAIN.grass
+	var lorn = st.find("lorn")
+	check(DBS.damage(fr, lorn, gr, gr)[1] == roundi(fr.ap * 1.05 - lorn.dp * 0.5), "法術穿過一半防禦")
+	await ch.on_end(7)
+	check(st.result == "", "第 7 回合結束還沒過關")
+	await ch.on_end(8)
+	check(st.result == "win", "撐完第 8 回合就過關")
+	st.result = ""
+	await ch.on_down(vera, lorn)
+	check(st.result == "win" and st.story.has("vera_beaten"), "擊退薇拉就過關")
+	st.result = ""
+	await ch.on_down(chip, vera)
+	check(st.result == "", "奇普撤退不算失敗")
+	st.queue_free()

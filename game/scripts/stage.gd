@@ -121,9 +121,9 @@ func add_prop(tex: String, pos: Vector2, z: int) -> Sprite2D:
 	return s
 
 
-func add_chest(c: Vector2i, items: Array, open := false) -> void:
+func add_chest(c: Vector2i, items: Array, open := false, lock := false) -> void:
 	var n := add_prop("ui/ic_chest_open" if open else "ui/ic_chest", Vector2(c * T) + Vector2(2, 5), 2)
-	chests.append({"cell": c, "items": items, "open": open, "node": n})
+	chests.append({"cell": c, "items": items, "open": open, "lock": lock, "node": n})
 
 
 func find(id: String) -> Unit:
@@ -253,7 +253,7 @@ func _reach(u, through: bool) -> Dictionary:
 				var n: Vector2i = c + q
 				if not inside(n):
 					continue
-				var k := DB.cost(rows[n.y][n.x], u.horse, u.fly)
+				var k := DB.cost(rows[n.y][n.x], u.horse, u.fly, u.light)
 				if k < 0 or d + k > u.mv or occ.has(n) and (not through or occ[n].side != u.side):
 					continue
 				if not best.has(n) or d + k < best[n]:
@@ -321,7 +321,7 @@ func say(who: String, s: String, label := "") -> void:
 	var u := find(who)
 	var o := Vector2(-1, -1)
 	if u:
-		var p := center_of(u.cell) + Vector2(66, 34)  # 說話的人放在畫面左上，右邊留給立繪、下面留給文字
+		var p := Vector2(u.cell * T) + Vector2(20, 20) - Vector2(190, 110)  # 說話的人放在畫面左上，右邊留給立繪、下面留給文字
 		if follow == null and not Rect2(60, 50, 210, 120).has_point(screen(u.cell)):
 			await pan_xy(_clamp(p))
 		o = screen(u.cell)
@@ -347,6 +347,8 @@ func run() -> String:
 		if result != "":
 			break
 		await _phase(1)
+		if result == "":
+			await chapter.on_end(turn)
 		turn += 1
 		if turn_cap > 0 and turn > turn_cap and result == "":
 			result = "lose"
@@ -358,7 +360,7 @@ func run() -> String:
 
 func snapshot() -> Dictionary:
 	return {"chapter": chapter.ID, "turn": turn, "flags": flags, "stats": stats, "story": story, "fallen": fallen, "reserve": reserve, "units": units.map(func(u): return u.to_dict()),
-		"chests": chests.map(func(c): return {"x": c.cell.x, "y": c.cell.y, "items": c.items, "open": c.open})}
+		"chests": chests.map(func(c): return {"x": c.cell.x, "y": c.cell.y, "items": c.items, "open": c.open, "lock": c.lock})}
 
 
 func restore(d: Dictionary) -> void:
@@ -371,7 +373,7 @@ func restore(d: Dictionary) -> void:
 	for q in d.units:
 		add_unit(q.id, Vector2i(q.x, q.y), int(q.side)).from_dict(q)
 	for q in d.chests:
-		add_chest(Vector2i(q.x, q.y), q.items, q.open)
+		add_chest(Vector2i(q.x, q.y), q.items, q.open, q.get("lock", false))
 
 
 func _phase(s: int) -> void:
@@ -384,7 +386,7 @@ func _phase(s: int) -> void:
 		if result != "":
 			return
 	G.bgm(chapter.MUSIC[s])
-	await hud.banner("第 %d 回合　我方行動" % turn if s == 0 else "敵方行動", s)
+	await hud.banner(chapter.banner(turn) if s == 0 else "敵方行動", s)
 	for i in resume_acted.size():
 		units[i].acted = resume_acted[i]
 	resume_acted = []
@@ -563,9 +565,11 @@ func _action(u, strike = null) -> bool:
 			return true
 	while true:
 		var foes := targets(u)
+		var thief: bool = DB.CHAR[u.id].has("thief")
+		var loot := units.filter(func(o): return o.side != u.side and dist(o.cell, u.cell) == 1 and not o.items.is_empty())
 		hud.hint = "選擇指令。按右鍵、Esc 或點選單外面可以取消移動" if turn <= 2 else ""
 		var m: int = await hud.cross(screen(u.cell), [
-			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "magic", "s": "魔法", "on": false},
+			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "steal", "s": "偷竊", "on": not loot.is_empty()} if thief else {"ic": "magic", "s": "魔法", "on": false},
 			{"ic": "item", "s": "道具", "on": not u.items.is_empty()}, {"ic": "wait", "s": "待機", "on": true}, {"ic": "skill", "s": "狀態", "on": true}], 3 if foes.is_empty() else 0)
 		match m:
 			-1:
@@ -575,11 +579,25 @@ func _action(u, strike = null) -> bool:
 				if t:
 					await attack(u, t)
 					return true
+			1:
+				var t = await _pick(u, loot, false, null, func(o): return "偷「%s」　成功率 %d%%" % [DB.ITEM[o.items[0]].name, DB.steal_rate(u, o)])
+				if t:
+					await steal(u, t)
+					return true
 			4:
 				await hud.status(u, [u])
 			2:
 				var k: int = await hud.choose(u.items)
-				if k >= 0:
+				if k >= 0 and DB.ITEM[u.items[k]].has("ap"):
+					var by: Array = DB.ITEM[u.items[k]].by
+					var who := units.filter(func(o): return o.side == u.side and dist(o.cell, u.cell) <= 1 and o.id in by)
+					if who.is_empty():
+						await hud.toast("要由%s裝備，站到相鄰的格子再用" % "、".join(by.map(func(i): return DB.CHAR[i].name)))
+						continue
+					await give_weapon(u, who[0], k)
+					if who[0] != u:
+						return true
+				elif k >= 0:
 					var al := units.filter(func(o): return o.side == u.side and dist(o.cell, u.cell) <= 1 and o.hp < o.hp_max)
 					if al.is_empty():
 						await hud.toast("大家都沒有受傷")
@@ -594,7 +612,7 @@ func _action(u, strike = null) -> bool:
 
 
 ## 選目標：滑鼠移上去看預測，點一下攻擊；觸控第一下看預測、第二下攻擊
-func _pick(u, list: Array, fight: bool, want = null):
+func _pick(u, list: Array, fight: bool, want = null, tip = null):
 	var i := maxi(0, list.find(want))
 	for k in list.size():
 		if want == null and fight and list[k].hp < list[i].hp:
@@ -608,6 +626,8 @@ func _pick(u, list: Array, fight: bool, want = null):
 		await pan_to(cursor)
 		if fight:
 			hud.forecast = {"a": u, "t": list[i]}
+		elif tip:
+			hud.hint = tip.call(list[i])
 		var e: Dictionary = await G.inp
 		if e.k == "dir":
 			i = posmod(i + (1 if e.dir.x + e.dir.y > 0 else -1), list.size())
@@ -637,6 +657,7 @@ func _pick(u, list: Array, fight: bool, want = null):
 			got = list[i]
 			break
 	hud.forecast = {}
+	hud.hint = ""
 	hit_cells = {}
 	range_cells = {}
 	if got:
@@ -723,7 +744,10 @@ func attack(a, t) -> void:
 	if dead:
 		if dead.boss or dead.side == 0:
 			await chapter.last_words(dead)
-		await dead.vanish()
+		if DB.CHAR[dead.id].has("flee"):
+			await dead.leave()
+		else:
+			await dead.vanish()
 		units.erase(dead)
 		if dead.side == 0:
 			dead.hp = dead.hp_max
@@ -756,9 +780,39 @@ func use_item(u, t, k: int) -> void:
 	await G.wait(0.3)
 
 
+func steal(u, t) -> void:
+	if randi() % 100 < DB.steal_rate(u, t):
+		var it: String = t.items.pop_front()
+		u.items.append(it)
+		G.sfx("chest")
+		await hud.toast("得手！%s 偷到了%s" % [u.uname, DB.ITEM[it].name])
+		var up: Dictionary = u.gain(20)
+		await hud.toast("%s　EX +20" % u.uname)
+		if not up.is_empty():
+			G.sfx("levelup")
+			await hud.levelup(u, up)
+	else:
+		G.sfx("miss")
+		await hud.toast("失手了，%s 有了防備" % t.uname)
+	t.awake = true
+
+
+func give_weapon(u, t, k: int) -> void:
+	var it: String = u.items[k]
+	u.items.remove_at(k)
+	var d: int = DB.ITEM[it].ap - t.wap
+	t.equip(it)
+	G.sfx("ok")
+	await hud.toast("%s 換上了%s　AP %+d" % [t.uname, DB.ITEM[it].name, d])
+
+
 func _open_chest(u) -> void:
 	for c in chests:
 		if c.cell == u.cell and not c.open and u.hp > 0:
+			if c.lock and not DB.CHAR[u.id].has("thief"):
+				G.sfx("cancel")
+				await hud.toast("寶箱上了鎖，要奇普才打得開")
+				continue
 			c.open = true
 			c.node.texture = G.tex("ui/ic_chest_open")
 			G.sfx("chest")
@@ -774,9 +828,12 @@ func _ai(u) -> void:
 	var home: Dictionary = chapter.bot_flow(u) if u.side == 0 else {}  # 測試用：我方要去的地方
 	if foes.is_empty() and home.is_empty():
 		return
-	if u.side == 0 and u.hp < u.hp_max * 0.45 and not u.items.is_empty():
-		await use_item(u, u, 0)
+	var pot: int = range(u.items.size()).filter(func(i): return DB.ITEM[u.items[i]].has("heal")).pop_front() if u.items.any(func(i): return DB.ITEM[i].has("heal")) else -1
+	if u.side == 0 and u.hp < u.hp_max * 0.45 and pot >= 0:
+		await use_item(u, u, pot)
 		u.acted = true
+		return
+	if DB.CHAR[u.id].has("holy") and await _ai_heal(u, r, st, foes):
 		return
 	var best := -999.0
 	var to: Vector2i = u.cell
@@ -837,6 +894,44 @@ func _ai(u) -> void:
 		if u.side == 0:
 			await _open_chest(u)
 			await chapter.on_act(u)
+
+
+## 僧侶：兩格內有人體力低於七成就先治療，沒有才照一般方式攻擊
+func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
+	var t = null
+	var to: Vector2i = u.cell
+	var best := -999.0
+	for o in side(u.side):
+		if o.hp >= o.hp_max * 0.7:
+			continue
+		for c in st:
+			var d := dist(c, o.cell) if o != u else 0
+			if d > 2:
+				continue
+			var v: float = (1.0 - float(o.hp) / o.hp_max) * 100 + minf(5, foes.map(func(f): return dist(f.cell, c)).min()) * 3
+			if v > best:
+				best = v
+				t = o
+				to = c
+	if t == null:
+		return false
+	u.awake = true
+	await pan_to(u.cell)
+	if to != u.cell:
+		follow = u
+		await u.walk_path(path(r, to, u.cell))
+		follow = null
+	range_cells = {t.cell: true}
+	await G.wait(0.35)
+	range_cells = {}
+	var v: int = mini(DB.CHAR[u.id].holy, t.hp_max - t.hp)
+	t.hp += v
+	G.sfx("heal")
+	hud.pop(screen(t.cell), "+%d" % v, G.GREEN)
+	await t.flash(Color8(255, 240, 180), 0.5)
+	await G.wait(0.3)
+	u.acted = true
+	return true
 
 
 ## 下一章的隊伍：在場的、撤退的、還沒到場的，都補滿體力帶走

@@ -139,8 +139,9 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.018, 0.03, black))
 	if phase == 3:
 		if black < 1.0:  # 地圖還在的時候：中間鋪一條暗帶，字才讀得清楚
-			draw_rect(Rect2(0, 72, 512, 132), Color(0.03, 0.025, 0.05, 0.88 * card_a))
-			for y in [72, 203]:
+			var top := 72.0 if card_tex == null else minf(72, 126 - card_s.size() * 13 - card_tex.get_height())  # 有圖時暗帶加高，把圖整個包進去
+			draw_rect(Rect2(0, top, 512, 204 - top), Color(0.03, 0.025, 0.05, 0.88 * card_a))
+			for y in [top, 203]:
 				draw_rect(Rect2(0, y, 512, 1), Color(G.BRONZE, card_a))
 		draw_set_transform(Vector2.ZERO)
 		var y := 136 - card_s.size() * 13

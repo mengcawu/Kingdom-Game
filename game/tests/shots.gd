@@ -50,15 +50,22 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340}[part]
 	if part in ["day", "night", "fight2", "out2"]:
 		await _ch2(part)
-	elif part == "ttl":
+	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave"]:
+		await _ch3(part)
+	elif part in ["ttl", "sub"]:
 		var t = load("res://scripts/title.gd").new()
 		t.has = true
 		root.add_child(t)
 		await sec(1.2)
 		await shot("title")
+		if part == "sub":
+			t.pick()
+			G.inp.emit({"k": "dir", "dir": Vector2i.DOWN, "mouse": false})
+			await ok()
+			await shot("chapters")
 	elif part == "title":
 		G.clear_save()
 		await _title()
@@ -304,3 +311,116 @@ func _ch2(part: String) -> void:
 				await shot("out")
 				await talk(3)
 				await sec(0.6)
+
+
+## 第三章：dawn 羊皮紙與奇普、wood 開戰、steal 偷竊與寶箱、holy 法術與治療、out3 戰後
+func _ch3(part: String) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch3.gd").new()
+	ch.st = st
+	st.chapter = ch
+	if part in ["dawn", "wood", "out3"]:
+		if part == "wood":
+			st.dlg.black = 1.0
+			ch.setup()
+		{"dawn": ch.prologue, "wood": ch.intro, "out3": ch.epilogue}[part].call()
+		for i in {"dawn": 26, "wood": 13, "out3": 19}[part]:
+			await sec(1.1)
+			await shot(part)
+			await ok()
+			await ok()
+		return
+	ch.setup()
+	var chip = st.find("chip")
+	var g = st.find("guard")
+	var vera = st.find("vera")
+	if part == "steal":
+		vera.place_at(Vector2i(12, 7))
+		chip.place_at(Vector2i(11, 7))
+		st.cam = st.center_of(chip.cell)
+		G.turbo = true
+		st.run()
+		await sec(1.0)
+		G.turbo = false
+		await ok(st.screen(chip.cell))
+		await sec(0.3)
+		await shot("range")
+		await ok(st.screen(chip.cell))
+		await sec(0.4)
+		G.inp.emit({"k": "dir", "dir": Vector2i.LEFT, "mouse": false})
+		await frames(2)
+		await shot("menu")
+		await ok()
+		await sec(0.3)
+		await shot("target")
+		seed(1)
+		await ok()
+		await sec(0.4)
+		await shot("got")
+		await sec(3.0)
+		var lorn = st.find("lorn")
+		lorn.place_at(Vector2i(5, 4))
+		st.cam = st.center_of(lorn.cell)
+		st._open_chest(lorn)
+		await sec(0.4)
+		await shot("locked")
+		await sec(1.5)
+		lorn.place_at(Vector2i(12, 9))
+		chip.place_at(Vector2i(5, 4))
+		st._open_chest(chip)
+		await sec(0.6)
+		await shot("open")
+		await sec(1.8)
+		var neo = st.find("neo")
+		st.give_weapon(chip, neo, chip.items.find("spear"))
+		await sec(1.5)
+		st.hud.status(neo, [neo])
+		await sec(0.3)
+		await shot("spear")
+		return
+	if part == "wave":
+		ch.on_turn(3)
+		for i in 5:
+			await sec(0.6)
+			await shot("wave")
+		await ok()
+		await ok()
+		await ok()
+		await sec(0.5)
+		vera.place_at(Vector2i(14, 8))
+		st.cam = st.center_of(Vector2i(13, 9))
+		await sec(0.3)
+		ch.on_end(8)
+		for i in 9:
+			await sec(0.8)
+			await shot("end")
+			if i < 5:
+				await ok()
+				await ok()
+		return
+	var fr = st.find("friar")
+	fr.place_at(Vector2i(14, 9))
+	st.find("lorn").place_at(Vector2i(12, 9))
+	st.cam = st.center_of(Vector2i(13, 9))
+	seed(3)
+	st.attack(fr, st.find("lorn"))
+	for i in 12:
+		await sec(0.16)
+		await shot("holy")
+	await sec(3.0)
+	g.place_at(Vector2i(14, 10))
+	g.hp = 12
+	st._ai(fr)
+	for i in 6:
+		await sec(0.35)
+		await shot("heal")
+	await sec(0.8)
+	vera.place_at(Vector2i(13, 9))
+	seed(3)
+	st.attack(vera, st.find("lorn"))
+	for i in 8:
+		await sec(0.45)
+		await shot("vera")
+		if i < 4:
+			await ok()

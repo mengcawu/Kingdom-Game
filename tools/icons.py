@@ -46,6 +46,12 @@ def bigaxe(p):
 def bow(p):
     f = lambda t: (6 + 12.6 * t + 4.6 * np.sin(np.pi * t), 3.6 + 13.6 * t - 5.6 * np.sin(np.pi * t)) 
     p.curve(f, 2.2); p.line(6, 3.6, 18.6, 17.2, .9); p.line(5, 19, 18.5, 5.5, 1.2); p.poly((21.5, 2.5), (20, 7.8), (16.2, 4)); p.line(3.4, 18.6, 5.8, 21, 1.4)
+def dagger(p):  # 短刀：刃短、護手小
+    c = lambda t, s=0: (t + s * .707, 24 - t + s * .707)
+    p.poly(c(10, -2), c(17, -2), c(20.5), c(17, 2), c(10, 2)); p.line(*c(11), *c(17), .75, 0); p.line(*c(10, -4), *c(10, 4), 2); p.line(*c(4.4), *c(10), 2.2); p.disc(*c(4), 1.9)
+def steal(p):  # 伸手取錢袋
+    p.disc(15.6, 8.4, 6, ry=5); p.poly((12.6, 5.4), (14.4, 3.4), (12.8, .8), (18.6, .8), (17, 3.4), (18.8, 5.4)); p.line(13, 4.2, 18.4, 4.2, .9, 0); p.line(15.6, 6.6, 15.6, 11, 1.2, 0)
+    p.poly((1.6, 16.4), (7, 14), (12, 15.4), (17.4, 15.4), (18.4, 17), (17, 18.2), (12, 18.4), (17.6, 19), (22, 16.2), (23, 17.8), (18, 22), (9, 22.4), (6, 21), (1.6, 22))
 def armor(p):  # 胸甲＋肩甲
     p.poly((8.6, 3), (10, 5.6), (14, 5.6), (15.4, 3), (18, 4), (18.4, 12.5), (17, 16), (17.6, 21.5), (6.4, 21.5), (7, 16), (5.6, 12.5), (6, 4))
     for s in (-1, 1): p.disc(12 + s * 8, 7, 3.2, ry=3.8); p.line(12 + s * 5.4, 4, 12 + s * 5.6, 11, .8, 0)
@@ -94,10 +100,10 @@ def badge(fn, bg, w, h, n):
 
 
 if __name__ == "__main__":
-    R = dict(sword=sword, greatsword=greatsword, lance=lance, axe=axe, bigaxe=bigaxe, bow=bow, armor=armor)
+    R = dict(sword=sword, greatsword=greatsword, lance=lance, axe=axe, bigaxe=bigaxe, bow=bow, armor=armor, dagger=dagger, magic=magic)
     for k, f in R.items(): badge(f, RED, 28, 24, 20).save(U + f"ic_{k}.png")
     badge(potion, BLUE, 28, 24, 20).save(U + "ic_potion.png")
     # 指令圖示：能用＝藍底，不能用＝紅底（檔名加 _x）
-    for k, f in dict(atk=atk, magic=magic, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save).items():
+    for k, f in dict(atk=atk, magic=magic, steal=steal, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save).items():
         badge(f, BLUE, 44, 44, 34).save(U + f"m_{k}.png")
         badge(f, RED, 44, 44, 34).save(U + f"m_{k}_x.png")

@@ -193,7 +193,7 @@ func _draw() -> void:
 			var r := _list_rect(i)
 			if i == list_i:
 				draw_rect(r, Color8(84, 52, 26))
-			_draw_item(r.position + Vector2(4, 5), DB.ITEM[list[i]].ic, DB.ITEM[list[i]].name, "HP", DB.ITEM[list[i]].heal)
+			_draw_item(r.position + Vector2(4, 5), DB.ITEM[list[i]].ic, DB.ITEM[list[i]].name, DB.effect(DB.ITEM[list[i]])[0], DB.effect(DB.ITEM[list[i]])[1])
 	if msg != "":
 		var w := G.width(msg, 16) + 32
 		var r := Rect2((512 - w) / 2, 236, w, 34)
@@ -286,11 +286,11 @@ func _draw_status() -> void:
 		G.text(self, Vector2(354, k[3] + 15), "%03d/%03d" % [k[1], k[2]], 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 136)
 	G.stat(self, 352, 117, "RNG", "%d~%d" % u.rng if u.rng[1] > 1 else "1")
 	G.panel(self, Rect2(8, 153, 496, 114))
-	_draw_item(Vector2(20, 159), d.ic, d.wpn, "AP", d.wap)  # 左上兵器、左二防具，其餘是道具；先排左欄再排右欄
+	_draw_item(Vector2(20, 159), u.wic, u.wpn, "AP", u.wap)  # 左上兵器、左二防具，其餘是道具；先排左欄再排右欄
 	_draw_item(Vector2(20, 185), "armor", d.arm, "DP", d.adp)
 	for i in mini(u.items.size(), 6):
 		var it: Dictionary = DB.ITEM[u.items[i]]
-		_draw_item(Vector2(20 + (i + 2) / 4 * 244, 159 + (i + 2) % 4 * 26), it.ic, it.name, "HP", it.heal)
+		_draw_item(Vector2(20 + (i + 2) / 4 * 244, 159 + (i + 2) % 4 * 26), it.ic, it.name, DB.effect(it)[0], DB.effect(it)[1])
 	G.text(self, Vector2(0, 272), "方向鍵看其他人　　確定或 Esc 關閉", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 512)
 
 

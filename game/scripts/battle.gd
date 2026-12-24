@@ -214,6 +214,9 @@ func _melee(b: Dictionary) -> void:
 	var h: int = j.hit
 	var hold: int = j.hold
 	var sg := -1.0 if a == 0 else 1.0
+	if j.kind == "magic":
+		_magic(b, j, a)
+		return
 	for p in j.pre:
 		_shot({a: {"f": int(p[0])}}, p[1])
 	var e := _pt(a, j.b)
@@ -232,6 +235,22 @@ func _melee(b: Dictionary) -> void:
 	e += o
 	_shot({a: {"f": h, "o": o}}, 50, {"fx": func(c): fan(c, 0, 0.62, s, e, a == 0), "snd": "swing"})
 	_hit(b, h, hold, o, func(c): fan(c, 0.12, 1, s, e, a == 0), func(c): fan(c, 0.6, 1, s, e, a == 0))
+
+
+## 法術：手上聚光，光柱落在對手腳邊
+func _magic(b: Dictionary, j: Dictionary, a: int) -> void:
+	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var p := _pt(a, j.a)
+	var sg := -1.0 if a == 0 else 1.0
+	for i in j.pre.size():
+		var ms: float = j.pre[i][1]
+		var r := 9.0 if ms > 200 else 6.0
+		_shot({a: {"f": int(j.pre[i][0])}}, ms, {"fx": func(c): orb(c, p, r, col)} if i >= 2 else {})
+	var at := Vector2(478, 336) if a == 1 else Vector2(142, 286)
+	_shot({a: {"f": j.hit}}, 60, {"fx": func(c): beam(c, at, 8, col), "snd": "magic"})
+	_shot({a: {"f": j.hit}}, 60, {"fx": func(c): beam(c, at, 26, col)})
+	var k := at + Vector2(44, 16) * sg if b.hit else at
+	_hit(b, j.hit, j.hold, Vector2.ZERO, func(c): beam(c, k, 24, col), func(c): beam(c, k, 16, col))
 
 
 func _bow(b: Dictionary) -> void:
@@ -326,3 +345,23 @@ static func arrow(c: CanvasItem, p: Vector2, ang: float, l := 44.0) -> void:
 	tri(c, p + u * 4, p - u * 7 + v * 4, p - u * 7 - v * 4, Color8(222, 224, 232))
 	for h in [-3, 3]:
 		c.draw_line(p - u * (l - 10), p - u * (l + 3) + v * h, Color8(236, 230, 214), 2)
+
+
+static func orb(c: CanvasItem, p: Vector2, r: float, col: Array) -> void:
+	c.draw_circle(p, r + 3, Color(col[2], 0.45))
+	for q in [[1.0, 2], [0.8, 1], [0.5, 0]]:
+		c.draw_circle(p, r * q[0], col[q[1]])
+
+
+## 光柱：三層分階色塊，底部收成橢圓
+static func beam(c: CanvasItem, at: Vector2, w: float, col: Array) -> void:
+	for q in [[1.0, Color(col[2], 0.55)], [0.84, col[2]], [0.70, col[1]], [0.40, col[0]]]:
+		var x: float = w * q[0]
+		c.draw_rect(Rect2(at.x - x, 54, x * 2, at.y - 68), q[1])
+		var pts := PackedVector2Array()
+		pts.append(Vector2(at.x - x, at.y - 14))
+		for i in 17:
+			var t := PI - PI * i / 16.0
+			pts.append(at + Vector2(cos(t) * x * 1.5, sin(t) * 9))
+		pts.append(Vector2(at.x + x, at.y - 14))
+		c.draw_colored_polygon(pts, q[1])

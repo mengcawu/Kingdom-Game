@@ -4,6 +4,7 @@ extends CanvasLayer
 var c := Node2D.new()
 var hd: Node2D  # 背景與人物（高清）
 var i := 0
+var sub := false  # 正在選章節
 var has := false
 var fade := 1.0
 var t := 0.0
@@ -31,32 +32,46 @@ func _process(d: float) -> void:
 
 
 func _rect(k: int) -> Rect2:
-	return Rect2(48, 146 + k * 38, 150, 32)
+	return Rect2(48, 146 + k * 38, 150, 32) if not sub else Rect2(48, 140 + k * 32, 168, 28)
 
 
-## 回傳 0 從頭開始、1 繼續遊戲、2 從第二章開始
-func pick() -> int:
+func _labels() -> Array:
+	return ["第一章　山道", "第二章　慶典之夜", "第三章　騎士與遺物"] if sub else ["從頭開始", "繼續遊戲", "選擇章節"]
+
+
+## 回傳章節 id；空字串＝繼續遊戲
+func pick() -> String:
 	while true:
 		var e: Dictionary = await G.inp
 		var h := -1
+		var n := _labels().size()
 		if e.has("pos"):
-			for k in 3:
-				if _rect(k).has_point(e.pos) and (k != 1 or has):
+			for k in n:
+				if _rect(k).has_point(e.pos) and (sub or k != 1 or has):
 					h = k
 		if e.k == "hover" and h >= 0:
 			i = h
 		elif e.k == "dir":
-			var s := 1 if e.dir.x + e.dir.y > 0 else 2
-			i = (i + s) % 3
-			if i == 1 and not has:
-				i = (i + s) % 3
+			var s := 1 if e.dir.x + e.dir.y > 0 else n - 1
+			i = (i + s) % n
+			if not sub and i == 1 and not has:
+				i = (i + s) % n
 			G.sfx("cursor")
+		elif e.k == "back" and sub:
+			sub = false
+			i = 2
+			G.sfx("cancel")
 		elif e.k == "ok" and (not e.mouse or h >= 0):
 			if e.mouse:
 				i = h
 			G.sfx("ok")
-			return i
-	return 0
+			if sub:
+				return "ch%d" % (i + 1)
+			if i < 2:
+				return ["ch1", ""][i]
+			sub = true
+			i = 0
+	return ""
 
 
 func _paint_hd(c: Node2D) -> void:
@@ -73,12 +88,12 @@ func _paint() -> void:
 	c.draw_rect(Rect2(0, 0, 512, 16), Color8(8, 7, 10))
 	c.draw_rect(Rect2(0, 270, 512, 18), Color8(8, 7, 10))
 	c.draw_texture(G.tex("ui/logo"), Vector2(20, 36))
-	G.text(c, Vector2(28, 112), "第一、二章試玩版", 16, G.DIM)
-	for k in 3:
+	G.text(c, Vector2(28, 112), "第一～三章試玩版", 16, G.DIM)
+	for k in _labels().size():
 		var r := _rect(k)
-		var on: bool = k != 1 or has
+		var on: bool = sub or k != 1 or has
 		G.panel(c, r, Color8(84, 52, 26) if k == i else G.INK)
-		G.text(c, r.position + Vector2(0, 8), ["從頭開始", "繼續遊戲", "從第二章開始"][k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		G.text(c, r.position + Vector2(0, r.size.y / 2 - 8), _labels()[k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	G.text(c, Vector2(0, 273), "點選行動　拖曳看地圖　右鍵／Esc 換人或取消　按住確定快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	if fade > 0:
 		c.draw_rect(Rect2(0, 0, 512, 288), Color(0, 0, 0, fade))

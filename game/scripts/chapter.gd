@@ -41,6 +41,14 @@ func on_turn(_n: int) -> void:
 	pass
 
 
+func on_end(_n: int) -> void:  # 一整個回合（雙方）結束
+	pass
+
+
+func banner(n: int) -> String:
+	return "第 %d 回合　我方行動" % n
+
+
 func on_engage(_a, _t) -> void:
 	pass
 
@@ -66,6 +74,20 @@ func bot_flow(_u) -> Dictionary:  # 測試用：電腦代打時我方的目的�
 
 
 # ---- 工具 ----
+## 從地圖邊緣走進來一個人；格子被占就往旁邊挪
+func _enter(id: String, c: Vector2i, from: Vector2i, s := 1):
+	for k in [c, c + Vector2i(from.y, from.x), c - Vector2i(from.y, from.x), c + Vector2i(from.y, from.x) * 2]:
+		if st.inside(k) and st.unit_at(k) == null and st.terrain(k)[1] > 0:
+			var u = st.add_ally(id, k, st.reserve if s == 0 and not st.reserve.get(id, {}).is_empty() else {}, 4) if s == 0 else st.add_unit(id, k, 1)
+			u.place_at(k + from)
+			u.awake = true
+			await st.pan_to(k)
+			await u.walk_path([k])
+			u.place_at(k)
+			return u
+	return null
+
+
 func _say(a: Array) -> void:
 	for l in a:
 		await st.say(l[0], l[1], l[2] if l.size() > 2 else "")
