@@ -76,7 +76,7 @@ Never break the title into two lines. Every character must be correct and easy t
 
 THE LETTERS: thick, heavy, carved-looking letters in warm ivory white, flat colour with a very light worn stone texture. The outer edges have small chips and sharp sword cuts, some stroke ends are cut to a point like a blade. One thin dark outline and a narrow dark shadow behind the letters, so they stand out from the emblem.
 
-THE SWORD IS PART OF THE TITLE: the fourth character 士 is formed by an upright sword, point down. The crossguard is its upper horizontal stroke, the blade is its vertical stroke, a short ivory bar across the blade is its lower horizontal stroke. The leather grip and the round pommel rise high above the line of letters, the point comes out below it. It must still read clearly as 士.
+THE SWORD: one long straight sword lies perfectly HORIZONTAL below the line of letters, like an underline for the whole title: pommel and grip at the left end, the point at the right end. There is a clear empty gap between the sword and the letters. The sword does not touch, cross, cover or pierce any letter, and no letter is made out of a sword. It passes in front of the lower point of the shield.
 
 THE EMBLEM BEHIND THE LETTERS, darker and simpler than the letters, drawn like an old woodcut or engraved crest in only a few flat colours:
 - a proud ash-grey HAWK, seen from the front, its head and breast above the middle of the title, turned to the left, sharp hooked beak, one amber eye, both wings stretched far out to the left and right above the letters, as wide as the whole title; long blade-like feathers with fine engraved lines, worn and broken a little at the edges

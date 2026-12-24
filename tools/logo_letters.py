@@ -1,4 +1,4 @@
-"""標題「灰鷹騎士團」橫式排版底稿：象牙白字＋「士」字做成一把直立的劍，後面是盾和展翅灰鷹的大形，綠底，給 FLOW 當字形與排版參考。
+"""標題「灰鷹騎士團」橫式排版底稿：象牙白字，劍橫放在字的下方（不碰字），後面是盾和展翅灰鷹的大形，綠底，給 FLOW 當字形與排版參考。
 用法：python3 tools/logo_letters.py <NotoSerifTC.ttf> <輸出.png>"""
 import sys
 import cv2, numpy as np
@@ -9,8 +9,8 @@ def put(ch, cx, top, h, sx=1.0):   # 依字的實際外框：置中於 cx、上�
     f = ImageFont.truetype(sys.argv[1], 900); f.set_variation_by_axes([900]); b = f.getbbox(ch)
     t = Image.new("L", (b[2] - b[0], b[3] - b[1]), 0); ImageDraw.Draw(t).text((-b[0], -b[1]), ch, font=f, fill=255)
     k = h * SS / t.height; t = t.resize((int(t.width * k * sx), int(h * SS)), Image.LANCZOS); im.paste(255, (int(cx * SS - t.width / 2), int(top * SS)), t)
-Y, CH = 500, 300                       # 一整排：上緣、字高
-for ch, cx in (("灰", 300), ("鷹", 632), ("騎", 966), ("團", 1632)): put(ch, cx, Y, CH, 1.02)
+Y, CH = 470, 300                       # 一整排：上緣、字高
+for ch, cx in (("灰", 300), ("鷹", 632), ("騎", 966), ("士", 1300), ("團", 1632)): put(ch, cx, Y, CH, 1.02)
 b = (np.array(im) > 127).astype(np.uint8); b = cv2.dilate(b, np.ones((9, 1), np.uint8))   # 橫畫加粗
 let = cv2.resize(cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.4), (W, H), interpolation=cv2.INTER_AREA)
 o = np.full((H, W, 3), (0, 255, 0), np.uint8); K, IV = (30, 20, 16), (206, 236, 246)
@@ -45,11 +45,10 @@ head = np.vstack([bez((X + 64, 340), (X + 78, 187), (X - 14, 185)), bez((X - 14,
 poly([np.vstack([bez((X - 84, 213), (X - 122, 225), (X - 138, 259)), bez((X - 138, 259), (X - 146, 275), (X - 132, 301)), bez((X - 132, 301), (X - 112, 271), (X - 74, 275))])], GOLD, 5)
 poly([[(X - 66, 229), (X - 34, 223), (X - 40, 241), (X - 58, 242)]], GOLD, 5)
 ink(np.clip(let, 0, 1), IV)
-X = 1300                               # 劍＝士
-poly([[(X - 30, 590), (X + 30, 590), (X + 26, 900), (X, 965), (X - 26, 900)]], (214, 206, 196))                          # 劍身＝士的直畫
-poly([[(X, 600), (X + 30, 590), (X + 26, 900), (X, 965)]], (150, 140, 130), 1)
-poly([[(X - 104, 768), (X + 84, 768), (X + 106, 738), (X + 128, 768), (X + 128, 794), (X - 104, 794)]], IV)               # 士的下橫
-poly([[(X - 18, 335), (X + 18, 335), (X + 20, 570), (X - 20, 570)]], (48, 82, 128))                                      # 握把
-poly([[(X - 142, 566), (X + 106, 566), (X + 130, 532), (X + 154, 566), (X + 154, 598), (X - 142, 598)]], IV)              # 護手＝士的上橫
-c = [(X + 33 * np.cos(a), 312 + 33 * np.sin(a)) for a in np.linspace(0, 6.283, 40)]; poly([c], (196, 188, 178))           # 劍首
+L, R, C = 190, 1740, 868                # 劍：橫放，劍柄在左、劍尖在右，和字之間留空
+poly([[(L + 330, C - 25), (R - 110, C - 21), (R, C), (R - 110, C + 21), (L + 330, C + 25)]], (214, 206, 196))
+poly([[(L + 330, C), (R, C), (R - 110, C + 21), (L + 330, C + 25)]], (150, 140, 130), 1)
+poly([[(L + 60, C - 16), (L + 300, C - 19), (L + 300, C + 19), (L + 60, C + 16)]], (48, 82, 128))                        # 握把
+poly([[(L + 298, C - 62), (L + 334, C - 62), (L + 334, C + 62), (L + 298, C + 62)]], (196, 188, 178))                   # 護手
+c = [(L + 34 + 33 * np.cos(a), C + 33 * np.sin(a)) for a in np.linspace(0, 6.283, 40)]; poly([c], (196, 188, 178))       # 劍首
 cv2.imwrite(sys.argv[2], o)
