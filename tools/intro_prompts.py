@@ -1,4 +1,4 @@
-"""產生開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面的提示詞、參考圖、複製用網頁。用法：python3 tools/intro_prompts.py"""
+"""產生開場動畫（21 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面的提示詞、參考圖、複製用網頁。用法：python3 tools/intro_prompts.py"""
 import base64, html, io, os
 from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -28,13 +28,32 @@ The hand holds the torch still; only a tiny natural movement of the wrist.
 The stone disc and all five carved signs are SOLID STONE and stay exactly as in the first frame: same shapes, same lines, same places. The signs do NOT glow, do NOT light up, do NOT get any colour, do NOT move, do NOT turn or change into other signs. The disc does not turn, does not open, does not break; no new cracks.
 Sound: soft crackling of the torch, a deep quiet cave echo.
 Hand-drawn 2D cel anime, limited animation: crisp drawings, flat colours, exactly the same lines and colours as the first frame. No people, no creatures, no cuts, no text, no 3D look, no realistic video, no morphing, no music."""
+MUS_STYLE = "Instrumental, no vocals, early-2000s Japanese fantasy RPG anime opening theme, heroic and adventurous, bright and hopeful with a touch of sadness, 160 BPM, steady tempo, 4/4, D minor rising to D major, lead violin and French horn carry one short memorable melody, driving live drums, melodic electric bass, clean electric rhythm guitar, sweeping string section, bold brass hits, piano arpeggios, tubular bells, clear hard section changes on the bar line, tight arrangement, live orchestra with rock band, warm polished studio mix"
+MUS_EX = "vocals, choir, singing, rap, spoken word, EDM, dubstep, trap, synthwave, chiptune, lo-fi, ambient, long intro, fade out, tempo change"
+MUS_LY = """[Instrumental]
+
+[Intro: 4 bars, very quiet, dark low string drone, five slow single tubular bell notes, then a rising cymbal swell]
+
+[Theme A: 8 bars, sudden open sky, solo violin plays the main melody, soft piano arpeggios, light strings, drums build in the last 2 bars]
+
+[Main Theme: 16 bars, full band and orchestra, driving drums, French horns and violin play the main melody together, energetic, one strong accent on the first beat of every bar]
+
+[Dark Break: 8 bars, drums stop, menacing low brass and low strings, ticking pizzicato, one deep drum hit every bar]
+
+[Clash: 4 bars, everything explodes back, fast snare, staccato strings, brass hits]
+
+[Finale: 8 bars, main melody in D major, grand and hopeful, full orchestra]
+
+[Ending: one big final chord, long natural ring, solo French horn echoes the melody once]
+
+[End]"""
 VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing."
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
 S = [
-("01", "五符紋石盤", "0–3.5", None,
+("01", "五符紋石盤", "0–3", None,
 """（已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）""", None, "已完成"),
-("02", "洛恩", "3.5–5.5", ["lorn"],
+("02", "洛恩", "3–6", ["lorn"],
 """SHOT: early morning on the roof edge of an old stone watchtower. LORN sits on the edge, seen from the side and slightly from below, cropped from the waist up, placed in the RIGHT half of the frame. One knee is pulled up, his arm rests on it; his father's long steel sword in its brown scabbard leans against his shoulder. His head is lifted, he looks up into the sky toward the LEFT, calm and thoughtful, lips closed. Wind blows his short messy dark-brown hair and his bright-blue half cape toward the right.
 The LEFT half of the frame is open sky: pale gold near the horizon, light blue above, a few long clouds, one small hawk gliding far away.
 LIGHT: low morning sun from the left; a bright edge of light on his nose, cheek, hair and arm, the rest in soft cool shadow.""",
@@ -43,7 +62,7 @@ LIGHT: low morning sun from the left; a bright edge of light on his nose, cheek,
 2-3s: the soft shadow of the hawk passes once over his face; he blinks once.
 3-4s: his eyes follow the bird; a very small smile.
 Sound: wind, one distant hawk cry.""", "已通過（2026-12-24），原圖在 art/intro_02.webp，後面每一張都附上它當畫風標準"),
-("03", "尼奧", "5.5–7", ["neo"],
+("03", "尼奧", "6–7.5", ["neo"],
 """SHOT: inside a small wooden inn in the late afternoon. NEO sits sideways on a wooden bench beside a window, cropped from the chest up, large in the LEFT half of the frame, the camera slightly tilted. He holds the steel tip of his lance up close to his face and checks its edge with one eye half closed, with a confident half smile. His very short wine-red hair, the small silver earring, the tall stand-up collar of the deep-maroon coat.
 The bright steel tip in the foreground reflects the window light. Behind him, out of focus: wooden beams, a table with two cups.
 LIGHT: strong orange light from the window on the right, dust shining in the beam, deep brown shadow behind him.""",
@@ -54,7 +73,7 @@ LIGHT: strong orange light from the window on the right, dust shining in the bea
 3-4s: his half smile grows slightly wider, lips closed; he holds the pose.
 The lance stays in the same hand, keeps the same shape and length and does not touch his face. He stays seated; no standing up, no swinging, no thrust.
 Sound: a quiet wooden inn, one soft ring of steel.""", ""),
-("04", "妮可", "7–8.5", ["nicole"],
+("04", "妮可", "7.5–9", ["nicole"],
 """SHOT: a sunny flat roof above a medieval town. NICOLE ties up her hair, seen from the front and slightly from the side, cropped from the waist up, in the RIGHT half of the frame. Both arms are raised behind her head, gathering her honey-blonde hair into a high ponytail; she holds the end of the mustard-yellow ribbon lightly between her lips. Her bright eyes look past the camera to the left. Cream shirt with rolled-up sleeves, brown leather vest, mustard neck scarf, long leather guard on her left forearm. Her bow leans on the wall beside her.
 LEFT half, out of focus: red tiled roofs, white laundry on a line, a very bright blue summer sky with one big white cloud.
 LIGHT: strong noon sun from above left, a bright edge on her hair, soft blue shadow on her face.""",
@@ -63,7 +82,7 @@ LIGHT: strong noon sun from above left, a bright edge on her hair, soft blue sha
 2-3s: she pulls the ribbon tight with one quick movement, the ponytail springs up once.
 3-4s: she lowers her arms a little and looks straight at the camera with a bright, confident look.
 Sound: wind, distant town bells.""", ""),
-("05", "奇普", "8.5–10", ["chip"],
+("05", "奇普", "9–10.5", ["chip"],
 """SHOT: festival night in the capital. CHIP crouches on a roof ridge, seen from below at a tilted angle, cropped from the knees up, in the LEFT half of the frame. His olive-green hood is UP, messy black hair falls over his forehead, green eyes sparkle, a cheeky grin with closed teeth. He has just flicked a gold coin into the air with his thumb: the coin spins in front of his face, large and shining.
 RIGHT half, below him and out of focus: rows of warm orange paper lanterns over a crowded street, far away the dark castle towers, a deep-blue night sky.
 LIGHT: warm orange light from the lanterns below, cool blue moonlight on the edge of his hood.""",
@@ -73,7 +92,7 @@ LIGHT: warm orange light from the lanterns below, cool blue moonlight on the edg
 2.5-4s: he looks at the camera over his fist and winks once with his cheeky closed-teeth grin.
 Behind him the lanterns sway gently, the crowd is only a soft moving blur. He stays crouched; the hood stays up. One coin only.
 Sound: distant festival drums and voices, one ring of the coin.""", ""),
-("06", "瑟琳", "10–11.5", ["serene"],
+("06", "瑟琳", "10.5–12", ["serene"],
 """SHOT: inside a quiet white stone chapel. SERENE prays, seen in profile facing LEFT, cropped from the chest up, in the RIGHT half of the frame. Her head is slightly bowed, her eyes are closed, her hands are folded around her tall silver staff with a gold ring at the top. Very long straight silver-lavender hair falls over her white capelet, a thin braid with a small white ribbon.
 LEFT half, out of focus: a tall window of pale blue and violet stained glass; its coloured light falls through the air in clear diagonal beams. Two or three white petals float in the light.
 LIGHT: soft white-violet light from the window on the left, a glowing edge along her face and hair, pale lavender shadows.""",
@@ -83,7 +102,7 @@ LIGHT: soft white-violet light from the window on the left, a glowing edge along
 3-4s: she slowly opens her eyes and lifts her head a little toward the light on the left.
 Her hands stay folded around the staff; the staff does not move. No magic effects.
 Sound: quiet chapel, one distant bell.""", ""),
-("07", "葛雷", "11.5–13", ["gray"],
+("07", "葛雷", "12–13.5", ["gray"],
 """SHOT: heavy rain at dusk in an old hillside graveyard. GRAY kneels on one knee in front of a simple stone with an old sword stuck in the ground beside it, seen from the front and slightly from above, cropped from the waist up, in the CENTRE-LEFT of the frame. His head is bowed; the upper half of his face is hidden in shadow, only the mouth and the short wine-red beard are clear. Grey plate armour, brown padded collar. One steel gauntlet rests on the pommel of the old sword in the right foreground, large and out of focus.
 Rain falls in thin straight white lines, drops splash on his shoulder plates.
 LIGHT: weak grey-blue light from behind, almost no colour except the dark red of his beard.""",
@@ -93,7 +112,7 @@ LIGHT: weak grey-blue light from behind, almost no colour except the dark red of
 3-4s: his head sinks a little lower; the shadow still hides his eyes.
 His eyes are never shown. He does not stand up, does not pull out the sword. No lightning.
 Sound: heavy rain, one creak of steel.""", "臉藏一半，替後面的劇情埋伏筆"),
-("09", "公爵與黑衣人", "13–14.5", ["duke", "masked"],
+("09", "公爵與黑衣人", "13.5–15", ["duke", "masked"],
 """SHOT: a dark study at night. THE DUKE sits in a high-backed black chair beside a small chess table, seen from the front and slightly from below, cropped from the waist up, in the RIGHT half of the frame. Silver-grey hair slicked back into a low ponytail, lean clean-shaven face, cold amber eyes, deep-purple coat with silver embroidery, big black fur collar, silver crescent clasp. His chin rests on one black-gloved hand; with one finger of the other hand he tips over the WHITE KING on the chess board in the left foreground, which is large and just starting to fall. He does not look at the piece, he looks straight at the camera without a smile.
 LEFT behind the chair, almost swallowed by the dark: a man in a black hood and black mask; only his pale eyes and a small silver crescent on the mask can be seen.
 LIGHT: one flash of cold violet lightning from a window on the left cuts hard across the duke's face, everything else is blue-black.""",
@@ -102,7 +121,7 @@ LIGHT: one flash of cold violet lightning from a window on the left cuts hard ac
 1-2.5s: his finger pushes; the white king falls slowly, hits the board and rolls once.
 2.5-4s: a second flash; the masked man behind the chair is gone. The duke only narrows his eyes a little.
 Sound: rain, one chess piece on wood, distant thunder.""", ""),
-("10", "地底的封印之門", "14.5–16", None,
+("10", "地底的封印之門", "15–16.5", None,
 """SHOT: deep underground, almost total darkness. A COLOSSAL round stone seal door in a rock wall, so huge that only its middle part fits into the frame. One single ancient SIGN is carved into its centre as a plain groove: exactly the sign at the TOP of the stone disc in the SECOND IMAGE (one small ring between two open arcs, one short line above and one below). A thin crack runs through the middle of the door, and cold white light leaks out of the crack and out of the carved groove, as if something behind it has just woken up. Broken thick chains hang down on both sides.
 At the bottom edge, tiny like an ant, stands the black silhouette of ONE man in a long coat, holding up a small lantern; this shows the enormous size.
 Very simple shapes, large quiet black areas. No creature, no giant, no face, no eye, no other symbols, no coloured symbols.
@@ -113,7 +132,7 @@ LIGHT: only the cold white light from the crack and the groove; dust floats in i
 3-4s: the light fades a little; the tiny man lowers his lantern and does not step back.
 The door stays CLOSED. The carved sign keeps exactly the same shape and does not turn. Nothing comes out: no creature, no hand, no eye, no face.
 Sound: one very deep rumble, falling pebbles.""", "改成封印之門，不出現魔神形象，和第 01 鏡的「空」符紋呼應"),
-("11", "洛恩與盧西安交鋒", "16–17.5", ["lorn", "lucian"],
+("11", "洛恩與盧西安交鋒", "16.5–18", ["lorn", "lucian"],
 """SHOT: the instant two swords clash. Extreme close-up in profile, dutch angle, both faces cropped by the frame edges. LEFT: LORN facing right, messy dark-brown hair flying back, teeth clenched, burning determined eyes, blue half cape whipping behind him. RIGHT: LUCIAN facing left, dark-brown slicked-back hair, thin moustache and pointed goatee, high black steel collar with a dark-purple edge, cold narrow eyes. Between them, in the exact centre, their two straight steel blades cross in an X, and a white four-pointed burst of light shines at the crossing point.
 BACKGROUND: no scenery, only diagonal anime speed lines, warm orange behind Lorn on the left, dark violet behind Lucian on the right.
 LIGHT: the white flash in the centre lights both faces hard from the front.""",
@@ -124,7 +143,7 @@ LIGHT: the white flash in the centre lights both faces hard from the front.""",
 3-4s: Lorn pushes forward a hand's width; the flash grows until the frame is almost white.
 No blood. Both swords stay straight and whole.
 Sound: one hard steel clash, then a metallic ring.""", ""),
-("12", "全員背影（同時是選單畫面）", "17.5–20", "backs",
+("12", "全員背影（同時是選單畫面）", "18–21", "backs",
 """SHOT: the last frame of the opening and the background of the title menu. A wide, quiet shot at sunrise.
 - The LEFT half of the frame stays calm and simple: soft morning mist over a dark-blue valley and plain sky. No people and no bright details there, because the title and the menu will be placed on it later.
 - In the RIGHT half, on a grassy cliff edge, SIX people stand in a loose, relaxed group, all seen FROM BEHIND, looking at the far horizon. They are not large: their height is about half of the frame. Do not line them up; let them overlap and stand at different heights.
@@ -156,7 +175,7 @@ for im in bk:
     im = fit(im, im.width * k, im.height * k); o.paste(im, (x, 860 - im.height), im); x += im.width + round(20 * k)
 o.save(O + "ref_backs.png", optimize=True)
 
-md = ["# 開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）\n"]
+md = ["# 開場動畫（21 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）\n"]
 cards = []
 def box(t, x): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=6>{html.escape(x)}</textarea></div>"
 def b64(n):
@@ -184,9 +203,11 @@ for n, t, sec, ref, st, vd, note in S:
     fig = f"<figure><img alt='參考圖' src='data:image/jpeg;base64,{b64('ref_backs.png')}'><figcaption>ref_backs.png，長按或按右鍵存圖</figcaption></figure>" if ref == "backs" else ""
     cards.append((n, f"<section{' class=first' if n == '02' else ''}><h2>{n}　{t}</h2><p class=s>{sec} 秒　存檔名：{save}</p>{f'<p>{note}。</p>' if note else ''}<p>附圖：{att}</p>{fig}{b}</section>"))
 cards.sort(key=lambda c: (c[0] != "02", c[0]))
+md += ["\n## 音樂（SUNO 自訂模式）\n", "160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。\n", "### Style\n```\n" + MUS_STYLE + "\n```\n", "### Exclude\n```\n" + MUS_EX + "\n```\n", "### Lyrics（只放段落標記）\n```\n" + MUS_LY + "\n```\n"]
+cards.append(("99", f"<section><h2>音樂（SUNO）</h2><p class=s>自訂模式。160 BPM 時一小節 1.5 秒，每一鏡都切在小節線上。</p>{box('Style', MUS_STYLE)}{box('Exclude Styles', MUS_EX)}{box('Lyrics（只放段落標記）', MUS_LY)}</section>"))
 open(O + "PROMPTS.md", "w").write("\n".join(md))
-open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 20-second game opening animation in eleven anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
+open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 21-second game opening animation in eleven anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
 <style>:root{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}}:root[data-theme=light]{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}:root[data-theme=dark]{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC",sans-serif}main{max-width:860px;margin:auto;padding:28px 16px 60px}h1{font-size:1.6rem;margin:0 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:0}ol{padding-left:1.3em}.s,figcaption{color:var(--mut);font-size:.88rem;margin:4px 0 12px}section.first{border:2px solid var(--ac)}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}figure{margin:0}img{width:100%;display:block;border-radius:4px}.p{margin-top:14px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 16px;border-radius:6px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;flex:none}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}</style>
-<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>每一鏡都有 4 秒影片提示詞，做完圖再做影片；符紋發光、運鏡和剪接由遊戲端做。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
+<main><h1>開場動畫 21 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>每一鏡都有 4 秒影片提示詞，做完圖再做影片；符紋發光、運鏡和剪接由遊戲端做。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>""")

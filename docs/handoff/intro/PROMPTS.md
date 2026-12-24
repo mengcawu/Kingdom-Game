@@ -1,7 +1,7 @@
-# 開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）
+# 開場動畫（21 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）
 
 
-## 01｜五符紋石盤｜0–3.5 秒
+## 01｜五符紋石盤｜0–3 秒
 
 （已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）
 
@@ -19,7 +19,7 @@ Hand-drawn 2D cel anime, limited animation: crisp drawings, flat colours, exactl
 ```
 
 
-## 02｜洛恩｜3.5–5.5 秒
+## 02｜洛恩｜3–6 秒
 
 附圖：① 洛恩的三視圖　存檔名：intro_02.png、intro_02.mp4　已通過（2026-12-24），原圖在 art/intro_02.webp，後面每一張都附上它當畫風標準
 
@@ -54,7 +54,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 03｜尼奧｜5.5–7 秒
+## 03｜尼奧｜6–7.5 秒
 
 附圖：① 尼奧的三視圖、② 你做好的第 02 鏡　存檔名：intro_03.png、intro_03.mp4　
 
@@ -92,7 +92,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 04｜妮可｜7–8.5 秒
+## 04｜妮可｜7.5–9 秒
 
 附圖：① 妮可的三視圖、② 你做好的第 02 鏡　存檔名：intro_04.png、intro_04.mp4　
 
@@ -128,7 +128,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 05｜奇普｜8.5–10 秒
+## 05｜奇普｜9–10.5 秒
 
 附圖：① 奇普的三視圖、② 你做好的第 02 鏡　存檔名：intro_05.png、intro_05.mp4　
 
@@ -165,7 +165,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 06｜瑟琳｜10–11.5 秒
+## 06｜瑟琳｜10.5–12 秒
 
 附圖：① 瑟琳的三視圖、② 你做好的第 02 鏡　存檔名：intro_06.png、intro_06.mp4　
 
@@ -202,7 +202,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 07｜葛雷｜11.5–13 秒
+## 07｜葛雷｜12–13.5 秒
 
 附圖：① 葛雷的三視圖、② 你做好的第 02 鏡　存檔名：intro_07.png、intro_07.mp4　臉藏一半，替後面的劇情埋伏筆
 
@@ -239,7 +239,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 09｜公爵與黑衣人｜13–14.5 秒
+## 09｜公爵與黑衣人｜13.5–15 秒
 
 附圖：① 公爵的三視圖、② 黑衣人的三視圖、③ 你做好的第 02 鏡　存檔名：intro_09.png、intro_09.mp4　
 
@@ -276,7 +276,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 10｜地底的封印之門｜14.5–16 秒
+## 10｜地底的封印之門｜15–16.5 秒
 
 附圖：① 你做好的第 02 鏡、② 第 01 鏡（intro_01）　存檔名：intro_10.png、intro_10.mp4　改成封印之門，不出現魔神形象，和第 01 鏡的「空」符紋呼應
 
@@ -313,7 +313,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 11｜洛恩與盧西安交鋒｜16–17.5 秒
+## 11｜洛恩與盧西安交鋒｜16.5–18 秒
 
 附圖：① 洛恩的三視圖、② 盧西安的三視圖、③ 你做好的第 02 鏡　存檔名：intro_11.png、intro_11.mp4　
 
@@ -352,7 +352,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 12｜全員背影（同時是選單畫面）｜17.5–20 秒
+## 12｜全員背影（同時是選單畫面）｜18–21 秒
 
 附圖：① ref_backs.png（六人背影合圖）、② 你做好的第 02 鏡　存檔名：intro_12.png、intro_12.mp4　影片往前推，我在遊戲裡倒著播，結尾剛好停在選單畫面
 
@@ -396,4 +396,40 @@ Only these parts move, gently: the banner, the blue half cape, the maroon coat, 
 All six people stand still with their backs to the camera. The left half of the picture stays calm. The hawk emblem keeps the same shape.
 Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing.
 Sound: none.
+```
+
+
+## 音樂（SUNO 自訂模式）
+
+160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。
+
+### Style
+```
+Instrumental, no vocals, early-2000s Japanese fantasy RPG anime opening theme, heroic and adventurous, bright and hopeful with a touch of sadness, 160 BPM, steady tempo, 4/4, D minor rising to D major, lead violin and French horn carry one short memorable melody, driving live drums, melodic electric bass, clean electric rhythm guitar, sweeping string section, bold brass hits, piano arpeggios, tubular bells, clear hard section changes on the bar line, tight arrangement, live orchestra with rock band, warm polished studio mix
+```
+
+### Exclude
+```
+vocals, choir, singing, rap, spoken word, EDM, dubstep, trap, synthwave, chiptune, lo-fi, ambient, long intro, fade out, tempo change
+```
+
+### Lyrics（只放段落標記）
+```
+[Instrumental]
+
+[Intro: 4 bars, very quiet, dark low string drone, five slow single tubular bell notes, then a rising cymbal swell]
+
+[Theme A: 8 bars, sudden open sky, solo violin plays the main melody, soft piano arpeggios, light strings, drums build in the last 2 bars]
+
+[Main Theme: 16 bars, full band and orchestra, driving drums, French horns and violin play the main melody together, energetic, one strong accent on the first beat of every bar]
+
+[Dark Break: 8 bars, drums stop, menacing low brass and low strings, ticking pizzicato, one deep drum hit every bar]
+
+[Clash: 4 bars, everything explodes back, fast snare, staccato strings, brass hits]
+
+[Finale: 8 bars, main melody in D major, grand and hopeful, full orchestra]
+
+[Ending: one big final chord, long natural ring, solo French horn echoes the melody once]
+
+[End]
 ```
