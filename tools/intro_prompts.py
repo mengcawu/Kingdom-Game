@@ -23,10 +23,18 @@ VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the na
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
 S = [
-("01", "五尊魔神的石刻", "0–2.5", None,
-"""SHOT: an ancient round stone relief on a dark temple wall, seen very close and slightly from below, filling the whole frame, so big that its edges are cut off. Carved in the worn stone: FIVE strange giants in a ring around an empty circle, in a simple flat ancient style like an old mural: a tree giant with branch antlers, a giant with a crown of flames, a faceless knight in a closed helmet, a mountain-shaped giant, a giant made of waves. They are only shallow carvings, not alive, no muscles, no faces with expressions. Cracks and moss in the stone.
+("01", "五元素圖騰", "0–2.5", None,
+"""SHOT: a huge ancient round stone disc set into a dark temple wall, seen straight from the front, filling almost the whole frame, its outer edge slightly cut off at the top and bottom. FIVE large round emblems are carved into it, evenly spaced in a ring around an empty, smooth centre. Each emblem is a simple, bold, abstract SYMBOL made of a few thick curved or angular lines, like an ancient tribal totem sign:
+- top: WOOD, a tree whose branches and roots curl into spirals, thin green crystal inlay in the grooves
+- upper right: FIRE, three curling flame tongues in one swirl, orange-red crystal inlay
+- lower right: EARTH, three stacked angular mountain peaks over a square, amber crystal inlay
+- lower left: METAL, a sharp faceted diamond shape crossed by two straight blade lines, pale gold crystal inlay
+- upper left: WATER, one big wave rolling into a spiral with two ripple lines under it, blue crystal inlay
+Thin carved lines connect the five emblems into one circle. All five are the same size, clearly separated and easy to tell apart at a glance. The crystal inlays glow only very faintly.
+ONLY symbols: no creatures, no giants, no monsters, no animals, no human figures, no faces, no eyes, no masks. No star shape, no letters, no real religious signs.
+The stone is worn, with a few cracks and a little moss at the edge.
 In the lower right corner, small and dark, the back of one hand in a brown leather glove holds up a torch.
-LIGHT: only the warm torch light from the lower right; the left side of the relief disappears in blue-black shadow.""", None, "魔神改成石刻，只露一點神祕感，不再站成一排"),
+LIGHT: warm torch light from the lower right; the left side of the disc fades into blue-black shadow, but all five symbols can still be recognised.""", None, "只有圖騰，沒有魔神形象。五個圖騰依序亮起由遊戲端做"),
 ("02", "洛恩", "2.5–4.5", ["lorn"],
 """SHOT: early morning on the roof edge of an old stone watchtower. LORN sits on the edge, seen from the side and slightly from below, cropped from the waist up, placed in the RIGHT half of the frame. One knee is pulled up, his arm rests on it; his father's long steel sword in its brown scabbard leans against his shoulder. His head is lifted, he looks up into the sky toward the LEFT, calm and thoughtful, lips closed. Wind blows his short messy dark-brown hair and his bright-blue half cape toward the right.
 The LEFT half of the frame is open sky: pale gold near the horizon, light blue above, a few long clouds, one small hawk gliding far away.
