@@ -27,7 +27,7 @@ FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a ca
 
 ## 02｜洛恩｜2.5–4.5 秒
 
-附圖：① 洛恩的三視圖　存檔名：intro_02.png、intro_02.mp4　先做這張。畫風過關後，它就是後面每一張的畫風標準
+附圖：① 洛恩的三視圖　存檔名：intro_02.png、intro_02.mp4　已通過（2026-12-24），原圖在 art/intro_02.webp，後面每一張都附上它當畫風標準
 
 ### 圖片（16:9）
 ```
@@ -343,7 +343,7 @@ SHOT: the last frame of the opening and the background of the title menu. A wide
 - The LEFT half of the frame stays calm and simple: soft morning mist over a dark-blue valley and plain sky. No people and no bright details there, because the title and the menu will be placed on it later.
 - In the RIGHT half, on a grassy cliff edge, SIX people stand in a loose, relaxed group, all seen FROM BEHIND, looking at the far horizon. They are not large: their height is about half of the frame. Do not line them up; let them overlap and stand at different heights.
 THE SIX: LORN in front on the highest stone, blue half cape blowing, his sword on his shoulder; CHIP crouching at the edge in his olive hood; SERENE with very long silver-lavender hair, white robe and silver staff; GRAY, broad, grey armour, shield on his back; NEO in the long deep-maroon coat with his lance upright; NICOLE with the high blonde ponytail and yellow ribbon, bow in her hand. No face is visible.
-- Next to them one leaning wooden pole with a worn slate-grey banner streaming to the left, ONE simple silver-white emblem: a hawk with spread wings.
+- Next to them one leaning wooden pole with a worn slate-grey banner streaming to the left, ONE simple silver-white emblem: exactly the hawk shape from the shoulder plate in the SECOND IMAGE.
 - Far away in the centre a small walled city with towers in golden mist.
 LIGHT: the rising sun in the centre of the horizon, gold and pink sky fading into cool blue on the left, a bright edge of light around all six people.
 
