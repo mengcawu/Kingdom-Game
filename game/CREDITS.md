@@ -15,3 +15,8 @@
 
 - 雜兵小人物（bandit、archer、bowman、guard、knight、merc、heavy、mage、monk、friar）：以本專案自有角色為底，用 PixelLab 產生後再加工。
 - 音效與配樂（assets/audio）：本專案程式合成，無外部素材。
+
+## 片頭
+
+- 片頭與選單影片（`assets/video/`）：作者以自己的角色三視圖用 Google FLOW 生成，剪輯與符紋發光由 `tools/intro_edit.py` 製作。
+- 片頭音樂：作者以 SUNO 生成。上架前確認生成當時是付費方案（免費方案沒有商用權）。

@@ -50,7 +50,7 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360, "keep": 380, "siege": 400, "climb": 430, "ted": 450, "vow": 470, "duke": 490, "high": 520, "wind": 550, "fio": 570, "stone": 600, "ring": 620}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360, "keep": 380, "siege": 400, "climb": 430, "ted": 450, "vow": 470, "duke": 490, "high": 520, "wind": 550, "fio": 570, "stone": 600, "ring": 620, "film": 660}[part]
 	if part in ["day", "night", "fight2", "out2"]:
 		await _ch2(part)
 	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave", "knife"]:
@@ -70,6 +70,14 @@ func _run() -> void:
 			G.inp.emit({"k": "dir", "dir": Vector2i.DOWN, "mouse": false})
 			await ok()
 			await shot("chapters")
+	elif part == "film":  # 片頭整段播完接選單
+		var m = load("res://scenes/main.tscn").instantiate()
+		root.add_child(m)
+		var last := 0.0
+		for at in [1.5, 3.0, 5.0, 10.0, 16.0, 21.0, 25.2, 25.6, 26.5, 28.6, 28.9, 29.3, 31.0]:
+			await sec(at - last)
+			last = at
+			await shot("film")
 	elif part == "title":
 		G.clear_save()
 		await _title()
@@ -81,7 +89,9 @@ func _run() -> void:
 func _title() -> void:
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
-	await sec(1.0)
+	await sec(0.6)
+	await ok()  # 略過片頭
+	await sec(1.4)
 	await shot("title")
 	await ok()
 	await sec(1.6)

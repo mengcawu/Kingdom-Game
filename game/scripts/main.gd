@@ -17,8 +17,11 @@ func _ready() -> void:
 
 
 func loop() -> void:
+	var first := not G.turbo
 	while true:
 		var t := Title.new()
+		t.film = first  # 片頭只在開遊戲時放一次
+		first = false
 		t.has = CH.has(G.load_save().get("chapter", ""))
 		add_child(t)
 		var m: String = await t.pick()
@@ -58,10 +61,10 @@ func play(save: Dictionary) -> Dictionary:
 		next = {"chapter": ch.NEXT, "start": true, "party": team, "story": stage.story}
 		G.save(next)
 		await ending(ch, CH.has(ch.NEXT))
-	else:  # 回標題；「繼續遊戲」會從這一回合開頭再來
+	else:  # 回標題；「讀取進度」會從這一回合開頭再來
 		G.bgm("")
 		await stage.dlg.fade(1.0, 1.0)
-		await stage.dlg.card([ch.LOST, "", "選「繼續遊戲」，可以從這一回合重新來過"], null, 2.4)
+		await stage.dlg.card([ch.LOST, "", "選「讀取進度」，可以從這一回合重新來過"], null, 2.4)
 	stage.queue_free()
 	return next
 
