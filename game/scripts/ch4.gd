@@ -134,7 +134,7 @@ func setup(team := {}) -> void:
 		if u.items.is_empty():
 			u.items = ["potion"]
 	for e in [["bandit", 8, 15, 7, []], ["merc", 9, 15, 7, []], ["merc", 7, 16, 7, ["potion2"]], ["merc", 8, 17, 7, []], ["bandit", 14, 15, 7, ["potion"]],
-			["archer", 6, 16, 7, []], ["archer", 13, 15, 7, ["potion"]], ["mage", 8, 18, 7, ["potion2"]], ["friar", 7, 18, 7, []], ["lucian", 7, 19, 10, ["potion2"]]]:
+			["archer", 6, 16, 7, []], ["archer", 13, 15, 7, ["potion"]], ["mage", 8, 18, 7, ["potion2"]], ["friar", 7, 18, 7, []], ["lucian", 10, 16, 10, ["potion2"]]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.train(e[3])
 		u.items = e[4]
