@@ -5,6 +5,19 @@
 
 （已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）
 
+### 影片（4 秒，第一格放石盤圖），存檔名：intro_01.mp4
+```
+4-second shot. The camera is COMPLETELY FIXED: no zoom, no pan, no shake. The first frame is the given picture.
+ONLY FIRE AND LIGHT MOVE:
+0-1s: the torch flame in the lower right flickers and leans a little to the left; a few small sparks rise from it.
+1-3s: the warm torch light on the stone gently grows brighter and darker with the flame; the shadows inside the carved grooves shift very slightly; thin dust drifts through the light.
+3-4s: the flame calms down and burns steadily.
+The hand holds the torch still; only a tiny natural movement of the wrist.
+The stone disc and all five carved signs are SOLID STONE and stay exactly as in the first frame: same shapes, same lines, same places. The signs do NOT glow, do NOT light up, do NOT get any colour, do NOT move, do NOT turn or change into other signs. The disc does not turn, does not open, does not break; no new cracks.
+Sound: soft crackling of the torch, a deep quiet cave echo.
+Hand-drawn 2D cel anime, limited animation: crisp drawings, flat colours, exactly the same lines and colours as the first frame. No people, no creatures, no cuts, no text, no 3D look, no realistic video, no morphing, no music.
+```
+
 
 ## 02｜洛恩｜3.5–5.5 秒
 

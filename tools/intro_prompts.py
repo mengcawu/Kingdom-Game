@@ -19,6 +19,15 @@ ORD = ["FIRST", "SECOND", "THIRD"]
 WHO = {"lorn": ("洛恩", "LORN"), "neo": ("尼奧", "NEO"), "nicole": ("妮可", "NICOLE"), "chip": ("奇普", "CHIP"), "serene": ("瑟琳", "SERENE"), "gray": ("葛雷", "GRAY"), "duke": ("公爵", "THE DUKE"), "masked": ("黑衣人", "THE MASKED MAN"), "lucian": ("盧西安", "LUCIAN")}
 RULE = "Take ONLY the face, hair, clothes, weapon and colours from the design sheet and copy them exactly. Draw the person ONCE, in the pose and camera angle of the SHOT below. Do not copy the sheet's layout, its straight standing pose, its plain background or its drawing style: redraw in the flat cel style described below, with simpler shading and fewer lines."
 MATCH = "{n} IMAGE = a finished frame of this same anime. Match its lines, its flat two-tone shading and its colours exactly. Do not copy its person, pose or place."
+DISC = """4-second shot. The camera is COMPLETELY FIXED: no zoom, no pan, no shake. The first frame is the given picture.
+ONLY FIRE AND LIGHT MOVE:
+0-1s: the torch flame in the lower right flickers and leans a little to the left; a few small sparks rise from it.
+1-3s: the warm torch light on the stone gently grows brighter and darker with the flame; the shadows inside the carved grooves shift very slightly; thin dust drifts through the light.
+3-4s: the flame calms down and burns steadily.
+The hand holds the torch still; only a tiny natural movement of the wrist.
+The stone disc and all five carved signs are SOLID STONE and stay exactly as in the first frame: same shapes, same lines, same places. The signs do NOT glow, do NOT light up, do NOT get any colour, do NOT move, do NOT turn or change into other signs. The disc does not turn, does not open, does not break; no new cracks.
+Sound: soft crackling of the torch, a deep quiet cave echo.
+Hand-drawn 2D cel anime, limited animation: crisp drawings, flat colours, exactly the same lines and colours as the first frame. No people, no creatures, no cuts, no text, no 3D look, no realistic video, no morphing, no music."""
 VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing."
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
@@ -131,9 +140,9 @@ for n, t, sec, ref, st, vd, note in S:
     st = "\n".join(head) + "\n\n" + st + "\n\n" + STYLE
     att = "、".join("①②③"[i] + " " + x for i, x in enumerate(att))
     if n == "01":
-        md += [f"\n## {n}｜{t}｜{sec} 秒\n", S[0][4] + "\n"]
+        md += [f"\n## {n}｜{t}｜{sec} 秒\n", S[0][4] + "\n", "### 影片（4 秒，第一格放石盤圖），存檔名：intro_01.mp4\n```\n" + DISC + "\n```\n"]
         im = Image.open(O + "art/intro_01.webp"); im.thumbnail((960, 540)); bb = io.BytesIO(); im.convert("RGB").save(bb, "JPEG", quality=86)
-        cards.append((n, f"<section><h2>{n}　{t}</h2><p class=s>{sec} 秒　已完成，不用再產圖</p><figure><img alt='五符紋石盤' src='data:image/jpeg;base64,{base64.b64encode(bb.getvalue()).decode()}'><figcaption>intro_01，做第 10 鏡時要附上。長按或按右鍵存圖。</figcaption></figure></section>")); continue
+        cards.append((n, f"<section><h2>{n}　{t}</h2><p class=s>{sec} 秒　圖已完成。存檔名：intro_01.mp4</p><figure><img alt='五符紋石盤' src='data:image/jpeg;base64,{base64.b64encode(bb.getvalue()).decode()}'><figcaption>intro_01，做第 10 鏡時要附上。長按或按右鍵存圖。</figcaption></figure>{box('影片（4 秒，第一格放石盤圖）', DISC)}<p class=s>符紋亮起由遊戲端疊上，影片裡不要發光。</p></section>")); continue
     save = f"intro_{n}.png" + (f"、intro_{n}.mp4" if vd else "")
     md += [f"\n## {n}｜{t}｜{sec} 秒\n", f"附圖：{att}　存檔名：{save}　{note}\n", "### 圖片（16:9）\n```\n" + st + "\n```\n"]
     b = box("圖片（16:9）", st)
@@ -145,8 +154,8 @@ for n, t, sec, ref, st, vd, note in S:
     cards.append((n, f"<section{' class=first' if n == '02' else ''}><h2>{n}　{t}</h2><p class=s>{sec} 秒　存檔名：{save}</p>{f'<p>{note}。</p>' if note else ''}<p>附圖：{att}</p>{fig}{b}</section>"))
 cards.sort(key=lambda c: (c[0] != "02", c[0]))
 open(O + "PROMPTS.md", "w").write("\n".join(md))
-open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 20-second game opening animation in twelve anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
+open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 20-second game opening animation in eleven anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
 <style>:root{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}}:root[data-theme=light]{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}:root[data-theme=dark]{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC",sans-serif}main{max-width:860px;margin:auto;padding:28px 16px 60px}h1{font-size:1.6rem;margin:0 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:0}ol{padding-left:1.3em}.s,figcaption{color:var(--mut);font-size:.88rem;margin:4px 0 12px}section.first{border:2px solid var(--ac)}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}figure{margin:0}img{width:100%;display:block;border-radius:4px}.p{margin-top:14px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 16px;border-radius:6px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;flex:none}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}</style>
-<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>12 張圖裡只有 5 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
+<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>11 張圖裡有 6 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>""")
