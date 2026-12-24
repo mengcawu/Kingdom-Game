@@ -385,3 +385,14 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - 立繪：說話的人在畫面右側時改放左邊，不擋住本人。
 
 電腦代打（只守崗位、不拿寶箱）勝率約九成，見 `tests/balance.gd -- 12 ch4`。
+
+## 法術特效重做（2026-12-24）
+
+- `game/scripts/vfx.gd`：全部畫在「疊加發光」圖層（人物前、後各一層）。貼圖是 CC0，由 `tools/vfx_assets.py` 轉檔，來源見 `docs/CREDITS.md`。
+- `battle.gd` 多了時間軸：`_ev(起點, 長度, 畫法, 是否在人物後面)` 逐格重畫；`_tone(起點, 長度, 壓暗, 震動)`。
+- 法術：公爵＝雷擊（聚電 → 閃電貫穿 → 三道天雷 → 殘電）、法師＝紫焰、僧侶＝聖光柱、瑟琳＝五支光槍；瑟琳治療＝綠色光柱加上升光圈。誰用哪一種看 `SPELL`。
+- 逐格截圖：`tests/spells.gd -- <資料夾> <duke|mage|friar|serene|heal> [毫秒]`。
+
+## 開場動畫與選單畫面（2026-12-24，等美術）
+
+6 鏡共 20 秒，提示詞與參考圖在 `docs/handoff/intro/`（`tools/intro_prompts.py` 產生）。第 6 鏡的圖同時當選單背景。預計做法：第 6 鏡影片從選單圖往前推，遊戲裡倒著播，結尾就會停在選單圖上。四國旗幟圖案是新設計，尚待確認。

@@ -7,6 +7,9 @@ const AMBER := Color8(244, 176, 56)
 const ALLY_POS := Vector2(478, 345)
 const ENEMY_POS := Vector2(142, 292)
 
+const Vfx := preload("res://scripts/vfx.gd")
+const SPELL := {"mage": "flame", "friar": "holy", "serene": "lance"}  # 誰用哪一種攻擊法術
+
 static var info: Dictionary = {}
 
 var shots: Array = []  # {ms, st:{key:{f,o,red}}, fx, dark, only, bg, hp:{key:hp}, snd}
@@ -18,6 +21,11 @@ var sh := {}
 var spr := {}
 var fx := Node2D.new()
 var pan := Node2D.new()
+var glow_b := Node2D.new()  # 疊加發光：人物後面
+var glow_f := Node2D.new()  # 疊加發光：人物前面
+var shade := Node2D.new()  # 施法時壓暗場景
+var evs: Array = []  # {t0, ms, f, back} 法術光影，照時間軸逐格重畫
+var tone: Array = []  # {t0, ms, dark, shake}
 var mirror := false  # 治療：兩個人都是我方，輪流站在同一個位置
 var top := Node2D.new()
 var cur := {}
@@ -33,6 +41,12 @@ func _ready() -> void:
 	scale = Vector2(0.8, 0.8)  # 內部座標 640×360 → 畫面 512×288
 	if info.is_empty():
 		info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/battle/battle.json"))
+	var base := ColorRect.new()  # 震動時邊緣露出來的底
+	base.color = Color.BLACK
+	base.position = Vector2(-20, -20)
+	base.size = Vector2(680, 400)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(base)
 	back.centered = false
 	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(back)
@@ -44,7 +58,15 @@ func _ready() -> void:
 		sh[k].scale = Vector2(0.5, 0.5)
 		sh[k].texture = G.tex("ui/shadow_%s" % ["ally", "enemy"][k])
 		add_child(sh[k])
-	add_child(pan)
+	add_child(shade)
+	shade.draw.connect(_draw_shade)
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	for g in [glow_b, glow_f]:
+		g.material = add
+		g.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		g.draw.connect(_draw_glow.bind(g))
+	add_child(glow_b)
 	pan.scale = Vector2(1.25, 1.25)
 	pan.draw.connect(_draw_panels)
 	for k in [1, 0]:
@@ -55,6 +77,8 @@ func _ready() -> void:
 		spr[k].material = ShaderMaterial.new()
 		spr[k].material.shader = code
 		add_child(spr[k])
+	add_child(glow_f)
+	add_child(pan)
 	add_child(fx)
 	fx.draw.connect(func(): if cur.get("fx"): cur.fx.call(fx))
 	add_child(top)
@@ -73,6 +97,50 @@ func _process(delta: float) -> void:
 			done.emit()
 			return
 		_show(shots[_i])
+	if evs or tone:
+		var k := 0.0
+		for e in tone:
+			if _now() >= e.t0 and _now() < e.t0 + e.ms:
+				k = maxf(k, e.shake)
+		offset = Vector2(randf_range(-k, k), randf_range(-k, k)).round()
+		shade.queue_redraw()
+		glow_b.queue_redraw()
+		glow_f.queue_redraw()
+
+
+func _now() -> float:
+	return shots[_i].at + _t
+
+
+## 從時間軸上的 t0 起，畫 ms 毫秒的光影
+func _ev(t0: float, ms: float, f: Callable, behind := false) -> void:
+	evs.append({"t0": t0, "ms": ms, "f": f, "back": behind})
+
+
+func _tone(t0: float, ms: float, dark: float, shake := 0.0) -> void:
+	tone.append({"t0": t0, "ms": ms, "dark": dark, "shake": shake})
+
+
+func _draw_glow(c: Node2D) -> void:
+	if not _on:
+		return
+	for e in evs:
+		var t: float = _now() - e.t0
+		if e.back == (c == glow_b) and t >= 0 and t < e.ms:
+			e.f.call(c, t, t / e.ms)
+
+
+func _draw_shade() -> void:
+	if not _on:
+		return
+	var k := 0.0
+	for e in tone:
+		var t: float = _now() - e.t0
+		if t >= 0 and t < e.ms:
+			k = maxf(k, e.dark * minf(1, minf(t, e.ms - t) / 140.0))
+	if k > 0:
+		shade.draw_rect(Rect2(-20, -20, 680, 400), Color(0.02, 0.01, 0.05, k))
+
 
 
 func _show(s: Dictionary) -> void:
@@ -131,6 +199,8 @@ func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
 		return
 	bg = bgname
 	shots = []
+	evs = []
+	tone = []
 	hp = hp0.duplicate()
 	mirror = false
 	for k in [0, 1]:
@@ -158,26 +228,35 @@ func play_heal(u, t, v: int, bgname: String) -> void:
 		return
 	bg = bgname
 	shots = []
+	evs = []
+	tone = []
 	mirror = true
 	hp = {0: u.hp, 1: t.hp}
 	_load(0, u, ALLY_POS)
 	_load(1, t, ALLY_POS)
 	var j: Dictionary = who[0].j
-	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var col := _cols(j)
 	var p := _pt(0, j.a)
 	_shot({}, 70, {"dark": 0.65, "only": 0})
 	_shot({}, 60, {"dark": 0.3, "only": 0})
 	for i in j.pre.size():
-		_shot({0: {"f": int(j.pre[i][0])}}, j.pre[i][1], {"only": 0, "fx": func(c): orb(c, p, 9.0, col)} if i >= 2 else {"only": 0})
+		if i == 2:
+			_ev(_end(), j.pre[2][1] + j.pre[3][1] + 60, func(c, ms, n): Vfx.charge(c, p, 9, ms, n, col))
+		_shot({0: {"f": int(j.pre[i][0])}}, j.pre[i][1], {"only": 0})
 	_shot({0: {"f": j.hit}}, 160, {"only": 0, "snd": "magic"})
-	_shot({0: {"f": j.hold}}, 180, {"only": 0})
+	_shot({0: {"f": j.hold}}, 160, {"only": 0})
 	var at := Vector2(478, 336)
-	for w in [8, 22, 30]:
-		_shot({}, 60, {"only": 1, "fx": func(c): beam(c, at, w, col)})
+	var g := [Color8(255, 255, 255), Color8(190, 255, 214), Color8(64, 190, 140)]
+	var t0 := _end()
+	_tone(t0, 1300, 0.35)
+	_ev(t0, 1250, func(c, ms, n): Vfx.circle(c, at, 92, ms, n, g, 1), true)
+	_ev(t0 + 140, 760, func(c, ms, n): Vfx.pillar(c, at, 34, ms, n, g, false), true)
+	_ev(t0 + 140, 760, func(c, ms, n): Vfx.pillar(c, at, 34, ms, n, g, true))
+	_ev(t0 + 200, 1050, func(c, ms, n): Vfx.bless(c, at, ms, n, g, false), true)
+	_ev(t0 + 200, 1050, func(c, ms, n): Vfx.bless(c, at, ms, n, g, true))
+	_shot({}, 420, {"only": 1})
 	hp = {0: u.hp, 1: t.hp + v}
-	_shot({}, 110, {"only": 1, "snd": "heal", "fx": func(c): beam(c, at, 26, col)})
-	_shot({}, 70, {"only": 1, "fx": func(c): beam(c, at, 12, col)})
-	_shot({}, 520, {"only": 1, "fx": func(c): G.text(c, Vector2(448, 92), "+%d" % v, 32, G.GREEN)})
+	_shot({}, 880, {"only": 1, "snd": "heal", "fx": func(c): G.text(c, Vector2(448, 92), "+%d" % v, 32, G.GREEN)})
 	_shot({}, 60, {"dark": 0.3, "only": 1})
 	_shot({}, 70, {"dark": 0.65, "only": 1})
 	await _run()
@@ -188,7 +267,7 @@ func _load(k: int, u, at: Vector2) -> void:
 	var fr: Array = []
 	while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.id, fr.size()]):
 		fr.append(G.tex("battle/%s/%d" % [u.id, fr.size()]))
-	who[k] = {"name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
+	who[k] = {"id": u.id, "name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
 
 
 func _run() -> void:
@@ -199,12 +278,22 @@ func _run() -> void:
 	_on = true
 	await done
 	visible = false
+	offset = Vector2.ZERO
 
 
 func _shot(st: Dictionary, ms: float, ex := {}) -> void:
 	var s := {"st": st, "ms": ms, "hp": hp.duplicate()}
 	s.merge(ex)
+	s.at = _end()
 	shots.append(s)
+
+
+func _end() -> float:
+	return shots[-1].at + shots[-1].ms if shots else 0.0
+
+
+func _cols(j: Dictionary) -> Array:
+	return j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
 
 
 func _pt(k: int, p) -> Vector2:
@@ -283,42 +372,89 @@ func _melee(b: Dictionary) -> void:
 		_shot({a: {"f": 0, "o": o * 0.25 + Vector2(0, -8)}}, 45)
 
 
-## 法術：手上聚光，光柱落在對手腳邊
+## 法術：手上聚光 → 對手腳下張開法陣 → 落下。三種：flame 紫焰、holy 聖光柱、lance 光槍
 func _magic(b: Dictionary, j: Dictionary, a: int) -> void:
-	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var col := _cols(j)
 	var p := _pt(a, j.a)
-	var sg := -1.0 if a == 0 else 1.0
-	for i in j.pre.size():
-		var ms: float = j.pre[i][1]
-		var r := 9.0 if ms > 200 else 6.0
-		_shot({a: {"f": int(j.pre[i][0])}}, ms, {"fx": func(c): orb(c, p, r, col)} if i >= 2 else {})
 	var at := Vector2(478, 336) if a == 1 else Vector2(142, 286)
-	_shot({a: {"f": j.hit}}, 60, {"fx": func(c): beam(c, at, 8, col), "snd": "magic"})
-	_shot({a: {"f": j.hit}}, 60, {"fx": func(c): beam(c, at, 26, col)})
-	var k := at + Vector2(44, 16) * sg if b.hit else at
-	_hit(b, j.hit, j.hold, Vector2.ZERO, func(c): beam(c, k, 24, col), func(c): beam(c, k, 16, col))
+	var body := at - Vector2(0, 98)
+	_tone(_end() + 160, 1750, 0.5)
+	for i in j.pre.size():
+		if i == 2:
+			_ev(_end(), j.pre[2][1] + j.pre[3][1] + 90, func(c, ms, n): Vfx.charge(c, p, 10, ms, n, col))
+		_shot({a: {"f": int(j.pre[i][0])}}, j.pre[i][1])
+	var t0 := _end()
+	_ev(t0, 200, func(c, _ms, n): Vfx.burst(c, p, 30, 1, n, col))
+	_ev(t0, 1150, func(c, ms, n): Vfx.circle(c, at, 96, ms, n, col, SPELL.values().find(SPELL[who[a].id])), true)
+	_shot({a: {"f": j.hit}}, 280, {"snd": "magic"})
+	var t1 := _end()
+	match SPELL[who[a].id]:
+		"flame":
+			_ev(t1, 720, func(c, ms, n): Vfx.flame(c, at, 78, ms, n, col, false), true)
+			_ev(t1, 720, func(c, ms, n): Vfx.flame(c, at, 78, ms, n, col, true))
+			_shot({a: {"f": j.hit}}, 150, {"snd": "fire"})
+		"holy":
+			for i in 3:  # 三道細光先落，再收成一道
+				var q := at + Vector2([-62, 58, 0][i], [6, -6, 4][i])
+				_ev(t1 + i * 70, 260, func(c, ms, n): Vfx.pillar(c, q, 9, ms, n, col, true))
+			_shot({a: {"f": j.hit}}, 220, {"snd": "holy"})
+			_ev(_end() - 40, 640, func(c, ms, n): Vfx.pillar(c, at, 48, ms, n, col, false), true)
+			_ev(_end() - 40, 640, func(c, ms, n): Vfx.pillar(c, at, 48, ms, n, col, true))
+		"lance":
+			for i in 5:
+				var q := at + Vector2([-58, 50, -20, 72, 4][i], [4, 10, -10, -6, 6][i])
+				_ev(t1 + i * 70, 420, func(c, _ms, n): Vfx.lance(c, q, n, col))
+			_shot({a: {"f": j.hit}}, 380, {"snd": "holy"})
+			_ev(_end() - 30, 460, func(c, ms, n): Vfx.pillar(c, at, 40, ms, n, col, false), true)
+			_ev(_end() - 30, 460, func(c, ms, n): Vfx.pillar(c, at, 40, ms, n, col, true))
+	var t2 := _end()
+	_ev(t2, 380, func(c, _ms, n): Vfx.ring(c, at, 170, n, col), true)
+	if b.hit:
+		_ev(t2, 260, func(c, _ms, n): Vfx.burst(c, body, 62, 3, n, col))
+		_tone(t2, 170, 0, 3)
+	_hit(b, j.hit, j.hold, Vector2.ZERO, null, null, -1, 480)
 
 
-## 閃電：掌心聚電、越來越亮，推掌瞬間劈向對手
+## 雷擊：掌心聚電 → 推掌，一道粗閃電貫穿對手 → 天雷連落三道 → 身上殘電
 func _bolt(b: Dictionary, j: Dictionary, a: int) -> void:
-	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var col := _cols(j)
 	var p := _pt(a, j.a)
 	var q := _pt(a, j.b)
-	var sg := -1.0 if a == 0 else 1.0
-	var goal := Vector2(470, 235) if a == 1 else Vector2(150, 194)
+	var at := Vector2(478, 336) if a == 1 else Vector2(142, 286)
+	var goal := Vector2(474, 232) if a == 1 else Vector2(146, 190)
+	_tone(_end(), 2950, 0.62)
 	for i in j.pre.size() - 1:
 		_shot({a: {"f": int(j.pre[i][0])}}, j.pre[i][1])
-	var n := int(j.pre[-1][1] / 60)
-	for i in n:
-		var r := 4.0 + 9.0 * i / n
-		_shot({a: {"f": int(j.pre[-1][0])}}, 60, {"fx": func(c): spark(c, p, r, i, col)})
-	shots[-n].snd = "magic"
-	_shot({a: {"f": j.hit}}, 50, {"fx": func(c): spark(c, q, 15, 31, col)})
-	_shot({a: {"f": j.hit}}, 50, {"fx": func(c): bolt(c, q, q.lerp(goal, 0.6), 1, col), "snd": "bolt"})
-	for i in 3:  # 電弧跳動
-		_shot({a: {"f": j.hit}}, 45, {"fx": func(c): bolt(c, q, goal, 5 + i, col)})
-	var k := goal + Vector2(44, 16) * sg if b.hit else goal + Vector2(60, 50) * sg
-	_hit(b, j.hit, j.hold, Vector2.ZERO, func(c): bolt(c, q, k, 3, col), func(c): bolt(c, q, k, 4, col))
+	var t0 := _end()
+	_ev(t0, 780, func(c, ms, n): Vfx.charge(c, p, 15, ms, n, col, true))
+	_ev(t0 + 200, 2300, func(c, ms, n): Vfx.circle(c, at, 104, ms, n, col, 2), true)
+	_shot({a: {"f": int(j.pre[-1][0])}}, 780, {"snd": "charge"})
+	var t1 := _end()
+	_ev(t1, 60, func(c, _ms, _n): c.draw_rect(Rect2(-20, -20, 680, 400), Color(0.62, 0.45, 1, 0.5)))
+	_ev(t1, 640, func(c, ms, n): Vfx.charge(c, q, 9, ms, 1 - n * 0.8, col, true))
+	_ev(t1, 300, func(c, _ms, n): Vfx.burst(c, q, 46, 5, n, col))
+	var reach := func(c, ms, n):  # 前 45 毫秒伸過去，之後每 45 毫秒換一條路徑、明暗跳動
+		var f := int(ms / 45)
+		var k: float = 1.0 if n < 0.6 else (1 - n) / 0.4
+		Vfx.bolt(c, q, q.lerp(goal, 0.55) if f == 0 else goal, 60 + f, 11.0 if f % 3 else 14.0, k * [1.0, 0.75, 1.0, 0.6][f % 4], col, 7)
+		if f > 0:
+			Vfx.burst(c, goal, 52, f, 0.15 + 0.5 * n, col)
+	_ev(t1, 560, reach)
+	_tone(t1, 520, 0, 2)
+	_shot({a: {"f": j.hit}}, 420, {"snd": "bolt"})
+	for i in 3:
+		var g := at + Vector2([-46, 52, 0][i], [2, -4, 4][i])
+		var t := t1 + 340 + i * 130.0
+		_ev(t, 260 if i < 2 else 420, func(c, ms, n): Vfx.sky(c, g, 20 + i, ms, n, 9.0 if i < 2 else 17.0, col))
+		_ev(t, 45, func(c, _ms, _n): c.draw_rect(Rect2(-20, -20, 680, 400), Color(0.55, 0.42, 1, 0.22 if i < 2 else 0.5)))
+	_shot({a: {"f": j.hit}}, 180, {"snd": "bolt"})
+	var t2 := _end()
+	_ev(t2, 460, func(c, _ms, n): Vfx.ring(c, at, 230, n, col), true)
+	_tone(t2, 260, 0, 5)
+	if b.hit:
+		_ev(t2, 340, func(c, _ms, n): Vfx.burst(c, goal, 96, 7, n, col))
+		_ev(t2 + 60, 820, func(c, ms, n): Vfx.residue(c, goal, ms, n, col))
+	_hit(b, j.hit, j.hold, Vector2.ZERO, null, null, -1, 620)
 
 
 func _bow(b: Dictionary) -> void:
@@ -413,59 +549,3 @@ static func arrow(c: CanvasItem, p: Vector2, ang: float, l := 44.0) -> void:
 	tri(c, p + u * 4, p - u * 7 + v * 4, p - u * 7 - v * 4, Color8(222, 224, 232))
 	for h in [-3, 3]:
 		c.draw_line(p - u * (l - 10), p - u * (l + 3) + v * h, Color8(236, 230, 214), 2)
-
-
-static func orb(c: CanvasItem, p: Vector2, r: float, col: Array) -> void:
-	c.draw_circle(p, r + 3, Color(col[2], 0.45))
-	for q in [[1.0, 2], [0.8, 1], [0.5, 0]]:
-		c.draw_circle(p, r * q[0], col[q[1]])
-
-
-## 鋸齒電弧：先畫外層再畫亮芯，全部不透明
-static func zig(c: CanvasItem, a: Vector2, b: Vector2, sd: int, w: float, amp: float, col: Array) -> PackedVector2Array:
-	var rn := RandomNumberGenerator.new()
-	rn.seed = sd * 7919 + 13
-	var n := maxi(3, int(a.distance_to(b) / 22))
-	var v := (b - a).orthogonal().normalized()
-	var pts := PackedVector2Array([a])
-	for i in range(1, n):
-		pts.append(a.lerp(b, (i + rn.randf_range(-0.25, 0.25)) / n) + v * rn.randf_range(-amp, amp))
-	pts.append(b)
-	for q in [[w, 2], [w * 0.55, 1], [w * 0.25, 0]]:
-		for i in n:
-			c.draw_line(pts[i], pts[i + 1], col[q[1]], maxf(1.0, q[0]))
-			c.draw_circle(pts[i + 1], maxf(0.5, q[0] / 2), col[q[1]])
-	return pts
-
-
-static func bolt(c: CanvasItem, a: Vector2, b: Vector2, sd: int, col: Array) -> void:
-	var d := (b - a).normalized()
-	for i in 3:  # 分岔的細電弧
-		var s := a.lerp(b, 0.25 + i * 0.22)
-		zig(c, s, s + d.rotated((0.7 if (i + sd) % 2 else -0.7)) * (62 - i * 8), sd * 5 + i, 4, 7, col)
-	zig(c, a, b, sd, 13, 13, col)
-	spark(c, a, 10, sd, col)
-	spark(c, b, 14, sd + 9, col)
-
-
-## 電球：亮芯加上往外竄的短電弧
-static func spark(c: CanvasItem, p: Vector2, r: float, sd: int, col: Array) -> void:
-	for i in 6:
-		var d := Vector2.from_angle(sd * 1.7 + i * TAU / 6 + sin(sd * 3.1 + i * 5.0) * 0.5)
-		zig(c, p + d * r * 0.5, p + d * r * (1.9 + 0.7 * sin(sd * 2.3 + i * 2.0)), sd * 11 + i, 3, 3, col)
-	for q in [[1.0, 2], [0.78, 1], [0.5, 0]]:
-		c.draw_circle(p, r * q[0], col[q[1]])
-
-
-## 光柱：三層分階色塊，底部收成橢圓
-static func beam(c: CanvasItem, at: Vector2, w: float, col: Array) -> void:
-	for q in [[1.0, Color(col[2], 0.55)], [0.84, col[2]], [0.70, col[1]], [0.40, col[0]]]:
-		var x: float = w * q[0]
-		c.draw_rect(Rect2(at.x - x, 54, x * 2, at.y - 68), q[1])
-		var pts := PackedVector2Array()
-		pts.append(Vector2(at.x - x, at.y - 14))
-		for i in 17:
-			var t := PI - PI * i / 16.0
-			pts.append(at + Vector2(cos(t) * x * 1.5, sin(t) * 9))
-		pts.append(Vector2(at.x + x, at.y - 14))
-		c.draw_colored_polygon(pts, q[1])
