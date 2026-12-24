@@ -66,6 +66,31 @@ MUS_LY_B = """[Instrumental]
 [Ending: one huge final chord, long ring in the hall, solo flute repeats the first notes of the melody]
 
 [End]"""
+LOGO_KEY = "BACKGROUND: one completely flat, even, pure green colour (#00FF00), no gradient, no shadow on it, no green light or green reflection on the metal."
+LOGO_A = """FIRST IMAGE = LORN, the hero of this game. Copy only two things from it: his long steel sword (round steel pommel, brown leather grip, plain steel crossguard) and the golden spread-wing hawk emblem on his shoulder plate.
+
+Design an original heraldic EMBLEM for a fantasy strategy game logo. Straight front view, perfectly symmetrical, centred, the whole emblem visible with free space on all sides.
+THREE PARTS, from back to front:
+1. SWORD: the sword from the first image stands exactly VERTICAL behind the shield, the point DOWN. The pommel, the grip and the crossguard rise above the shield, the tip comes out below it.
+2. SHIELD: one tall knight's kite shield with a smooth ROUNDED top and a long pointed bottom. Deep midnight-blue painted steel, a thick worn iron rim with a few round rivets, some old scratches and dents.
+3. HAWK: one big ash-grey steel hawk in high relief in front of the shield, the same shape idea as the hawk emblem in the first image: body upright, head turned to the LEFT with a sharp hooked beak, both wings spread wide and pointing UP. The wings are much wider than the shield and reach far out on both sides, with long, clear, blade-like feathers. Small gold edges on the feathers, one small amber eye. The claws hold the upper edge of a plain steel band.
+The lower half of the shield stays calm and empty, because the title letters will be placed over it later.
+
+STYLE: painted metal emblem in the style of an early-2000s Japanese fantasy anime: clean dark outlines, clear big shapes, hard-edged light and shadow, a few bright highlights on the steel. Strong light from above left. It must still be readable when it is very small.
+COLOURS: only ash-grey steel, midnight blue, dark iron and a little old gold.
+This is an ORIGINAL design: no triangles, no red bird, no purple or winged sword hilt, no crown, no lion, no dragon, no cross, no copy of any existing game logo.
+No text, no letters, no numbers, no ribbon with writing, no second sword, no person.
+""" + LOGO_KEY + "\nFRAME: 16:9, one single emblem, nothing else."
+LOGO_B = """FIRST IMAGE = the exact lettering of the title, five Chinese characters in two lines: 灰鷹 (large, upper line) and 騎士團 (smaller, lower line).
+Keep every character EXACTLY as in the first image: every stroke, every gap, the size, the slant and the position. Do not add, remove, join or move any stroke. Do not write any other character.
+
+Only change the SURFACE and the EDGES of the letters:
+- The letters are cut from thick, old, hand-hammered GOLD plate: warm gold leaf with fine wrinkles, soft darker spots and a few bright shining places.
+- Along the outer edges a few small nicks and cuts, as if from sword blows. Only small ones; no stroke is broken through.
+- A narrow bevelled edge, bright at the top left, dark at the bottom right, and one thin dark-brown outline around each letter.
+- The long stroke at the lower left of 灰 and the long stroke at the lower left of 鷹 end in a sharp point like a blade.
+No emblem, no sword, no shield, no bird, no other decoration, no extra text, no English letters, no trademark sign.
+""" + LOGO_KEY + "\nFRAME: 16:9, the same layout as the first image."
 VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing."
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
@@ -222,6 +247,8 @@ for n, t, sec, ref, st, vd, note in S:
     fig = f"<figure><img alt='參考圖' src='data:image/jpeg;base64,{b64('ref_backs.png')}'><figcaption>ref_backs.png，長按或按右鍵存圖</figcaption></figure>" if ref == "backs" else ""
     cards.append((n, f"<section{' class=first' if n == '02' else ''}><h2>{n}　{t}</h2><p class=s>{sec} 秒　存檔名：{save}</p>{f'<p>{note}。</p>' if note else ''}<p>附圖：{att}</p>{fig}{b}</section>"))
 cards.sort(key=lambda c: (c[0] != "02", c[0]))
+md += ["\n## 標題 LOGO：灰鷹騎士團\n", "### A 徽章：附圖 ① 第 02 鏡（洛恩），存檔名 logo_emblem.png\n```\n" + LOGO_A + "\n```\n", "### B 字：附圖 ① logo_letters.png，存檔名 logo_text.png\n```\n" + LOGO_B + "\n```\n"]
+cards.append(("98", f"<section><h2>標題 LOGO：灰鷹騎士團</h2><p>分兩張做，由遊戲端疊起來。A 附第 02 鏡（洛恩）；B 附下面這張字形底稿。</p>{box('A 徽章（16:9，存檔名 logo_emblem.png）', LOGO_A)}<figure><img alt='標題字形底稿' src='data:image/png;base64,{base64.b64encode(open(O + 'logo_letters.png', 'rb').read()).decode()}'><figcaption>logo_letters.png，長按或按右鍵存圖。</figcaption></figure>{box('B 字（16:9，存檔名 logo_text.png）', LOGO_B)}</section>"))
 md += ["\n## 音樂（SUNO 自訂模式）\n", "160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。\n", "### Style\n```\n" + MUS_STYLE + "\n```\n", "### Exclude\n```\n" + MUS_EX + "\n```\n", "### Lyrics（只放段落標記）\n```\n" + MUS_LY + "\n```\n", "## 音樂 B 版：交響進行曲\n", "### Style\n```\n" + MUS_STYLE_B + "\n```\n", "### Exclude\n```\n" + MUS_EX_B + "\n```\n", "### Lyrics\n```\n" + MUS_LY_B + "\n```\n"]
 cards.append(("99", f"<section><h2>音樂（SUNO）</h2><p class=s>自訂模式。160 BPM 時一小節 1.5 秒，每一鏡都切在小節線上。</p>{box('Style', MUS_STYLE)}{box('Exclude Styles', MUS_EX)}{box('Lyrics（只放段落標記）', MUS_LY)}</section>")); cards.append(("99b", f"<section><h2>音樂 B 版（SUNO）</h2><p class=s>交響進行曲，不用電吉他和爵士鼓。一樣 160 BPM。</p>{box('Style', MUS_STYLE_B)}{box('Exclude Styles', MUS_EX_B)}{box('Lyrics（只放段落標記）', MUS_LY_B)}</section>"))
 open(O + "PROMPTS.md", "w").write("\n".join(md))
