@@ -53,3 +53,18 @@ kqqqrrreek..........
 kqrreeok............
 .keek...............
 ..kk................""")
+
+# 灰鷹之劍：斜放的長劍，銀刃、金色鷹翼護手、灰藍握柄
+from PIL import ImageDraw
+im = Image.new("RGBA", (44, 44)); d = ImageDraw.Draw(im); L = lambda a, b, c, w=1: d.line((*a, *b), fill=C[c], width=w)
+L((12, 31), (40, 3), "k", 7); L((13, 30), (39, 4), "t", 5); L((13, 29), (38, 4), "s", 3); L((14, 28), (39, 3), "m", 1); L((4, 39), (12, 31), "k", 5); L((5, 38), (12, 31), "c", 3)
+d.line((5, 22, 11, 27, 16, 32, 21, 38), fill=C["k"], width=6); d.line((5, 22, 11, 27, 16, 32, 21, 38), fill=C["g"], width=3); d.line((7, 25, 12, 30, 18, 36), fill=C["h"], width=1)
+d.ellipse((1, 37, 7, 43), fill=C["k"]); d.ellipse((2, 38, 6, 42), fill=C["g"]); d.ellipse((11, 28, 15, 32), fill=(74, 122, 178, 255))
+im.resize((88, 88), 0).save(U + "sword_big.png")
+# 雲梯：靠在城牆上，高 72（牆頂到牆腳），寬 26
+im = Image.new("RGBA", (26, 72)); d = ImageDraw.Draw(im)
+for y in range(6, 70, 9):
+    d.rectangle((3, y, 22, y + 4), fill=(30, 18, 12, 255)); d.rectangle((3, y + 1, 22, y + 2), fill=(176, 122, 66, 255)); d.line((3, y + 3, 22, y + 3), fill=(112, 70, 36, 255))
+for x in (0, 20):
+    d.rectangle((x, 0, x + 5, 71), fill=(30, 18, 12, 255)); d.rectangle((x + 1, 1, x + 4, 70), fill=(134, 86, 44, 255)); d.line((x + 1, 1, x + 1, 70), fill=(190, 136, 76, 255))
+im.save(U + "ladder.png")

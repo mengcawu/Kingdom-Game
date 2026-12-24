@@ -50,11 +50,13 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360, "keep": 380, "siege": 400, "climb": 430, "ted": 450, "vow": 470, "duke": 490}[part]
 	if part in ["day", "night", "fight2", "out2"]:
 		await _ch2(part)
 	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave", "knife"]:
 		await _ch3(part)
+	elif part in ["keep", "siege", "climb", "ted", "vow", "duke"]:
+		await _ch4(part)
 	elif part in ["ttl", "sub"]:
 		var t = load("res://scripts/title.gd").new()
 		t.has = true
@@ -434,3 +436,97 @@ func _ch3(part: String) -> void:
 		await shot("vera")
 		if i < 4:
 			await ok()
+
+
+func _ch4(part: String) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch4.gd").new()
+	ch.st = st
+	st.chapter = ch
+	if part in ["keep", "vow"]:
+		if part == "keep":
+			st.story["mask"] = true
+			ch.prologue()
+		else:
+			st.story["lucian_dead"] = true
+			ch.epilogue()
+		for i in 24:
+			await sec(1.0)
+			if i > 2:
+				await shot(part)
+			await ok()
+			await ok()
+		return
+	ch.setup()
+	var lorn = st.find("lorn")
+	var serene = st.find("serene")
+	if part == "siege":
+		st.cam = st.center_of(Vector2i(11, 8))
+		await sec(0.5)
+		await shot("gate")
+		st.cam = st.center_of(Vector2i(8, 16))
+		await sec(0.3)
+		await shot("foe")
+		st.cam = st.center_of(Vector2i(19, 4))
+		await sec(0.3)
+		await shot("cellar")
+		lorn.hp = 30
+		G.turbo = true
+		st.run()
+		await sec(1.0)
+		G.turbo = false
+		await ok(st.screen(serene.cell))
+		await sec(0.3)
+		await ok(st.screen(serene.cell))
+		await sec(0.3)
+		G.inp.emit({"k": "dir", "dir": Vector2i.LEFT, "mouse": false})
+		await frames(2)
+		await shot("menu")
+		await ok()
+		await sec(0.2)
+		await shot("pick")
+		await ok()
+		for i in 12:
+			await sec(0.13)
+			await shot("heal")
+		return
+	if part == "climb":
+		ch.on_turn(3)
+		for i in 8:
+			await sec(0.7)
+			await shot("climb")
+			await ok()
+		var m = st.find("merc")
+		m.place_at(Vector2i(6, 10))
+		st.find("chip").place_at(Vector2i(6, 9))
+		st.find("chip").hp = 30
+		st.cam = st.center_of(Vector2i(6, 9))
+		await sec(0.3)
+		await shot("wall")
+		return
+	if part == "ted":
+		lorn.place_at(Vector2i(20, 2))
+		st.flags["barrel"] = 1
+		ch._ted(2)
+		for i in 13:
+			await sec(0.9)
+			await shot("ted")
+			await ok()
+			await ok()
+		return
+	var luc = st.find("lucian")
+	lorn.place_at(Vector2i(12, 11))
+	luc.place_at(Vector2i(12, 12))
+	seed(4)
+	st.battle.play(lorn, luc, [{"side": 1, "hit": true, "crit": false, "dmg": 20, "hp": {0: 60, 1: 150}}], "fort", {0: 80, 1: 150})
+	for i in 7:
+		await sec(0.12)
+		await shot("lucian")
+	await sec(2.0)
+	luc.id = "duke"
+	luc.uname = "奧德蘭公爵"
+	st.battle.play(lorn, luc, [{"side": 1, "hit": true, "crit": false, "dmg": 40, "hp": {0: 40, 1: 150}}], "fort", {0: 80, 1: 150})
+	for i in 24:
+		await sec(0.04)
+		await shot("duke")

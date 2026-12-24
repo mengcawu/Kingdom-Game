@@ -38,6 +38,8 @@ var boss := false
 var horse := false
 var fly := false
 var light := false  # 樹林不減速
+var way := ""  # 敵方的進攻路線（章節自訂）
+var bar := Node2D.new()
 var wid := ""  # 目前兵器的道具 id（能換兵器的人才有）
 var wpn := ""
 var wic := ""
@@ -80,6 +82,9 @@ ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%1
 	sprite.texture_filter = TEXTURE_FILTER_LINEAR
 	sprite.sprite_frames = _frames(id)
 	add_child(sprite)
+	bar.z_index = 2  # 血條不被垛口、下一列的樹冠蓋住
+	bar.draw.connect(_draw_bar)
+	add_child(bar)
 	face("down")
 
 
@@ -104,7 +109,7 @@ func _set_acted(v: bool) -> void:
 
 func _set_hp(v: int) -> void:
 	hp = clampi(v, 0, hp_max)
-	queue_redraw()
+	bar.queue_redraw()
 
 
 func face(dir: String) -> void:
@@ -118,11 +123,11 @@ func _process(_delta: float) -> void:
 	z_index = 11 + 2 * ceili(position.y / TILE - 0.01)
 
 
-func _draw() -> void:
+func _draw_bar() -> void:
 	if hp < hp_max and hp > 0:  # 受傷才顯示腳邊小血條
-		draw_rect(Rect2(7, 37, 26, 4), Color8(20, 14, 16))
-		draw_rect(Rect2(8, 38, 24, 2), Color8(110, 20, 18))
-		draw_rect(Rect2(8, 38, ceilf(24.0 * hp / hp_max), 2), Color8(238, 186, 62) if side == 0 else Color8(214, 96, 70))
+		bar.draw_rect(Rect2(7, 37, 26, 4), Color8(20, 14, 16))
+		bar.draw_rect(Rect2(8, 38, 24, 2), Color8(110, 20, 18))
+		bar.draw_rect(Rect2(8, 38, ceilf(24.0 * hp / hp_max), 2), Color8(238, 186, 62) if side == 0 else Color8(214, 96, 70))
 
 
 func place_at(c: Vector2i) -> void:
@@ -222,7 +227,7 @@ func train(to: int) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold, "wid": wid}
+	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold, "wid": wid, "way": way}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -232,5 +237,6 @@ func from_dict(d: Dictionary) -> void:
 	items = d["items"]
 	awake = d.awake
 	hold = d.hold
-	if d.get("wid", wid) != wid:
+	way = d.get("way", "")
+	if d.get("wid", "") not in ["", wid]:
 		_wield(d.wid)

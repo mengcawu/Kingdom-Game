@@ -18,6 +18,7 @@ var sh := {}
 var spr := {}
 var fx := Node2D.new()
 var pan := Node2D.new()
+var mirror := false  # 治療：兩個人都是我方，輪流站在同一個位置
 var top := Node2D.new()
 var cur := {}
 var _i := 0
@@ -83,7 +84,7 @@ func _show(s: Dictionary) -> void:
 		back.texture = G.tex("battle_bg/%s_blur" % bg)
 		back.region_rect = Rect2(s.blur, 0, 640, 360)
 	else:
-		back.texture = G.tex("battle_bg/%s_%s" % [bg, "base" if solo == 1 else "ped"])
+		back.texture = G.tex("battle_bg/%s_%s" % [bg, "base" if solo == 1 and not mirror else "ped"])
 	for k in [0, 1]:
 		var on: bool = not s.has("blur") and (solo == -1 or solo == k)
 		spr[k].visible = on
@@ -96,7 +97,8 @@ func _show(s: Dictionary) -> void:
 		spr[k].texture = u.frames[st.get("f", 0)]
 		spr[k].position = u.org + o
 		spr[k].material.set_shader_parameter("red", st.get("red", false))
-		sh[k].position = (Vector2(478, 328) if k == 0 else Vector2(142, 282)) + o
+		sh[k].position = (Vector2(478, 328) if k == 0 or mirror else Vector2(142, 282)) + o
+		sh[k].texture = G.tex("ui/shadow_%s" % ("ally" if k == 0 or mirror else "enemy"))
 	if s.has("snd"):
 		G.sfx(s.snd)
 	pan.queue_redraw()
@@ -111,7 +113,7 @@ func _draw_panels() -> void:
 		var solo = cur.get("only", -1)
 		if solo != -1 and solo != k:
 			continue
-		var p := Vector2(310, 0) if k == 0 else Vector2(4, 243)
+		var p := Vector2(310, 0) if k == 0 or mirror else Vector2(4, 243)
 		var u: Dictionary = who[k]
 		var h: int = cur.hp[k]
 		G.panel(pan, Rect2(p, Vector2(198, 44)))
@@ -130,15 +132,9 @@ func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
 	bg = bgname
 	shots = []
 	hp = hp0.duplicate()
+	mirror = false
 	for k in [0, 1]:
-		var u = [ally, enemy][k]
-		var j: Dictionary = info[u.id]
-		var fr: Array = []
-		var i := 0
-		while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.id, i]):
-			fr.append(G.tex("battle/%s/%d" % [u.id, i]))
-			i += 1
-		who[k] = {"name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": [ALLY_POS, ENEMY_POS][k] - Vector2(j.foot[0], j.foot[1])}
+		_load(k, [ally, enemy][k], [ALLY_POS, ENEMY_POS][k])
 	var first: int = blows[0].side
 	var solo := first if who[first].j.kind == "bow" else -1
 	_shot({}, 70, {"dark": 0.65, "only": solo})
@@ -153,6 +149,49 @@ func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
 	_shot({}, 370, {"only": solo})
 	_shot({}, 60, {"dark": 0.3, "only": solo})
 	_shot({}, 70, {"dark": 0.65, "only": solo})
+	await _run()
+
+
+## 治療：施法的人先演出，換到受傷的同伴身上落下光柱、補回體力
+func play_heal(u, t, v: int, bgname: String) -> void:
+	if G.turbo:
+		return
+	bg = bgname
+	shots = []
+	mirror = true
+	hp = {0: u.hp, 1: t.hp}
+	_load(0, u, ALLY_POS)
+	_load(1, t, ALLY_POS)
+	var j: Dictionary = who[0].j
+	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var p := _pt(0, j.a)
+	_shot({}, 70, {"dark": 0.65, "only": 0})
+	_shot({}, 60, {"dark": 0.3, "only": 0})
+	for i in j.pre.size():
+		_shot({0: {"f": int(j.pre[i][0])}}, j.pre[i][1], {"only": 0, "fx": func(c): orb(c, p, 9.0, col)} if i >= 2 else {"only": 0})
+	_shot({0: {"f": j.hit}}, 160, {"only": 0, "snd": "magic"})
+	_shot({0: {"f": j.hold}}, 180, {"only": 0})
+	var at := Vector2(478, 336)
+	for w in [8, 22, 30]:
+		_shot({}, 60, {"only": 1, "fx": func(c): beam(c, at, w, col)})
+	hp = {0: u.hp, 1: t.hp + v}
+	_shot({}, 110, {"only": 1, "snd": "heal", "fx": func(c): beam(c, at, 26, col)})
+	_shot({}, 70, {"only": 1, "fx": func(c): beam(c, at, 12, col)})
+	_shot({}, 520, {"only": 1, "fx": func(c): G.text(c, Vector2(448, 92), "+%d" % v, 32, G.GREEN)})
+	_shot({}, 60, {"dark": 0.3, "only": 1})
+	_shot({}, 70, {"dark": 0.65, "only": 1})
+	await _run()
+
+
+func _load(k: int, u, at: Vector2) -> void:
+	var j: Dictionary = info[u.id]
+	var fr: Array = []
+	while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.id, fr.size()]):
+		fr.append(G.tex("battle/%s/%d" % [u.id, fr.size()]))
+	who[k] = {"name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
+
+
+func _run() -> void:
 	_i = 0
 	_t = 0.0
 	_show(shots[0])
@@ -217,11 +256,14 @@ func _melee(b: Dictionary) -> void:
 	if j.kind == "magic":
 		_magic(b, j, a)
 		return
+	if j.kind == "bolt":
+		_bolt(b, j, a)
+		return
 	for p in j.pre:
 		_shot({a: {"f": int(p[0])}}, p[1])
 	var e := _pt(a, j.b)
 	if j.kind == "thrust":
-		var o := Vector2(16, 12) * sg
+		var o: Vector2 = Vector2(j.o[0], j.o[1]) if j.has("o") else Vector2(16, 12) * sg
 		var tip := e + o
 		var goal := Vector2(470, 235) if a == 1 else Vector2(150, 194)
 		_shot({a: {"f": h, "o": o}}, 50, {"fx": func(c): thrust(c, tip, goal, 0), "snd": "swing"})
@@ -255,6 +297,28 @@ func _magic(b: Dictionary, j: Dictionary, a: int) -> void:
 	_shot({a: {"f": j.hit}}, 60, {"fx": func(c): beam(c, at, 26, col)})
 	var k := at + Vector2(44, 16) * sg if b.hit else at
 	_hit(b, j.hit, j.hold, Vector2.ZERO, func(c): beam(c, k, 24, col), func(c): beam(c, k, 16, col))
+
+
+## 閃電：掌心聚電、越來越亮，推掌瞬間劈向對手
+func _bolt(b: Dictionary, j: Dictionary, a: int) -> void:
+	var col: Array = j.colors.map(func(c): return Color8(c[0], c[1], c[2]))
+	var p := _pt(a, j.a)
+	var q := _pt(a, j.b)
+	var sg := -1.0 if a == 0 else 1.0
+	var goal := Vector2(470, 235) if a == 1 else Vector2(150, 194)
+	for i in j.pre.size() - 1:
+		_shot({a: {"f": int(j.pre[i][0])}}, j.pre[i][1])
+	var n := int(j.pre[-1][1] / 60)
+	for i in n:
+		var r := 4.0 + 9.0 * i / n
+		_shot({a: {"f": int(j.pre[-1][0])}}, 60, {"fx": func(c): spark(c, p, r, i, col)})
+	shots[-n].snd = "magic"
+	_shot({a: {"f": j.hit}}, 50, {"fx": func(c): spark(c, q, 15, 31, col)})
+	_shot({a: {"f": j.hit}}, 50, {"fx": func(c): bolt(c, q, q.lerp(goal, 0.6), 1, col), "snd": "bolt"})
+	for i in 3:  # 電弧跳動
+		_shot({a: {"f": j.hit}}, 45, {"fx": func(c): bolt(c, q, goal, 5 + i, col)})
+	var k := goal + Vector2(44, 16) * sg if b.hit else goal + Vector2(60, 50) * sg
+	_hit(b, j.hit, j.hold, Vector2.ZERO, func(c): bolt(c, q, k, 3, col), func(c): bolt(c, q, k, 4, col))
 
 
 func _bow(b: Dictionary) -> void:
@@ -354,6 +418,42 @@ static func arrow(c: CanvasItem, p: Vector2, ang: float, l := 44.0) -> void:
 static func orb(c: CanvasItem, p: Vector2, r: float, col: Array) -> void:
 	c.draw_circle(p, r + 3, Color(col[2], 0.45))
 	for q in [[1.0, 2], [0.8, 1], [0.5, 0]]:
+		c.draw_circle(p, r * q[0], col[q[1]])
+
+
+## 鋸齒電弧：先畫外層再畫亮芯，全部不透明
+static func zig(c: CanvasItem, a: Vector2, b: Vector2, sd: int, w: float, amp: float, col: Array) -> PackedVector2Array:
+	var rn := RandomNumberGenerator.new()
+	rn.seed = sd * 7919 + 13
+	var n := maxi(3, int(a.distance_to(b) / 22))
+	var v := (b - a).orthogonal().normalized()
+	var pts := PackedVector2Array([a])
+	for i in range(1, n):
+		pts.append(a.lerp(b, (i + rn.randf_range(-0.25, 0.25)) / n) + v * rn.randf_range(-amp, amp))
+	pts.append(b)
+	for q in [[w, 2], [w * 0.55, 1], [w * 0.25, 0]]:
+		for i in n:
+			c.draw_line(pts[i], pts[i + 1], col[q[1]], maxf(1.0, q[0]))
+			c.draw_circle(pts[i + 1], maxf(0.5, q[0] / 2), col[q[1]])
+	return pts
+
+
+static func bolt(c: CanvasItem, a: Vector2, b: Vector2, sd: int, col: Array) -> void:
+	var d := (b - a).normalized()
+	for i in 3:  # 分岔的細電弧
+		var s := a.lerp(b, 0.25 + i * 0.22)
+		zig(c, s, s + d.rotated((0.7 if (i + sd) % 2 else -0.7)) * (62 - i * 8), sd * 5 + i, 4, 7, col)
+	zig(c, a, b, sd, 13, 13, col)
+	spark(c, a, 10, sd, col)
+	spark(c, b, 14, sd + 9, col)
+
+
+## 電球：亮芯加上往外竄的短電弧
+static func spark(c: CanvasItem, p: Vector2, r: float, sd: int, col: Array) -> void:
+	for i in 6:
+		var d := Vector2.from_angle(sd * 1.7 + i * TAU / 6 + sin(sd * 3.1 + i * 5.0) * 0.5)
+		zig(c, p + d * r * 0.5, p + d * r * (1.9 + 0.7 * sin(sd * 2.3 + i * 2.0)), sd * 11 + i, 3, 3, col)
+	for q in [[1.0, 2], [0.78, 1], [0.5, 0]]:
 		c.draw_circle(p, r * q[0], col[q[1]])
 
 

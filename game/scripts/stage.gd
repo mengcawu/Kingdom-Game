@@ -211,9 +211,9 @@ func _hover(p: Vector2) -> void:
 func _draw_marks() -> void:
 	var a := 0.30 + 0.12 * sin(Time.get_ticks_msec() / 1000.0 * 4.5)
 	for c in goal_cells:
-		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(1.0, 0.76, 0.20, a + 0.06))
+		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20), a + 0.06))
 	for c in goal_cells:
-		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color(1.0, 0.84, 0.36, 0.5 + a), false, 2.0)
+		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color((chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20)).lightened(0.25), 0.5 + a), false, 2.0)
 	for c in range_cells:
 		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(1.0, 0.98, 0.86, a))
 	for c in hit_cells:
@@ -251,7 +251,7 @@ func _reach(u, through: bool) -> Dictionary:
 				continue
 			for q in DIR4:
 				var n: Vector2i = c + q
-				if not inside(n):
+				if not inside(n) or not DB.step(rows[c.y][c.x], rows[n.y][n.x], u.fly):
 					continue
 				var k := DB.cost(rows[n.y][n.x], u.horse, u.fly, u.light)
 				if k < 0 or d + k > u.mv or occ.has(n) and (not through or occ[n].side != u.side):
@@ -296,18 +296,18 @@ func ring(cells: Dictionary, r: Array) -> Dictionary:
 
 
 ## 從目標往外算的路程表（給電腦接近目標用，不管單位擋路）
-func flow(to: Vector2i, horse: bool, fly := false) -> Dictionary:
+func flow(to: Vector2i, horse: bool, fly := false, avoid := {}) -> Dictionary:  # avoid：{格子: 額外的代價}
 	var best := {to: 0}
 	var bucket := {0: [to]}
 	var d := 0
-	while d < 120:
+	while d < 160:
 		for c in bucket.get(d, []):
 			if best[c] != d:
 				continue
-			var k := maxi(1, DB.cost(rows[c.y][c.x], horse, fly))
+			var k: int = maxi(1, DB.cost(rows[c.y][c.x], horse, fly)) + avoid.get(c, 0)
 			for q in DIR4:
 				var n: Vector2i = c + q
-				if inside(n) and DB.cost(rows[n.y][n.x], horse, fly) >= 0 and (not best.has(n) or d + k < best[n]):
+				if inside(n) and DB.step(rows[c.y][c.x], rows[n.y][n.x], fly) and DB.cost(rows[n.y][n.x], horse, fly) >= 0 and (not best.has(n) or d + k < best[n]):
 					best[n] = d + k
 					bucket.get_or_add(d + k, []).append(n)
 		d += 1
@@ -349,6 +349,8 @@ func run() -> String:
 		await _phase(1)
 		if result == "":
 			await chapter.on_end(turn)
+		if result != "":
+			break
 		turn += 1
 		if turn_cap > 0 and turn > turn_cap and result == "":
 			result = "lose"
@@ -566,10 +568,12 @@ func _action(u, strike = null) -> bool:
 	while true:
 		var foes := targets(u)
 		var thief: bool = DB.CHAR[u.id].has("thief")
+		var holy: bool = DB.CHAR[u.id].has("holy")
+		var hurt := units.filter(func(o): return holy and o.side == u.side and dist(o.cell, u.cell) <= 2 and o.hp < o.hp_max)
 		var loot := units.filter(func(o): return o.side != u.side and dist(o.cell, u.cell) == 1 and not o.items.is_empty())
 		hud.hint = "選擇指令。按右鍵、Esc 或點選單外面可以取消移動" if turn <= 2 else ""
 		var m: int = await hud.cross(screen(u.cell), [
-			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "steal", "s": "偷竊", "on": not loot.is_empty()} if thief else {"ic": "magic", "s": "魔法", "on": false},
+			{"ic": "atk", "s": "攻擊", "on": not foes.is_empty()}, {"ic": "steal", "s": "偷竊", "on": not loot.is_empty()} if thief else {"ic": "magic", "s": "治療" if holy else "魔法", "on": not hurt.is_empty()},
 			{"ic": "item", "s": "道具", "on": not u.items.is_empty()}, {"ic": "wait", "s": "待機", "on": true}, {"ic": "skill", "s": "狀態", "on": true}], 3 if foes.is_empty() else 0)
 		match m:
 			-1:
@@ -578,6 +582,11 @@ func _action(u, strike = null) -> bool:
 				var t = await _pick(u, foes, true)
 				if t:
 					await attack(u, t)
+					return true
+			1 when holy:
+				var t = await _pick(u, hurt, false, null, func(o): return "治療術　%s 恢復 %d" % [o.uname, mini(DB.heal_amt(u), o.hp_max - o.hp)], 2)
+				if t:
+					await cast_heal(u, t)
 					return true
 			1:
 				var t = await _pick(u, loot, false, null, func(o): return "偷「%s」　成功率 %d%%" % [DB.ITEM[o.items[0]].name, DB.steal_rate(u, o)])
@@ -612,13 +621,13 @@ func _action(u, strike = null) -> bool:
 
 
 ## 選目標：滑鼠移上去看預測，點一下攻擊；觸控第一下看預測、第二下攻擊
-func _pick(u, list: Array, fight: bool, want = null, tip = null):
+func _pick(u, list: Array, fight: bool, want = null, tip = null, rad := 1):
 	var i := maxi(0, list.find(want))
 	for k in list.size():
 		if want == null and fight and list[k].hp < list[i].hp:
 			i = k
 	hit_cells = {} if not fight else ring({u.cell: true}, u.rng)
-	range_cells = {} if fight else ring({u.cell: true}, [0, 1])
+	range_cells = {} if fight else ring({u.cell: true}, [0, rad])
 	hud.hint = ""
 	var got = null
 	while true:
@@ -715,7 +724,7 @@ func attack(a, t) -> void:
 	for p in [[a, t, ta, tt], [t, a, tt, ta]]:
 		if hp[p[0].side] <= 0 or blows.size() == 1 and not DB.in_range(p[0], d):
 			break
-		var b := {"side": p[0].side, "hit": randi() % 100 < DB.hit_rate(p[0], p[1], p[3]), "crit": false, "dmg": 0}
+		var b := {"side": p[0].side, "hit": randi() % 100 < DB.hit_rate(p[0], p[1], p[3], p[2]), "crit": false, "dmg": 0}
 		if b.hit:
 			var r := DB.damage(p[0], p[1], p[2], p[3])
 			b.dmg = randi_range(r[0], r[1])
@@ -744,7 +753,7 @@ func attack(a, t) -> void:
 	if dead:
 		if dead.boss or dead.side == 0:
 			await chapter.last_words(dead)
-		if DB.CHAR[dead.id].has("flee"):
+		if chapter.flees(dead):
 			await dead.leave()
 		else:
 			await dead.vanish()
@@ -767,6 +776,28 @@ func attack(a, t) -> void:
 	if dead:
 		await chapter.on_down(dead, ally if dead.side == 1 else foe)
 		dead.queue_free()
+
+
+func cast_heal(u, t) -> void:
+	var v: int = mini(DB.heal_amt(u), t.hp_max - t.hp)
+	if u.side == 0 and G.anim:
+		hud.hide_all = true
+		await battle.play_heal(u, t, v, chapter.battle_bg(t.cell))
+		hud.hide_all = false
+		t.hp += v
+	else:
+		t.hp += v
+		G.sfx("heal")
+		hud.pop(screen(t.cell), "+%d" % v, G.GREEN)
+		await t.flash(Color8(255, 240, 180), 0.5)
+		await G.wait(0.3)
+	if u.side == 0:
+		var e := clampi(int(60.0 * v / t.hp_max), 8, 30)
+		var up: Dictionary = u.gain(e)
+		await hud.toast("%s　EX +%d" % [u.uname, e])
+		if not up.is_empty():
+			G.sfx("levelup")
+			await hud.levelup(u, up)
 
 
 func use_item(u, t, k: int) -> void:
@@ -838,15 +869,26 @@ func _ai(u) -> void:
 	var best := -999.0
 	var to: Vector2i = u.cell
 	var tgt = null
+	if u.side == 1 and not u.hold:
+		for c in st:  # 有空隙就直接衝進去
+			if chapter.breach(c):
+				await pan_to(u.cell)
+				follow = u
+				await u.walk_path(path(r, c, u.cell))
+				follow = null
+				u.acted = true
+				await chapter.on_breach(u)
+				return
+	var post: int = st.keys().map(func(c): return home.get(c, 0)).min()  # 測試用：守位置的章節，只從離崗位最近的格子出手
 	for c in st:
-		if u.hold and c != u.cell and not u.awake:
+		if u.hold and c != u.cell and not u.awake or chapter.BOT_POST and home.get(c, 0) > post:
 			continue
 		for t in foes:
 			var d := dist(c, t.cell)
 			if not DB.in_range(u, d):
 				continue
 			var dm := DB.damage(u, t, terrain(c), terrain(t.cell))
-			var v: float = dm[1] * DB.hit_rate(u, t, terrain(t.cell)) / 100.0 + (60 if dm[0] >= t.hp else 0) + terrain(c)[4] * 0.25
+			var v: float = dm[1] * DB.hit_rate(u, t, terrain(t.cell), terrain(c)) / 100.0 + (60 if dm[0] >= t.hp else 0) + terrain(c)[4] * 0.25
 			if DB.in_range(t, d) and dm[0] < t.hp:
 				v -= DB.damage(t, u, terrain(t.cell), terrain(c))[1] * 0.4
 			for o in foes:  # 弓手避免貼近別人
@@ -859,7 +901,7 @@ func _ai(u) -> void:
 				to = c
 				tgt = t
 	for c in st:  # 測試用：能走到目的地就先走
-		if u.id == "lorn" and home.get(c, 1) == 0:
+		if chapter.ID == "ch2" and u.id == "lorn" and home.get(c, 1) == 0:
 			to = c
 			tgt = null
 			best = 999.0
@@ -868,7 +910,7 @@ func _ai(u) -> void:
 		if not u.awake and u.side == 1 and near > u.mv + 4 or u.hold:
 			return
 		u.awake = true
-		var f := home
+		var f: Dictionary = home if u.side == 0 else chapter.foe_flow(u)
 		if f.is_empty():
 			var goal = foes[0]
 			for t in foes:
@@ -924,13 +966,11 @@ func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
 	range_cells = {t.cell: true}
 	await G.wait(0.35)
 	range_cells = {}
-	var v: int = mini(DB.CHAR[u.id].holy, t.hp_max - t.hp)
-	t.hp += v
-	G.sfx("heal")
-	hud.pop(screen(t.cell), "+%d" % v, G.GREEN)
-	await t.flash(Color8(255, 240, 180), 0.5)
-	await G.wait(0.3)
+	await cast_heal(u, t)
 	u.acted = true
+	if u.side == 0:
+		await _open_chest(u)
+		await chapter.on_act(u)
 	return true
 
 

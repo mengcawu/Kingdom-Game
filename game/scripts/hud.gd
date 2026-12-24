@@ -335,7 +335,7 @@ func _draw_forecast() -> void:
 		var kill: bool = m[0] >= q[1].hp
 		G.text(self, p + Vector2(0, 38), "反擊" if q[2] else "攻擊", 11, G.DIM)
 		G.text(self, p + Vector2(30, 33), "%d～%d" % m if m[0] != m[1] else str(m[0]), 16, G.GOLD if kill else G.PAPER)
-		G.text(self, p + Vector2(90, 38), "HIT·%d%%" % DB.hit_rate(u, q[1], stage.terrain(q[1].cell)), 11, G.LAB)
+		G.text(self, p + Vector2(90, 38), "HIT·%d%%" % DB.hit_rate(u, q[1], stage.terrain(q[1].cell), stage.terrain(u.cell)), 11, G.LAB)
 	draw_rect(Rect2(r.position + Vector2(169, 10), Vector2(1, 54)), G.BRONZE_D)
 	G.text(self, r.position + Vector2(0, 76), "再點一次目標，或按確定鍵攻擊", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
 

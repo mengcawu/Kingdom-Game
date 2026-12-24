@@ -87,6 +87,7 @@ func _run() -> void:
 
 	await _ch2(DBS)
 	await _ch3(DBS)
+	await _ch4(DBS)
 
 	var used: Rect2i = load("res://assets/units/lorn/lorn_walk_front_1.png").get_image().get_used_rect()
 	var foot: float = (used.end.y - 9) / 40.0
@@ -237,4 +238,88 @@ func _ch3(DBS) -> void:
 	st.result = ""
 	await ch.on_down(chip, vera)
 	check(st.result == "", "奇普撤退不算失敗")
+	st.queue_free()
+
+
+func _ch4(DBS) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch4.gd").new()
+	ch.st = st
+	st.chapter = ch
+	# 第三章的舊存檔：妮可、洛恩還沒有兵器欄位（wid 是空的）
+	ch.setup({"nicole": {"id": "nicole", "side": 0, "x": 0, "y": 0, "hp": 60, "hp_max": 60, "ap": 40, "dp": 18, "dx": 18, "lv": 8, "xp": 0, "items": [], "awake": true, "hold": false, "wid": ""}})
+	var lorn = st.find("lorn")
+	var nicole = st.find("nicole")
+	var serene = st.find("serene")
+	check(st.side(0).size() == 6 and nicole.lv == 8 and nicole.wid == "bow0" and nicole.wpn == "獵弓", "第四章：六人到齊，舊存檔接得上")
+	check(st.units.all(func(u): return st.terrain(u.cell)[1] > 0), "第四章：站位合法")
+	# 城牆高低差
+	check(not DBS.step("^", ",") and not DBS.step("^", "W") and DBS.step("^", "t") and DBS.step("t", ",") and DBS.step("^", "h") and DBS.step(".", "h") and DBS.step("^", ",", true), "城牆只能走階梯或雲梯上下，飛行不受限")
+	lorn.place_at(Vector2i(9, 8))
+	check(not st.reach(lorn).has(Vector2i(9, 9)), "庭院不能直接跨上城牆")
+	var f: Dictionary = st.flow(lorn.cell, false)
+	check(f.has(Vector2i(9, 9)) and f[Vector2i(9, 9)] > 8 and st.chests.all(func(c): return f.has(c.cell)), "繞階梯上得去，地窖寶箱走得到")
+	check(f[Vector2i(6, 11)] < 40, "敵人從大門走得進來")
+	var g0: int = st.flow(ch.LINE[0], false, false, {Vector2i(11, 10): 40, Vector2i(12, 10): 40})[Vector2i(6, 11)]
+	ch._ladder(6)
+	var g1: int = st.flow(ch.LINE[0], false, false, {Vector2i(11, 10): 40, Vector2i(12, 10): 40})[Vector2i(6, 11)]
+	check(g1 < g0 and st.terrain(Vector2i(6, 10))[0] == "雲梯", "雲梯架上後，多一條翻牆的路")
+	# 弓手居高臨下
+	var ban = st.find("bandit")
+	var gr: Array = DBS.TERRAIN.grass
+	nicole.hit = 70
+	ban.hit = 70
+	check(DBS.hit_rate(nicole, serene, gr, DBS.TERRAIN.top) - DBS.hit_rate(nicole, serene, gr, gr) == 10 and DBS.hit_rate(ban, serene, gr, DBS.TERRAIN.top) == DBS.hit_rate(ban, serene, gr, gr), "弓手站城牆命中 +10，近戰沒有")
+	# 治療
+	lorn.hp = 10
+	var x0: int = serene.xp + serene.lv * 100
+	var v: int = mini(DBS.heal_amt(serene), lorn.hp_max - 10)
+	await st.cast_heal(serene, lorn)
+	check(lorn.hp == 10 + v and serene.xp + serene.lv * 100 > x0, "瑟琳治療 +%d，並得到經驗" % v)
+	# 老德
+	lorn.place_at(Vector2i(20, 2))
+	st.turn = 2
+	await ch.on_act(lorn)
+	await ch._ted(4)
+	check(not st.flags.has("ted"), "隔太久不算待滿一回合")
+	var ap0: int = lorn.ap
+	await ch._ted(3)
+	check(st.flags.has("ted") and lorn.wpn == "灰鷹之劍" and lorn.ap == ap0 + 10 and lorn.items.has("sword0") and st.find("ted") == null, "酒桶旁待滿一回合：得到灰鷹之劍，AP +10")
+	await ch._ted(3)
+	check(lorn.ap == ap0 + 10, "只會發生一次")
+	# 中途存檔
+	st.flags["t3"] = true
+	var ch2 = load("res://scripts/ch4.gd").new()
+	var s2 = load("res://scripts/stage.gd").new()
+	root.add_child(s2)
+	s2.chapter = ch2
+	ch2.st = s2
+	s2.load_map("ch4")
+	ch2.dress()
+	ban.way = "climb"
+	s2.restore(JSON.parse_string(JSON.stringify(st.snapshot())))
+	ch2.restored()
+	check(s2.terrain(Vector2i(6, 10))[0] == "雲梯" and s2.find("bandit").way == "climb" and s2.find("lorn").wpn == "灰鷹之劍", "讀檔後雲梯、敵人路線、兵器都還在")
+	s2.queue_free()
+	# 失守與勝利
+	ban.place_at(Vector2i(11, 9))
+	for u in st.side(0):
+		if u.cell in ch.LINE:
+			u.place_at(Vector2i(3, 5))
+	await st._ai(ban)
+	check(st.result == "lose" and ban.cell in ch.LINE, "敵人踏進大門內側就失守")
+	st.result = ""
+	await ch.on_end(9)
+	check(st.result == "", "第 9 回合結束還沒過關")
+	await ch.on_end(10)
+	check(st.result == "win", "守完第 10 回合就過關")
+	st.result = ""
+	var luc = st.find("lucian")
+	await ch.on_engage(lorn, luc)
+	check(ch.flees(luc), "別人擊敗盧西安：撤退")
+	await ch.on_engage(st.find("gray"), luc)
+	check(not ch.flees(luc), "葛雷擊敗盧西安：滅口")
+	await ch.on_down(luc, st.find("gray"))
+	check(st.result == "win" and st.story.lucian_dead, "擊敗盧西安就過關，並記住是誰下的手")
 	st.queue_free()

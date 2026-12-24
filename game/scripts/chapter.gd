@@ -7,6 +7,8 @@ var GOAL: Array = []
 var TITLE := ""
 var NEXT_TITLE := ""
 var LOST := ""
+var BOT_POST := false  # 測試用：電腦代打時守在 bot_flow 指定的位置
+var GOAL_COL := Color(1.0, 0.76, 0.20)
 var MUSIC := ["player", "enemy"]
 var st
 
@@ -67,6 +69,26 @@ func on_down(_u, _by) -> void:
 
 func battle_bg(c: Vector2i) -> String:
 	return "forest" if DB.TCHAR.get(st.rows[c.y][c.x], "") == "forest" else "field"
+
+
+func restored() -> void:  # 讀中途存檔後，補回會變動的地形
+	pass
+
+
+func foe_flow(_u) -> Dictionary:  # 敵人不是衝著最近的人來，而是要攻到某個地方
+	return {}
+
+
+func flees(u) -> bool:  # 敗退離場，不是倒下
+	return DB.CHAR[u.id].has("flee")
+
+
+func breach(_c: Vector2i) -> bool:  # 敵人踩上這格就算失守
+	return false
+
+
+func on_breach(_u) -> void:
+	pass
 
 
 func bot_flow(_u) -> Dictionary:  # 測試用：電腦代打時我方的目的地

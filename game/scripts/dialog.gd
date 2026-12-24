@@ -8,6 +8,7 @@ var rise := 0.0  # 文字帶升起的程度
 var slide := 1.0
 var bust: Texture2D
 var _who := ""
+var _left := false  # 說話的人在畫面右側（地圖邊緣推不過去）時，立繪改放左邊，才不會擋住本人
 var name_s := ""
 var body: PackedStringArray = []
 var shown := 0.0
@@ -34,7 +35,8 @@ func _paint_bust(c: Node2D) -> void:
 	if phase != 2 or bust == null:
 		return
 	var z := bust.get_size() / 3.5
-	var at := Vector2(512 - z.x + (1.0 - ease(slide, 0.3)) * 46.0, BAND - z.y)
+	var d := (1.0 - ease(slide, 0.3)) * 46.0
+	var at := Vector2(-d if _left else 512 - z.x + d, BAND - z.y)
 	c.draw_texture_rect(bust, Rect2(at, z), false, Color(1, 1, 1, clampf(slide * 1.6, 0, 1)))
 
 
@@ -64,13 +66,14 @@ func _wrap(s: String, cols: int) -> PackedStringArray:
 
 
 ## who：立繪或單位 id；顯示名稱另給時用 label
-func say(who: String, s: String, label: String, _origin := Vector2(-1, -1)) -> void:
+func say(who: String, s: String, label: String, origin := Vector2(-1, -1)) -> void:
 	if skip or G.turbo:
 		return
 	bust = G.tex("busts/" + who) if ResourceLoader.exists("res://assets/busts/%s.webp" % who) else null
 	if who != _who:
 		slide = 0.0
 	_who = who
+	_left = origin.x > 300
 	name_s = label
 	body = _wrap(s, 29)
 	total = s.replace("\n", "").length()

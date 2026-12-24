@@ -7,7 +7,7 @@ Godot 4.4.1（Compatibility 渲染器）。基準解析度 512×288，地圖格 
 | `scripts/game.gd` | autoload `G`：輸入、字型、音效、畫框、存檔 |
 | `scripts/db.gd` | 角色數值、地形、傷害／命中／經驗公式。**調平衡改這裡** |
 | `scripts/chapter.gd` | 章節共用：戰棋會呼叫的事件、對白、走位、燈光 |
-| `scripts/ch1.gd` `ch2.gd` `ch3.gd` | 各章的對白、配置、事件。新章節照這個格式另開，並登記到 `main.gd` 的 `CH` |
+| `scripts/ch1.gd` `ch2.gd` `ch3.gd` `ch4.gd` | 各章的對白、配置、事件。新章節照這個格式另開，並登記到 `main.gd` 的 `CH` |
 | `scripts/stage.gd` | 地圖、鏡頭、尋路、我方操作、電腦行動、攻擊結算 |
 | `scripts/battle.gd` | 戰鬥畫面，讀 `assets/battle/battle.json`（近戰、突刺、弓箭、法術光柱） |
 | `scripts/hud.gd` `dialog.gd` `title.gd` `main.gd` `unit.gd` | 介面、對話、標題、流程、單位 |
