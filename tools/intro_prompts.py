@@ -47,6 +47,25 @@ MUS_LY = """[Instrumental]
 [Ending: one big final chord, long natural ring, solo French horn echoes the melody once]
 
 [End]"""
+MUS_STYLE_B = "Instrumental, no vocals, epic symphonic overture for a classic 1990s fantasy strategy RPG, noble knightly march, 160 BPM, steady tempo, 4/4, D minor ending in D major, solo trumpet and French horns carry one proud memorable melody, galloping string ostinato, marching snare drum, big timpani and taiko, wooden flute and harp in the quiet parts, crash cymbals on section changes, full live orchestra only, dramatic contrast between quiet and loud, wide concert hall sound"
+MUS_EX_B = "vocals, choir, singing, spoken word, electric guitar, drum kit, synth, EDM, trap, chiptune, lo-fi, ambient, long intro, fade out, tempo change"
+MUS_LY_B = """[Instrumental]
+
+[Intro: 4 bars, near silence, low cello drone, five slow deep bell strokes, timpani roll growing at the end]
+
+[Theme A: 4 bars, solo wooden flute plays the main melody over harp, calm wind-swept morning]
+
+[March: 12 bars, full orchestra enters at once, solo trumpet and French horns play the main melody, galloping strings, marching snare, one crash cymbal at the start of every 4 bars]
+
+[Dark Break: 4 bars, march stops, low trombones and tuba, trembling strings, one heavy taiko hit every bar]
+
+[Battle: 4 bars, very fast strings, sharp brass stabs, rolling timpani]
+
+[Triumph: 8 bars, main melody in D major, all brass, soaring strings, noble and hopeful]
+
+[Ending: one huge final chord, long ring in the hall, solo flute repeats the first notes of the melody]
+
+[End]"""
 VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing."
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
@@ -203,8 +222,8 @@ for n, t, sec, ref, st, vd, note in S:
     fig = f"<figure><img alt='參考圖' src='data:image/jpeg;base64,{b64('ref_backs.png')}'><figcaption>ref_backs.png，長按或按右鍵存圖</figcaption></figure>" if ref == "backs" else ""
     cards.append((n, f"<section{' class=first' if n == '02' else ''}><h2>{n}　{t}</h2><p class=s>{sec} 秒　存檔名：{save}</p>{f'<p>{note}。</p>' if note else ''}<p>附圖：{att}</p>{fig}{b}</section>"))
 cards.sort(key=lambda c: (c[0] != "02", c[0]))
-md += ["\n## 音樂（SUNO 自訂模式）\n", "160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。\n", "### Style\n```\n" + MUS_STYLE + "\n```\n", "### Exclude\n```\n" + MUS_EX + "\n```\n", "### Lyrics（只放段落標記）\n```\n" + MUS_LY + "\n```\n"]
-cards.append(("99", f"<section><h2>音樂（SUNO）</h2><p class=s>自訂模式。160 BPM 時一小節 1.5 秒，每一鏡都切在小節線上。</p>{box('Style', MUS_STYLE)}{box('Exclude Styles', MUS_EX)}{box('Lyrics（只放段落標記）', MUS_LY)}</section>"))
+md += ["\n## 音樂（SUNO 自訂模式）\n", "160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。\n", "### Style\n```\n" + MUS_STYLE + "\n```\n", "### Exclude\n```\n" + MUS_EX + "\n```\n", "### Lyrics（只放段落標記）\n```\n" + MUS_LY + "\n```\n", "## 音樂 B 版：交響進行曲\n", "### Style\n```\n" + MUS_STYLE_B + "\n```\n", "### Exclude\n```\n" + MUS_EX_B + "\n```\n", "### Lyrics\n```\n" + MUS_LY_B + "\n```\n"]
+cards.append(("99", f"<section><h2>音樂（SUNO）</h2><p class=s>自訂模式。160 BPM 時一小節 1.5 秒，每一鏡都切在小節線上。</p>{box('Style', MUS_STYLE)}{box('Exclude Styles', MUS_EX)}{box('Lyrics（只放段落標記）', MUS_LY)}</section>")); cards.append(("99b", f"<section><h2>音樂 B 版（SUNO）</h2><p class=s>交響進行曲，不用電吉他和爵士鼓。一樣 160 BPM。</p>{box('Style', MUS_STYLE_B)}{box('Exclude Styles', MUS_EX_B)}{box('Lyrics（只放段落標記）', MUS_LY_B)}</section>"))
 open(O + "PROMPTS.md", "w").write("\n".join(md))
 open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 21-second game opening animation in eleven anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
 <style>:root{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}}:root[data-theme=light]{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}:root[data-theme=dark]{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}

@@ -250,5 +250,21 @@ Sound: none.</textarea></div></section><section><h2>音樂（SUNO）</h2><p clas
 
 [Ending: one big final chord, long natural ring, solo French horn echoes the melody once]
 
+[End]</textarea></div></section><section><h2>音樂 B 版（SUNO）</h2><p class=s>交響進行曲，不用電吉他和爵士鼓。一樣 160 BPM。</p><div class=p><div class=h><b>Style</b><button>複製</button></div><textarea readonly rows=6>Instrumental, no vocals, epic symphonic overture for a classic 1990s fantasy strategy RPG, noble knightly march, 160 BPM, steady tempo, 4/4, D minor ending in D major, solo trumpet and French horns carry one proud memorable melody, galloping string ostinato, marching snare drum, big timpani and taiko, wooden flute and harp in the quiet parts, crash cymbals on section changes, full live orchestra only, dramatic contrast between quiet and loud, wide concert hall sound</textarea></div><div class=p><div class=h><b>Exclude Styles</b><button>複製</button></div><textarea readonly rows=6>vocals, choir, singing, spoken word, electric guitar, drum kit, synth, EDM, trap, chiptune, lo-fi, ambient, long intro, fade out, tempo change</textarea></div><div class=p><div class=h><b>Lyrics（只放段落標記）</b><button>複製</button></div><textarea readonly rows=6>[Instrumental]
+
+[Intro: 4 bars, near silence, low cello drone, five slow deep bell strokes, timpani roll growing at the end]
+
+[Theme A: 4 bars, solo wooden flute plays the main melody over harp, calm wind-swept morning]
+
+[March: 12 bars, full orchestra enters at once, solo trumpet and French horns play the main melody, galloping strings, marching snare, one crash cymbal at the start of every 4 bars]
+
+[Dark Break: 4 bars, march stops, low trombones and tuba, trembling strings, one heavy taiko hit every bar]
+
+[Battle: 4 bars, very fast strings, sharp brass stabs, rolling timpani]
+
+[Triumph: 8 bars, main melody in D major, all brass, soaring strings, noble and hopeful]
+
+[Ending: one huge final chord, long ring in the hall, solo flute repeats the first notes of the melody]
+
 [End]</textarea></div></section></main>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>

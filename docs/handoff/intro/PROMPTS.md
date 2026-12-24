@@ -433,3 +433,36 @@ vocals, choir, singing, rap, spoken word, EDM, dubstep, trap, synthwave, chiptun
 
 [End]
 ```
+
+## 音樂 B 版：交響進行曲
+
+### Style
+```
+Instrumental, no vocals, epic symphonic overture for a classic 1990s fantasy strategy RPG, noble knightly march, 160 BPM, steady tempo, 4/4, D minor ending in D major, solo trumpet and French horns carry one proud memorable melody, galloping string ostinato, marching snare drum, big timpani and taiko, wooden flute and harp in the quiet parts, crash cymbals on section changes, full live orchestra only, dramatic contrast between quiet and loud, wide concert hall sound
+```
+
+### Exclude
+```
+vocals, choir, singing, spoken word, electric guitar, drum kit, synth, EDM, trap, chiptune, lo-fi, ambient, long intro, fade out, tempo change
+```
+
+### Lyrics
+```
+[Instrumental]
+
+[Intro: 4 bars, near silence, low cello drone, five slow deep bell strokes, timpani roll growing at the end]
+
+[Theme A: 4 bars, solo wooden flute plays the main melody over harp, calm wind-swept morning]
+
+[March: 12 bars, full orchestra enters at once, solo trumpet and French horns play the main melody, galloping strings, marching snare, one crash cymbal at the start of every 4 bars]
+
+[Dark Break: 4 bars, march stops, low trombones and tuba, trembling strings, one heavy taiko hit every bar]
+
+[Battle: 4 bars, very fast strings, sharp brass stabs, rolling timpani]
+
+[Triumph: 8 bars, main melody in D major, all brass, soaring strings, noble and hopeful]
+
+[Ending: one huge final chord, long ring in the hall, solo flute repeats the first notes of the melody]
+
+[End]
+```
