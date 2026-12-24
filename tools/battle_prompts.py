@@ -49,9 +49,9 @@ C = [
  "Exactly one sword and one shield; the shield never leaves his left arm. The visor never opens."),
 ("chip","奇普",3,"back","magenta","sheet","he","the young thief",
  "an olive-green hood that is always UP with a thin brass trim line, attached to a short olive shoulder cape that ends at the ribs, also with a thin brass line. Under it a dark-charcoal SLEEVELESS vest reaching the hips, over a cream-white shirt with loose puffed sleeves pushed up to the elbows. Brown leather bracers on both forearms, bare hands. Two brown leather belts, an EMPTY brown leather dagger sheath with a steel tip lying diagonally across the back of the belt, a small brown pouch at his RIGHT hip. Dark-brown trousers tucked into brown boots with wide folded cuffs below the knee and crossed leather straps around the shins. Slim and agile. No coin.",
- "Knees bent, heels light, ready to spring. One short dagger with a small brass guard and brown grip in his RIGHT hand (RIGHT side of the image), held in a reverse grip near his hip. His left hand is forward for balance.",
- ("lifts his RIGHT arm, the dagger rising along the RIGHT side of the image until the fist is above his right shoulder, higher than the hood. The dagger is clearly visible against the background. The empty left hand stays low in front","stabs the dagger down FAST toward the LEFT edge of the image in one short overhand strike: the right arm swings over the front of his right shoulder and stretches forward, the torso leans forward, and the empty left hand pulls back to his left hip","holds the strike pose: right arm stretched forward to the left at chest height with the dagger in its fist, left hand empty at his left hip. The clothes hang still","brings the RIGHT arm back the same way it came, over the shoulder and down to the right side, the dagger still in the same fist, back to the ready stance"),
- "Exactly one short dagger, in the RIGHT fist from the first frame to the last, same grip. It never passes to the other hand, is never dropped, never disappears. The LEFT hand is always EMPTY and never touches it. The sheath on the belt stays empty. CLOTHES: the hood has only a SHORT shoulder collar ending at the ribs, with a thin brass line at its edge. It stays exactly this short in every frame: it never grows, never flies up, no long cloth hangs behind him. The dark vest, belts, sheath and trousers are fully visible from behind in every frame. Quick and light."),
+ "Knees bent, heels light, ready to spring. RIGHT arm raised out to the RIGHT side of the image, away from the body: elbow slightly bent, forearm roughly level, fist at shoulder height over empty background. The fist holds one short dagger in a REVERSE GRIP, like an ice pick: the round pommel sticks out at the TOP of the fist beside the thumb, the blade comes out of the BOTTOM of the fist beside the little finger, and the tip points straight DOWN to the ground. The LEFT hand is empty, low and forward for balance.",
+ ("lifts the RIGHT fist higher, up and slightly back, until it is above the hood and to the RIGHT of it. The grip does not change: pommel on top of the fist, blade out of the bottom of the fist, tip pointing down toward the lower-left. The whole dagger is visible against the empty background. The empty left hand stays low in front","drives the RIGHT fist down FAST in one short overhand arc, over the front of his right shoulder, to the lower-left, like stabbing down with an ice pick. The torso leans forward and the empty left hand pulls back to his left hip. The fist arrives FIRST and the blade is BELOW the fist","holds the strike pose: right arm stretched out to the lower-left, fist at belly height in front of him, pommel on top of the fist, blade out of the bottom of the fist, tip pointing down toward the lower-left. Left hand empty at his left hip. The clothes hang still","brings the RIGHT fist back the same way it came, up over the shoulder and out to the right side at shoulder height, blade still hanging down from the bottom of the fist, back to the ready stance"),
+ "GRIP, the most important rule: REVERSE GRIP (ice-pick grip) in every single frame, from the first to the last. The pommel is always at the TOP of the fist, the blade always comes out of the BOTTOM of the fist, the tip is always LOWER than the fist. The tip never points up, never points level at the LEFT edge, never points backward. The dagger never spins, never flips and never turns inside the hand; the fingers stay closed. It is NOT a straight forward thrust and NOT a sword cut. Exactly one short dagger, always in the RIGHT fist. The LEFT hand is always EMPTY and never touches it. The sheath on the belt stays empty. CLOTHES: the hood has only a SHORT shoulder collar ending at the ribs, with a thin brass line at its edge. It stays exactly this short in every frame: it never grows, never flies up, no long cloth hangs behind him. The dark vest, belts, sheath and trousers are fully visible from behind in every frame. Quick and light."),
 ("friar","僧侶（大地色）",3,"front","green","sprite","he","the hooded friar",
  "a flat wide-brimmed brown cap with ONE round yellow gem in the centre of the band, worn over a brown cloth hood that covers only the head and the tops of the shoulders; the face is completely black shadow with only two small warm glowing eyes; a plain light-tan monk's robe with wide sleeves and a brown rope belt with a hanging end; dark-brown shoes. Earth tones only. No beard, no visible skin on the face, no weapon.",
  "Standing upright and still, both hands hidden together inside the wide sleeves in front of the belly, head slightly lowered.",
@@ -118,6 +118,7 @@ DONE = {c[0] for c in C} - {"duke", "ted"}  # 使用者已定案的站姿
 
 # 全部用「編輯底圖」，不從零生成：底圖已有正確比例與畫風。規則見 docs/handoff/BATTLE_ART_RULES.md
 def still(c):
+    if c[0] in REPOSE: return REPOSE[c[0]]
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]
     if v == "back":
@@ -139,10 +140,24 @@ REMOVE everything that belonged to the old character: {OLD[v]}.
 
 An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. {back} No ground, no shadow, no effects, no text.
 """
+# 站姿已有成品、只改姿勢的角色：直接編輯自己的站姿圖，其餘不動
+REPOSE = {"chip": """Edit this image. Change ONLY the character's RIGHT arm (the arm on the RIGHT side of the image) and the dagger in it. Everything else stays exactly the same: hood, short shoulder cape, vest, belts, empty sheath, left arm, legs, boots, head size, body size, position in the frame, outlines, colours and the flat pure magenta #FF00FF background.
+
+NEW RIGHT ARM: raised out to the RIGHT side of the image, away from the body. The elbow is slightly bent, the forearm is roughly level, the fist is at shoulder height with only empty magenta background around it. Same cream-white rolled-up sleeve, same brown leather bracer, bare hand.
+
+NEW GRIP: the fist holds the same short dagger in a REVERSE GRIP, exactly like holding an ice pick to stab downward:
+- the round pommel sticks out at the TOP of the fist, beside the thumb
+- the small brass guard is directly BELOW the fist, beside the little finger
+- the blade comes out of the BOTTOM of the fist and hangs straight DOWN, tip pointing to the ground
+- the fingers are closed around the grip
+The blade does NOT point up, does NOT point left or right, and is NOT held like a sword.
+
+Exactly one dagger. Delete the old right arm and the old dagger near the hip completely, and redraw the hip, belt pouch and background behind them. The whole dagger and arm stay inside the frame, far from the edges. Still seen from behind at the same angle, face hidden. No ground, no shadow, no effects, no text.
+"""}
 OLD = {"back":"the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard", "front":"the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe"}
 
-T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
-KIND = {"gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
+T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "knife": ((0.4,1.0,1.3,2.0,3.2)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
+KIND = {"chip":"knife","gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
 def video(c):
     i,n,ch,v,bg,ref,p,who,look,pose,act,rule = c
     he,his,him,He,His = PR[p]; bn,hx = BG[bg]; t = T[KIND.get(i,"norm")]
@@ -179,7 +194,9 @@ def main():
         for c in [c for c in C if c[2]==ch]:
             r1 = "base_back.png" if c[3]=="back" else "bandit_still.png"
             r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
-            done = c[0] in DONE
+            done = c[0] in DONE and c[0] not in REPOSE
+            own = c[0] in REPOSE
+            if own: r1, r2t = f"{c[0]}_still.png（他自己目前的站姿圖）", "，只放這一張"
             face = "背面・朝左上" if c[3]=="back" else "正面・朝右下"
             s,v = still(c), (video(c) if c[10] else None)
             md += [f"\n## {T1}｜{c[1]}｜{face}\n", f"參考圖：① {r1}{r2t}\n", "### 1. 站姿（16:9）\n```\n"+s+"```\n", "### 2. 攻擊影片（第一格放站姿圖）\n```\n"+v+"```\n" if v else ""]
