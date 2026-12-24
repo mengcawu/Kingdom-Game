@@ -78,15 +78,38 @@ THE LETTERS: thick, heavy, carved-looking letters in warm ivory white, flat colo
 
 THE SWORD: one long straight sword lies perfectly HORIZONTAL below the line of letters, like an underline for the whole title: pommel and grip at the left end, the point at the right end. There is a clear empty gap between the sword and the letters. The sword does not touch, cross, cover or pierce any letter, and no letter is made out of a sword. It passes in front of the lower point of the shield.
 
-THE EMBLEM BEHIND THE LETTERS, darker and simpler than the letters, drawn like an old woodcut or engraved crest in only a few flat colours:
-- a proud ash-grey HAWK, seen from the front, its head and breast above the middle of the title, turned to the left, sharp hooked beak, one amber eye, both wings stretched far out to the left and right above the letters, as wide as the whole title; long blade-like feathers with fine engraved lines, worn and broken a little at the edges
+THE EMBLEM BEHIND THE LETTERS, darker and simpler than the letters, painted in clean anime cel style with smooth colours, no hatching, no engraving lines, no grain:
+- a proud ash-grey HAWK, seen from the front, its head and breast above the middle of the title, turned to the left, sharp hooked beak, one amber eye, both wings stretched far out to the left and right above the letters, as wide as the whole title; long blade-like feathers few, large and clearly separated
 - behind it one midnight-blue KITE SHIELD with a worn dark-iron rim, centred behind the third character, only its pointed bottom showing below the letters
 - small touches of old gold on the beak, the rim and a few feather edges
 
-STYLE: high-end logo of a big fantasy adventure game: bold, clean shapes, strong silhouette, strong contrast between ivory letters and dark emblem, readable even when small. Flat graphic crest, not a 3D render, not a photo, not a cartoon mascot, no plastic shine, no glow, no lens flare.
+STYLE: high-end logo of a big fantasy adventure game: bold, clean shapes, strong silhouette, strong contrast between ivory letters and dark emblem, readable even when small. Painted like a Japanese fantasy anime film from the early 2000s, not a print, not a 3D render, not a photo, not a cartoon mascot, no plastic shine, no glow, no lens flare.
 ORIGINAL design: no ring or circle around the title, no dragon, no triangles, no winged sword hilt, no copy of any existing game logo, no trademark sign, no English letters.
 BACKGROUND: one completely flat, even, pure green colour (#00FF00) everywhere around the logo and in the gaps between the feathers. No gradient, no shadow, no scenery, no green on the logo itself.
 FRAME: 16:9, the whole logo visible, nothing cut off, a little free space on all sides."""
+LOGO_FIX = """FIRST IMAGE = the finished game logo. Its design is approved: keep the composition, the five Chinese characters 灰鷹騎士團 with every stroke, the hawk, the shield, the horizontal sword, and the size and position of every part exactly as they are.
+SECOND IMAGE = the title screen of the game, a frame from its anime opening. The logo will be placed in the sky at the upper left of this picture.
+THIRD IMAGE = LORN, the hero, from the same anime opening.
+
+TASK: REPAINT the logo from the first image so that it looks as if the SAME ARTIST who painted the second and third image had painted it, with the same lines, the same way of shading and the same light. Change only the drawing style, never the design.
+
+REMOVE from the first image:
+- all hatching, engraving lines and scratch lines on the feathers, the shield and the sword
+- all grain, speckles, grit and rough print texture
+- the thick black double outline around the letters and the emblem
+- the many tiny details in the feathers
+
+PAINT IT LIKE THE SECOND AND THIRD IMAGE:
+- LINES: thin, clean, smooth, dark blue-brown ink lines, the same thickness as the lines on Lorn's armour. Not pure black.
+- HAWK: painted like an animal in an anime film: large, simple, clearly separated feathers, each with one flat base colour, one soft-edged shadow colour and here and there one light edge. Ash grey with a little blue.
+- METAL: the shield and the sword are painted like Lorn's shoulder plate and sword in the third image: smooth steel, soft gradients, a few clear highlights. The shield has the deep blue of Lorn's cape.
+- LETTERS: smooth ivory, a clean narrow bevel, one light side and one soft shadow side, only a few small chips. Only one thin dark blue-brown line around them.
+- LIGHT: the sunrise of the second image. Warm peach-gold light comes from BELOW RIGHT and touches the lower edges of the wings, the sword and the letters. The shadow sides are cool blue-violet, like the sky and the mountains in the second image. No neutral grey, no black areas.
+- CONTRAST: a little softer than now, the same contrast as the figures in the second image. The letters stay the brightest and clearest part.
+
+Do not paint the landscape, the sky or the people of the second image. No new objects, no other text.
+BACKGROUND: one completely flat, even, pure green colour (#00FF00) around the logo and in all gaps. No glow, no shadow on it, no green on the logo.
+FRAME: 16:9, the same layout as the first image."""
 VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the named parts move, crisp drawings, flat colours. Exactly the same face, clothes, colours and lines as the first frame. No new people, no cuts, no text, no 3D look, no realistic video, no morphing. Mouth stays closed. No dialogue, no singing."
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
@@ -243,8 +266,8 @@ for n, t, sec, ref, st, vd, note in S:
     fig = f"<figure><img alt='參考圖' src='data:image/jpeg;base64,{b64('ref_backs.png')}'><figcaption>ref_backs.png，長按或按右鍵存圖</figcaption></figure>" if ref == "backs" else ""
     cards.append((n, f"<section{' class=first' if n == '02' else ''}><h2>{n}　{t}</h2><p class=s>{sec} 秒　存檔名：{save}</p>{f'<p>{note}。</p>' if note else ''}<p>附圖：{att}</p>{fig}{b}</section>"))
 cards.sort(key=lambda c: (c[0] != "02", c[0]))
-md += ["\n## 標題 LOGO：灰鷹騎士團（字和圖一張完成）\n", "附圖：① logo_layout.png（排版底稿）、② 第 02 鏡（洛恩）　存檔名：logo.png\n```\n" + LOGO + "\n```\n"]
-cards.append(("98", f"<section><h2>標題 LOGO：灰鷹騎士團</h2><p>字和圖一張完成，存檔名 logo.png。附圖：① 下面這張排版底稿、② 第 02 鏡（洛恩）。遊戲裡疊在 8 秒選單循環上。</p><figure><img alt='標題排版底稿' src='data:image/png;base64,{base64.b64encode(open(O + 'logo_layout.png', 'rb').read()).decode()}'><figcaption>logo_layout.png，長按或按右鍵存圖。</figcaption></figure>{box('標題 LOGO（16:9）', LOGO)}</section>"))
+md += ["\n## 標題 LOGO：灰鷹騎士團（字和圖一張完成）\n", "附圖：① logo_layout.png（排版底稿）、② 第 02 鏡（洛恩）　存檔名：logo.png\n```\n" + LOGO + "\n```\n", "### 修圖：構圖不動，只換成片頭的畫法\n附圖：① 已出的 logo（art/logo_v1.webp）、② 選單畫面、③ 第 02 鏡（洛恩）\n```\n" + LOGO_FIX + "\n```\n"]
+cards.append(("98", f"<section><h2>標題 LOGO：灰鷹騎士團</h2><p>字和圖一張完成，存檔名 logo.png。附圖：① 下面這張排版底稿、② 第 02 鏡（洛恩）。遊戲裡疊在 8 秒選單循環上。</p><figure><img alt='標題排版底稿' src='data:image/png;base64,{base64.b64encode(open(O + 'logo_layout.png', 'rb').read()).decode()}'><figcaption>logo_layout.png，長按或按右鍵存圖。</figcaption></figure>{box('標題 LOGO（16:9）', LOGO)}<p><b>修圖：構圖不動，只換成片頭的畫法。</b>附圖：① 剛出的 logo、② 選單畫面、③ 第 02 鏡（洛恩）。</p>{box('LOGO 換畫法（16:9，存檔名 logo.png）', LOGO_FIX)}</section>"))
 md += ["\n## 音樂（SUNO 自訂模式）\n", "160 BPM 時一小節剛好 1.5 秒，每一鏡都切在小節線上。出歌後由遊戲端依小節剪成 21 秒。\n", "### Style\n```\n" + MUS_STYLE + "\n```\n", "### Exclude\n```\n" + MUS_EX + "\n```\n", "### Lyrics（只放段落標記）\n```\n" + MUS_LY + "\n```\n", "## 音樂 B 版：交響進行曲\n", "### Style\n```\n" + MUS_STYLE_B + "\n```\n", "### Exclude\n```\n" + MUS_EX_B + "\n```\n", "### Lyrics\n```\n" + MUS_LY_B + "\n```\n"]
 cards.append(("99", f"<section><h2>音樂（SUNO）</h2><p class=s>自訂模式。160 BPM 時一小節 1.5 秒，每一鏡都切在小節線上。</p>{box('Style', MUS_STYLE)}{box('Exclude Styles', MUS_EX)}{box('Lyrics（只放段落標記）', MUS_LY)}</section>")); cards.append(("99b", f"<section><h2>音樂 B 版（SUNO）</h2><p class=s>交響進行曲，不用電吉他和爵士鼓。一樣 160 BPM。</p>{box('Style', MUS_STYLE_B)}{box('Exclude Styles', MUS_EX_B)}{box('Lyrics（只放段落標記）', MUS_LY_B)}</section>"))
 open(O + "PROMPTS.md", "w").write("\n".join(md))
