@@ -20,18 +20,44 @@ var lv := {}
 var pops: Array = []
 var stat = null  # 狀態畫面正在看的人
 var _hd: Node2D
+var _ic := Node2D.new()  # 會縮放的圖示（邊緣乾淨的像素縮放）
+var _top := Node2D.new()  # 蓋在頭像上的框
+var menu_t := 0.0  # 選單打開多久
+var sel_t := 0.0  # 目前這顆選了多久
+var list_t := 0.0
+var goal_t := 0.0
+var fore_t := 0.0
+var ghosts: Array = []  # 按下去的那顆：放大淡出
+var _last := -1
 
 
 func _ready() -> void:
 	_hd = G.hd_layer(self, _paint_hd)
+	_top.draw.connect(_paint_top)
+	add_child(_top)
+	G.crisp(_ic)
+	_ic.draw.connect(_paint_ic)
+	add_child(_ic)
 
 
 func _process(delta: float) -> void:
 	for p in pops:
 		p.t += delta
 	pops = pops.filter(func(p): return p.t < 0.9)
+	menu_t = menu_t + delta if not menu.is_empty() else 0.0
+	list_t = list_t + delta if not list.is_empty() else 0.0
+	goal_t = goal_t + delta if not goal_lines.is_empty() else 0.0
+	fore_t = fore_t + delta if not forecast.is_empty() else 0.0
+	var now := menu_i if not menu.is_empty() else 100 + list_i if not list.is_empty() else -1
+	sel_t = sel_t + delta if now == _last else 0.0
+	_last = now
+	for g in ghosts:
+		g.t += delta
+	ghosts = ghosts.filter(func(g): return g.t < 0.24)
 	queue_redraw()
 	_hd.queue_redraw()
+	_top.queue_redraw()
+	_ic.queue_redraw()
 
 
 func pop(p: Vector2, s: String, c: Color) -> void:
@@ -74,6 +100,8 @@ func cross(c: Vector2, items: Array, def := 0) -> int:
 				menu_i = hov
 			if items[menu_i].on:
 				got = menu_i
+				if not G.turbo:
+					ghosts.append({"ic": "ui/m_" + items[menu_i].ic, "c": _menu_rect(menu_i).get_center(), "t": 0.0})
 				G.sfx("ok")
 				break
 			G.sfx("cancel")
@@ -171,29 +199,24 @@ func _draw() -> void:
 		_draw_info()
 	if not forecast.is_empty():
 		_draw_forecast()
-	for i in menu.size():
-		if menu[i].is_empty():
-			continue
-		var r := _menu_rect(i)
-		var sel := i == menu_i
-		var q := (r.get_center() - Vector2(22, 22)).round()
-		draw_texture(G.tex("ui/m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"]), q)  # 藍＝能用，紅＝不能用
-		if sel:
-			draw_rect(Rect2(q - Vector2(2, 2), Vector2(48, 48)), Color8(255, 246, 214), false, 2)
 	if not menu.is_empty():  # 選中的指令名稱
 		var s: String = menu[menu_i].s
 		var w := G.width(s, 16) + 16
 		var p := (menu_c + Vector2(-w / 2, 82)).round()
-		G.panel(self, Rect2(p, Vector2(w, 24)), Color8(58, 40, 26))
+		G.box(self, "k_name", Rect2(p - Vector2(12, 1), Vector2(w + 24, 26)), Vector2(16, 6))
 		G.text(self, p + Vector2(8, 4), s, 16, G.GOLD if menu[menu_i].on else G.DIM)
 	if not list.is_empty():
-		G.panel(self, Rect2(46, 44, 420, 40 + ceili(list.size() / 2.0) * 36))
+		var lr := Rect2(46, 44, 420, 40 + ceili(list.size() / 2.0) * 36)
+		_open(list_t, lr.get_center())
+		G.panel(self, lr)
+		draw_rect(Rect2(62, 70, 388, 1), G.BRONZE_D)
 		G.text(self, Vector2(60, 52), "道具", 16, G.GOLD)
 		for i in list.size():
 			var r := _list_rect(i)
 			if i == list_i:
-				draw_rect(r, Color8(84, 52, 26))
-			_draw_item(r.position + Vector2(4, 5), DB.ITEM[list[i]].ic, DB.ITEM[list[i]].name, DB.effect(DB.ITEM[list[i]])[0], DB.effect(DB.ITEM[list[i]])[1])
+				G.glow_row(self, r)
+			_draw_item(r.position + Vector2(4 + (2 if i == list_i else 0), 5), DB.ITEM[list[i]].ic if i != list_i or list_t < 0.12 else "", DB.ITEM[list[i]].name, DB.effect(DB.ITEM[list[i]])[0], DB.effect(DB.ITEM[list[i]])[1])
+		draw_set_transform(Vector2.ZERO)
 	if msg != "":
 		var w := G.width(msg, 16) + 32
 		var r := Rect2((512 - w) / 2, 236, w, 34)
@@ -203,10 +226,14 @@ func _draw() -> void:
 		var q: Vector2 = p.p + Vector2(-20, -40 - 18 * minf(p.t * 3, 1))
 		G.text(self, q, p.s, 16, p.c, HORIZONTAL_ALIGNMENT_CENTER, 40)
 	if not goal_lines.is_empty():
-		G.panel(self, Rect2(86, 60, 340, 60 + goal_lines.size() * 26))
+		var gr := Rect2(86, 60, 340, 60 + goal_lines.size() * 26)
+		_open(goal_t, gr.get_center())
+		G.panel(self, gr)
+		draw_rect(Rect2(116, 93, 280, 1), G.BRONZE_D)
 		G.text(self, Vector2(86, 72), "任務目標", 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
 		for i in goal_lines.size():
 			G.text(self, Vector2(116, 102 + i * 26), goal_lines[i], 16)
+		draw_set_transform(Vector2.ZERO)
 	if not lv.is_empty():
 		_draw_lv()
 	if not ban.is_empty():
@@ -214,9 +241,65 @@ func _draw() -> void:
 	if hint != "" and forecast.is_empty() and list.is_empty() and ban.is_empty() and msg == "":
 		var w := G.width(hint, 11) + 24
 		var r := Rect2((512 - w) / 2, 4, w, 21)
-		draw_rect(r, Color(0.06, 0.05, 0.07, 0.86))
-		draw_rect(r, G.BRONZE, false, 1)
+		G.box(self, "k_name", r.grow_individual(8, 1, 8, 1), Vector2(16, 6), Color(0.62, 0.72, 1.0))
 		G.text(self, r.position + Vector2(12, 5), hint, 11, G.GOLD)
+
+
+## 面板打開：從九成大彈到定位
+func _open(t: float, c: Vector2) -> void:
+	var k := lerpf(0.86, 1.0, ease(clampf(t / 0.13, 0, 1), 0.35))
+	draw_set_transform(c * (1 - k), 0, Vector2(k, k))
+
+
+func _breath() -> float:
+	return 0.5 - 0.5 * cos(sel_t * 5.6)
+
+
+## 選中的按鈕：慢慢放大縮小、背後金光跟著亮、每隔一會兒一道斜光掃過
+func _paint_ic() -> void:
+	if hide_all or stat:
+		return
+	var order := range(menu.size())
+	if not menu.is_empty():
+		order.erase(menu_i)
+		order.append(menu_i)
+	for i in order:
+		if menu[i].is_empty():
+			continue
+		var t := clampf((menu_t - i * 0.018) / 0.16, 0, 1)
+		var b := 1.0 + 1.9 * pow(t - 1, 3) + 0.9 * pow(t - 1, 2)  # 從中心彈出去，稍微過頭再回來
+		var p: Vector2 = menu_c + OFF[i] * b
+		var sel: bool = i == menu_i
+		var k := lerpf(0.4, 1.0, t)
+		if sel:
+			k *= 1.04 + 0.09 * _breath()
+			var gs := 72.0 * (1.0 + 0.12 * _breath())
+			_ic.draw_texture_rect(G.tex("ui/k_glow"), Rect2(p - Vector2(gs, gs) / 2, Vector2(gs, gs)), false, Color(1, 1, 1, (0.45 + 0.5 * _breath()) * t))
+		else:
+			_ic.draw_rect(Rect2(p - Vector2(19, 19), Vector2(44, 44)), Color(0, 0, 0, 0.30 * t))
+		var r := Rect2(p - Vector2(22, 22) * k, Vector2(44, 44) * k)
+		_ic.draw_texture_rect(G.tex("ui/m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"]), r, false, Color(1, 1, 1, t) if sel else Color(0.80, 0.80, 0.86, t))  # 藍＝能用，紅＝不能用
+		if sel:
+			G.shine(_ic, r.grow(-3 * k), fmod(sel_t, 1.9) / 0.5)
+	if not list.is_empty() and list_t >= 0.12:
+		var k := 1.04 + 0.10 * _breath()
+		var p := _list_rect(list_i).position + Vector2(6 + 14, 5 + 12)
+		_ic.draw_texture_rect(G.tex("ui/ic_" + DB.ITEM[list[list_i]].ic), Rect2(p - Vector2(14, 12) * k, Vector2(28, 24) * k), false)
+		var bob := 1.5 * sin(Time.get_ticks_msec() / 1000.0 * 6)
+		_ic.draw_texture(G.tex("ui/k_arrow"), _list_rect(list_i).position + Vector2(-7 + bob, 10))
+	for g in ghosts:
+		var q: float = g.t / 0.24
+		var k := 1.13 + 0.55 * ease(q, 0.4)
+		_ic.draw_texture_rect(G.tex(g.ic), Rect2(g.c - Vector2(22, 22) * k, Vector2(44, 44) * k), false, Color(1.3, 1.2, 1.0, 1 - q))
+
+
+func _paint_top() -> void:
+	if hide_all:
+		return
+	if stat:
+		G.box(_top, "k_panel", Rect2(8, 6, 144, 144), Vector2(14, 14))
+	elif not lv.is_empty():
+		G.box(_top, "k_panel", Rect2(115, 87, 102, 102), Vector2(14, 14))
 
 
 func _draw_info() -> void:
@@ -295,7 +378,8 @@ func _draw_status() -> void:
 
 
 func _draw_item(p: Vector2, ic: String, s: String, lab: String, v: int) -> void:
-	draw_texture(G.tex("ui/ic_" + ic), p)
+	if ic != "":
+		draw_texture(G.tex("ui/ic_" + ic), p)
 	G.text(self, p + Vector2(36, 5), s, 16)
 	G.effect(self, p + Vector2(130, 5), lab, v)
 
@@ -318,6 +402,7 @@ func _paint_hd(c: Node2D) -> void:
 
 func _draw_forecast() -> void:
 	var r := forecast_rect()
+	_open(fore_t, r.get_center())
 	G.panel(self, r)
 	var a = forecast.a
 	var t = forecast.t
@@ -338,6 +423,7 @@ func _draw_forecast() -> void:
 		G.text(self, p + Vector2(90, 38), "HIT·%d%%" % DB.hit_rate(u, q[1], stage.terrain(q[1].cell), stage.terrain(u.cell)), 11, G.LAB)
 	draw_rect(Rect2(r.position + Vector2(169, 10), Vector2(1, 54)), G.BRONZE_D)
 	G.text(self, r.position + Vector2(0, 76), "再點一次目標，或按確定鍵攻擊", 11, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_lv() -> void:
@@ -359,8 +445,11 @@ func _draw_banner() -> void:
 	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.04, 0.35 * a))
 	var h := roundf(52 * a)
 	draw_rect(Rect2(0, 144 - h / 2, 512, h), Color8(22, 30, 52) if ban.side == 0 else Color8(56, 18, 16))
-	for y in [144 - h / 2, 144 + h / 2 - 1]:
-		draw_rect(Rect2(0, y, 512, 1), G.BRONZE)
+	for k in 4:  # 中間亮、兩端暗
+		draw_rect(Rect2(k * 64, 144 - h / 2, 512 - k * 128, h), Color(1.0, 0.86, 0.6, 0.035))
+	if h > 18:
+		for y in [144 - h / 2, 144 + h / 2 - 9]:
+			draw_texture_rect(G.tex("ui/k_band"), Rect2(0, y, 512, 9), true)
 	var s: String = ban.s
 	var w := G.width(s, 16) * 2
 	var o := (1 - v) * 420 if v < 1 else 0.0

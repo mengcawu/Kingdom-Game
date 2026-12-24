@@ -5,6 +5,7 @@ extends SceneTree
 class U:
 	var id := ""
 	var uname := ""
+	var art := ""
 	var lv := 9
 	var hp := 80
 	var hp_max := 106
@@ -17,6 +18,7 @@ func _init() -> void:
 func _u(id: String, n: String, hp := 80) -> U:
 	var u := U.new()
 	u.id = id
+	u.art = id
 	u.uname = n
 	u.hp = hp
 	return u

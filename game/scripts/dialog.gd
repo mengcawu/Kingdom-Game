@@ -163,11 +163,14 @@ func _draw() -> void:
 			var a := 0.90 - absf(q - 7.5) / 7.5 * 0.42
 			draw_rect(Rect2(q * 32, y0 + k, 32, 1), Color(0.16, 0.07, 0.13, a))
 	draw_rect(Rect2(0, y0 + 22, 512, 70), Color(0.045, 0.04, 0.065, 0.86))
-	for l in [[y0, G.BRONZE_D], [y0 + 1, G.BRONZE], [y0 + 22, G.BRONZE_D]]:
+	draw_texture_rect(G.tex("ui/k_tile"), Rect2(0, y0 + 22, 512, 70), true)
+	for l in [[y0, G.BRONZE_D], [y0 + 1, G.BRONZE], [y0 + 21, Color(0, 0, 0, 0.5)], [y0 + 22, G.BRONZE], [y0 + 23, G.BRONZE_D]]:
 		draw_rect(Rect2(0, l[0], 512, 1), l[1])
 	if phase == 1:
 		return
 	if name_s != "":
+		var nw := G.width(name_s, 16) + 56
+		G.box(self, "k_name", Rect2(roundf(256 - nw / 2), y0 - 1, nw, 26), Vector2(16, 6))
 		G.text(self, Vector2(0, y0 + 4), name_s, 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	var left := int(shown)
 	var yy := y0 + 29
@@ -177,10 +180,14 @@ func _draw() -> void:
 		G.text(self, Vector2(22, yy), l.left(left), 16)
 		left -= l.length()
 		yy += 20
-	if shown >= total and fmod(_t, 0.7) < 0.42:
+	if shown >= total:  # 往下的小箭頭，上下輕輕浮動
+		var o := roundf(1.5 + 1.5 * sin(_t * 6.0))
+		for i in 6:
+			draw_rect(Rect2(490 + i, 272 + i + o, 13 - i * 2, 1), Color8(20, 12, 10))
 		for i in 5:
-			draw_rect(Rect2(492 + i, 277 + i, 9 - i * 2, 1), G.GOLD)
+			draw_rect(Rect2(492 + i, 272 + i + o, 9 - i * 2, 1), [Color8(255, 246, 206), G.GOLD, G.GOLD, G.BRONZE, G.BRONZE][i])
 	if skippable:
 		var r := _skip_rect()
-		draw_rect(r, Color(0.05, 0.045, 0.06, 0.6))
+		G.box(self, "k_slim", r, Vector2(5, 5), Color(1, 1, 1, 0.7))
+		draw_rect(r.grow(-3), Color(0.05, 0.045, 0.06, 0.6))
 		G.text(self, r.position + Vector2(0, 4), "略過 >>", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)

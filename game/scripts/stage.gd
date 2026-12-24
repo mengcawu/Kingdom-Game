@@ -16,6 +16,7 @@ var H := 0
 var map_id := ""
 var world := Node2D.new()
 var tint := CanvasModulate.new()
+var ground: Image
 var marks := Node2D.new()
 var units: Array = []
 var chests: Array = []  # {cell, items, open, node}
@@ -89,8 +90,13 @@ func load_map(id: String) -> void:
 	var g := Sprite2D.new()
 	g.centered = false
 	g.texture = G.tex("maps/%s" % id)
+	ground = g.texture.get_image()
 	G.crisp(g)
 	world.add_child(g)
+	var alive := Node2D.new()
+	alive.set_script(preload("res://scripts/mapalive.gd"))
+	world.add_child(alive)
+	alive.setup(self, id)
 	world.add_child(marks)
 	var ov: Texture2D = G.tex("maps/%s_over" % id)
 	for r in H:  # 第 r 列物件高出自己那格的部分：蓋住站在上一列的人
@@ -109,6 +115,7 @@ func load_map(id: String) -> void:
 func add_unit(id: String, c: Vector2i, side := 0) -> Unit:
 	var u := Unit.new()
 	u.setup(id, c, side)
+	u.ground = ground
 	world.add_child(u)
 	units.append(u)
 	return u
@@ -218,22 +225,29 @@ func _draw_marks() -> void:
 		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20), a + 0.06))
 	for c in goal_cells:
 		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color((chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20)).lightened(0.25), 0.5 + a), false, 2.0)
-	for c in range_cells:
-		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(1.0, 0.98, 0.86, a))
-	for c in hit_cells:
-		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(0.92, 0.20, 0.12, a + 0.08))
-	if show_cursor:
-		var o := Vector2(cursor * T)
-		var g := 1.0 if int(Time.get_ticks_msec() / 280) % 2 else 0.0
-		for q in [[Vector2(g, g), 1, 1], [Vector2(T - g, g), -1, 1], [Vector2(g, T - g), 1, -1], [Vector2(T - g, T - g), -1, -1]]:
-			for w in [[Color8(30, 19, 14), 12, 4], [Color8(255, 236, 170), 11, 2]]:
-				var p: Vector2 = o + q[0] + (Vector2(q[1], q[2]) if w[2] == 2 else Vector2.ZERO)
-				marks.draw_rect(Rect2(p, Vector2(w[1] * q[1], w[2] * q[2])).abs(), w[0])
-				marks.draw_rect(Rect2(p, Vector2(w[2] * q[1], w[1] * q[2])).abs(), w[0])
+	_zone(range_cells, Color(1.0, 0.96, 0.78), a)
+	_zone(hit_cells, Color(0.95, 0.20, 0.12), a + 0.08)
+	if show_cursor:  # 四角金扣，平滑地一張一縮
+		var g := 1.6 * (0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 5.6)) - 0.8
+		for q in 4:
+			var f := Vector2(q % 2, q / 2)
+			marks.draw_set_transform(Vector2(cursor * T) + f * T + (Vector2(1, 1) - f * 2) * g, 0, Vector2(1, 1) - f * 2)
+			marks.draw_texture(G.tex("ui/k_cur"), Vector2.ZERO)
+		marks.draw_set_transform(Vector2.ZERO)
 
 
-# ---- 尋路 ----
-## 回傳 {格子: 前一格}；可穿過自己人，不能停在別人身上
+## 範圍格：每格中間淡、邊上濃，整片外緣描一道亮邊
+func _zone(cells, col: Color, a: float) -> void:
+	for c in cells:
+		var o := Vector2(c * T)
+		marks.draw_rect(Rect2(o, Vector2(T, T)), Color(col, a * 0.55))
+		for k in 3:
+			marks.draw_rect(Rect2(o + Vector2(k, k) + Vector2(0.5, 0.5), Vector2(T - k * 2 - 1, T - k * 2 - 1)), Color(col, a * (0.75 - k * 0.22)), false, 1.0)
+		for d in [[Vector2i.UP, Rect2(0, 0, T, 2)], [Vector2i.DOWN, Rect2(0, T - 2, T, 2)], [Vector2i.LEFT, Rect2(0, 0, 2, T)], [Vector2i.RIGHT, Rect2(T - 2, 0, 2, T)]]:
+			if not cells.has(c + d[0]):
+				marks.draw_rect(Rect2(o + d[1].position, d[1].size), Color(col.lightened(0.25), 0.45 + a))
+
+
 func reach(u) -> Dictionary:
 	var r := _reach(u, true)
 	r.merge(_reach(u, false), true)  # 繞得過去就繞，不從同伴身上穿過

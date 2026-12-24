@@ -1,4 +1,5 @@
 extends Node2D
+## 人物在地圖上要最跳：提高彩度與反差，外面多加四分之一像素的黑邊（地景一律沒有黑框）
 ## 地圖單位：四方向踏步圖（每方向 4 格）與戰鬥數值。待機也原地踏步，全體共用同一個時鐘。
 
 const DIRS := {"down": "front", "up": "back", "left": "side", "right": "right"}
@@ -42,6 +43,10 @@ var light := false  # 樹林不減速
 var mark := false: set = _set_mark  # 頭上的金色箭頭：倒下就會失敗、又和別人長得像的人
 var way := ""  # 敵方的進攻路線（章節自訂）
 var bar := Node2D.new()
+var foot := Node2D.new()  # 蓋過鞋底的草
+var ground: Image  # 這張地圖的地面圖；腳邊的草直接取那個位置的顏色
+var _blades: Array = []
+var _bcell := Vector2i(-99, -99)
 var wid := ""  # 目前兵器的道具 id（能換兵器的人才有）
 var wpn := ""
 var wic := ""
@@ -74,9 +79,9 @@ func setup(uid: String, c: Vector2i, s := 0) -> void:
 func _ready() -> void:
 	if _mat == null:
 		_mat = Shader.new()
-		_mat.code = "shader_type canvas_item; uniform float grey=0.0; uniform vec4 flash:source_color=vec4(1.0,1.0,1.0,0.0); uniform float cut=0.0;\n" + G.CRISP + "
-void fragment(){ vec4 c=texture(TEXTURE,crisp(UV,TEXTURE_PIXEL_SIZE)); c.rgb=pow(c.rgb/max(c.a,0.01),vec3(0.9)); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
-ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%16)/16.0; if(th<cut) c.a=0.0; COLOR=c; }"
+		_mat.code = "shader_type canvas_item; uniform float grey=0.0; uniform vec4 flash:source_color=vec4(1.0,1.0,1.0,0.0); uniform float cut=0.0; uniform float pop=1.20;\n" + G.CRISP + "
+void fragment(){ vec4 c=texture(TEXTURE,crisp(UV,TEXTURE_PIXEL_SIZE)); c.rgb=c.rgb/max(c.a,0.01); vec2 e=TEXTURE_PIXEL_SIZE*0.25; float n=max(max(texture(TEXTURE,crisp(UV+vec2(e.x,0.0),TEXTURE_PIXEL_SIZE)).a,texture(TEXTURE,crisp(UV-vec2(e.x,0.0),TEXTURE_PIXEL_SIZE)).a),max(texture(TEXTURE,crisp(UV+vec2(0.0,e.y),TEXTURE_PIXEL_SIZE)).a,texture(TEXTURE,crisp(UV-vec2(0.0,e.y),TEXTURE_PIXEL_SIZE)).a)); float g=dot(c.rgb,vec3(0.3,0.55,0.15)); c.rgb=clamp(mix(vec3(g),c.rgb,pop),0.0,1.0); c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.0-2.0*c.rgb),0.45)*1.06+0.012; c.rgb=mix(c.rgb,vec3(g)*0.72,grey); c.rgb=mix(c.rgb,flash.rgb,flash.a);
+c.rgb*=mix(vec3(1.0),vec3(0.80,0.84,0.70),smoothstep(0.74,1.0,UV.y)*0.6); ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%16)/16.0; c.rgb=mix(vec3(0.045,0.030,0.040),c.rgb,c.a); c.a=max(c.a,n); if(th<cut) c.a=0.0; COLOR=c; }"
 	sprite.material = ShaderMaterial.new()
 	sprite.material.shader = _mat
 	sprite.centered = false
@@ -85,6 +90,8 @@ ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%1
 	sprite.texture_filter = TEXTURE_FILTER_LINEAR
 	sprite.sprite_frames = _frames(art)
 	add_child(sprite)
+	foot.draw.connect(_draw_foot)
+	add_child(foot)
 	bar.z_index = 2  # 血條不被垛口、下一列的樹冠蓋住
 	bar.draw.connect(_draw_bar)
 	add_child(bar)
@@ -112,6 +119,7 @@ func _set_acted(v: bool) -> void:
 
 func _set_hp(v: int) -> void:
 	hp = clampi(v, 0, hp_max)
+	queue_redraw()
 	bar.queue_redraw()
 
 
@@ -120,7 +128,46 @@ func face(dir: String) -> void:
 	sprite.animation = dir
 
 
+## 腳下的影子：往右下拉長的落影，加上貼著鞋底的一圈暗。方向和地圖上的樹、房子一致
+func _draw() -> void:
+	if hp <= 0:
+		return
+	var c := Color(0.02, 0.04, 0.10, 0.30)
+	for e in [[24.0, 36.5, 15.0, 4.5], [20.5, 37.5, 11.0, 3.0]]:
+		if fly:
+			e = [22.0, 38.0, 11.0, 3.0]
+		for k in range(-5, 6):
+			var y: float = e[1] + k
+			var q: float = 1.0 - pow(k / e[3], 2)
+			if q > 0:
+				var w := roundf(e[2] * sqrt(q))
+				draw_rect(Rect2(roundf(e[0] - w), floorf(y), w * 2, 1), c)
+
+
+func _draw_foot() -> void:
+	if ground == null or moving or fly or hp <= 0:
+		return
+	if _bcell != cell:
+		_bcell = cell
+		_blades.clear()
+		for x in range(7, 34):
+			var p := cell * TILE + Vector2i(x, 39)
+			if p.y + 1 >= ground.get_height() or p.x >= ground.get_width() or p.x < 0 or p.y < 0:
+				continue
+			var g := ground.get_pixelv(p)
+			if g.g < g.r * 1.12 or g.g < g.b * 1.5:  # 只有草地才會長上來
+				continue
+			var n := absi((p.x * 7919 + p.y * 104729) % 9)
+			for j in [0, 1, 2, 2, 3, 3, 4, 1, 5][n]:
+				_blades.append([Vector2(x, 39 - j), g.darkened(0.28 - j * 0.09) if j < 3 else g.lightened(0.06 * j - 0.08)])
+	for b in _blades:
+		foot.draw_rect(Rect2(b[0], Vector2.ONE), b[1])
+
+
 func _process(_delta: float) -> void:
+	foot.visible = not moving
+	if _bcell != cell and not moving:
+		foot.queue_redraw()
 	var beat := WALK_BEAT if moving else IDLE_BEAT
 	sprite.frame = 1 if acted and not moving else int(Time.get_ticks_msec() / 1000.0 * Engine.time_scale / beat) % 4
 	z_index = 11 + 2 * ceili(position.y / TILE - 0.01)

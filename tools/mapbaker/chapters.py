@@ -9,7 +9,7 @@ import numpy as np
 from scipy import ndimage as nd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bake
-from bake import Baker, RAMP, T, hexs, ramp
+from bake import Baker, RAMP, SH, T, fine, hexs, kin, ramp
 
 RAMP["stone"] = hexs("25242a 3a3a42 52525a 6b6a70 858388 a19e9f bebab6")
 RAMP["cobble"] = hexs("2b2724 433d38 5a524b 70675d 877c70 a09586 b8ad9c")
@@ -32,6 +32,10 @@ RAMP["highland"] = hexs("1c2210 2c3416 414a1e 5a6028 757636 938e4a b2a862")
 RAMP["pinehigh"] = hexs("121a0c 1e2c14 2c401c 3c5424 50692e 6a8240 889c58")
 RAMP["winddim"] = hexs("17181c 1c1d22 212228 26272e")
 RAMP["wind"] = hexs("2c6a70 5cb4b0 b4f0e0 f0fffa")
+
+
+kin("pineb", "grass", .34); kin("pineo", "grass", .16); kin("pinehigh", "highland", .30)
+kin("roof", "dirt", .20); kin("roofb", "stone", .22); kin("roofg", "grass", .15); kin("plaster", "dirt", .14); kin("stone", "cobble", .30)
 
 
 def plan(w, h, *ops, fill="."):
@@ -138,6 +142,18 @@ PPp...o.....p.PPPP
 PPPu.....PQ..PPPPP
 PPPPPuPPPPPPPPPuPP
 PPPPPPPPQPPPPPPPPP""")),
+    "t": dict(seed=9, tent="canvasr", build=[("house", 11, 1, 4, "roof"), ("shed", 16, 1, 2, "wood")], rows=art(19, """
+PPp....f..........o
+PUP..RRRR..........
+Pp...RRRR....,,...l
+.f..........,,,,,,,
+...rrr.......,,,,,,
+=....r..===...bx...
+=====.====....L...S
+.=======...f...ii..
+..~~~~~...s......PP
+.~~~~~~~~.....C..PQ
+~~~~~~~~~~...p..PPP""")),
     "hall": dict(seed=17, build=[], rows=plan(18, 11, ("d", 1, 2, 16, 8), ("c", 7, 2, 4, 9), fill="D")),
 }
 MAPS["ch5n"] = {**MAPS["ch5"], "swap": dict(MAPS["ch5"]["swap"], wind="winddim")}  # 封印鬆動後：刻紋熄滅
@@ -159,9 +175,9 @@ class CBaker(Baker):
         self.base = ["".join(r) for r in g]
         self.owner = np.full((self.h, self.w), -1)
 
-    def own(self, row, before):
+    def own(self, row, before, w=(slice(None), slice(None))):
         """記錄這次畫上的像素屬於哪一列，之後切成前景。"""
-        self.owner[np.abs(self.img - before).sum(-1) > 0] = row
+        self.owner[w][np.abs(self.img[w] - before).sum(-1) > 0] = row
 
     def cellmask(self, chars):
         return np.kron(np.array([[c in chars for c in r] for r in self.base], float), np.ones((T, T))) > 0
@@ -171,11 +187,19 @@ class CBaker(Baker):
         if not m0.any():
             return
         hard = self.cellmask(CITY)
-        m = self.field(CITY, 1.5, 3) + (self.px - .5) * .25 > .5
-        m = np.where(hard, True, m) if m0.mean() > .8 else m
         v, gap = self.stones(13, .85, 1.15, .22, .13)
-        v = np.where(gap, .16, .50 + (v - .5) * .55 + (self.px - .5) * .08 + (self.noise(60) - .5) * .12)
-        self.img[m] = ramp("cobble", v, .2)[m]
+        m = self.field(CITY, 5, 5) + (self.tone - .5) * .62 > .5
+        m = np.where(hard, True, m) if m0.mean() > .8 else m
+        tone = self.tone
+        v = np.where(gap, .13, .50 + (v - .5) * .62 + (nd.gaussian_filter(self.px, .6) - .5) * .22 + (self.noise(60) - .5) * .12)
+        cr = self.noise(11, 7); crack = (np.abs(cr - .5) < .014) & (tone > .66) & ~gap  # 少數石板有裂紋
+        v = np.where(crack, v - .24, v); v = np.where(np.roll(crack, 1, 0) & ~crack & ~gap, v + .08, v)
+        self.img[m] = ramp("cobble", v, .12)[m]
+        edge = nd.distance_transform_edt(m); indoor = self.cellmask("dDc")
+        moss = m & ~indoor & (self.noise(30) + np.clip(1 - edge / 16, 0, 1) * .42 + (self.noise(6) - .5) * .5 > (.88 if "=" in "".join(self.base) or "." in "".join(self.base) else .95))
+        g = moss & gap; self.img[g] = ramp("grass", .34 + (self.px - .5) * .5)[g]
+        g = moss & nd.binary_dilation(gap) & ~gap & (self.px > .55); self.img[g] = ramp("grass", .52 + (self.px - .5) * .4)[g]
+        for k in (1, 2): q = np.zeros_like(m); q[k:] = m[k:] & ~m[:-k]; self.img[q & ~indoor] *= SH(.78)
         self.grassm &= ~m
         self.paved = m
         for ch, name, base in (("d", "wood", .42), ("c", "cloth", .46)):
@@ -200,8 +224,10 @@ class CBaker(Baker):
             q = (x + (r % 2) * (bw // 2))
             n = ((q // bw) * 37 + r * 91) % 17 / 17
             v = lum + (n - .5) * .22 - (y % bh) * .012 - (x * 0)
-            v = np.where((y % bh == bh - 1) | (q % bw == bw - 1), .12, v)
-            v = np.where((y % bh == 0) | (q % bw == 0), v + .10, v)
+            v = v + (((x * 7 + y * 13) % 11) / 11 - .5) * .07 + (((x // 3 * 5 + y // 2 * 3) % 7) / 7 - .5) * .06
+            v = np.where((y % bh == bh - 2) | (q % bw == bw - 2), v - .10, v)
+            v = np.where((y % bh == 0) | (q % bw == 0), v + .15, v)
+            v = np.where((y % bh == bh - 1) | (q % bw == bw - 1), .10, v)
             return v if top else v - np.clip(y / 90, 0, 1) * .25
         self.rect(x0, y0, x1, y1, name, f)
 
@@ -218,7 +244,7 @@ class CBaker(Baker):
                     self.blocks(X0, Y0 - 2, X1, Y0 + T)
                     for k in range(X0, X1, 1):
                         self.put(k, Y0 + T - 1, RAMP["stone"][0])
-                    self.img[Y0 + T:Y0 + T + 8, X0:X1] *= .6
+                    self.img[Y0 + T:Y0 + T + 8, X0:X1] *= SH(.6)
                     for q in range(X0 + 50, X1 - 20, 120):  # 旗幟
                         for j in range(28):
                             for i in range(14):
@@ -243,7 +269,7 @@ class CBaker(Baker):
                         self.blocks(X1 - 9, Y0 + k, X1 + 2, Y0 + k + 13, lum=.82, bh=13, bw=11, top=True)
                     if y + 1 < self.H and self.g[y + 1][x] == "G":  # 城門上緣看得到牆的厚度
                         self.blocks(X0, Y0 + T - 26, X1, Y0 + T, lum=.50)
-                    self.img[Y0:Y0 + T, X1 + 2:X1 + 10] *= .62
+                    self.img[Y0:Y0 + T, X1 + 2:X1 + 10] *= SH(.62)
                 elif c == "G" and y > 0 and self.g[y - 1][x] in "W^":
                     pass
                 elif c == "t":
@@ -268,7 +294,7 @@ class CBaker(Baker):
                                 self.put(X0 + 17 + i, top + 25 + j, RAMP["gold"][3] if e or (8 < j < 17 and abs(i - 7.5) < 4 - abs(j - 12.5)) else RAMP["roofb"][3 if i < 11 else 2])
                         self.img[top - 5:bot, X0:X0 + 50] += .3  # 和原本城牆同色的磚也算塔身，描邊才不會破
                         self.ink(k)
-                    self.img[a + 2:a + 9, X0:X0 + 50] *= .6
+                    self.img[a + 2:a + 9, X0:X0 + 50] *= SH(.6)
                     for yy in (a + 3, b - 15):
                         k = self.img.copy(); self.rect(X0 + 46, yy, X0 + 74, yy + 9, "wood", lambda i, j: .55 - (i % 7 == 0) * .25 - j * .03); self.ink(k)
         # 垂直方向的石門洞（第 4 章：牆面中的大門）
@@ -295,7 +321,7 @@ class CBaker(Baker):
                 if (x + dx, y + dy) not in P: continue
                 k = 0 if dx or dy else 2
                 m |= (wx > X - 10 - k) & (wx < X + dx * T + 10 + k) & (wy > Y - 17) & (wy < Y + dy * T + 15)
-        m = nd.binary_opening(m, iterations=2)
+        m = nd.gaussian_filter(m.astype(float), 2.2) + (self.n3 - .5) * .22 > .5
         depth = np.zeros((self.h, self.w)); run = np.zeros(self.w)  # 從崖頂往下幾像素
         for y in range(self.h):
             run = np.where(m[y], run + 1, 0); depth[y] = run
@@ -304,7 +330,7 @@ class CBaker(Baker):
             run = np.where(m[y], run + 1, 0); below[y] = run
         sh = np.zeros_like(m)
         for k in range(1, 9): sh[k:, k // 2:] |= m[:-k, :self.w - k // 2]
-        self.img[sh & ~m] *= .56
+        self.img[sh & ~m] *= SH(.56)
         st, gap = self.stones(13, 1.1, .85, .46, .07)
         st2, gap2 = self.stones(6, .8, 1.4, .46, .12)
         rel = np.clip(depth / 26, 0, 1)
@@ -312,8 +338,7 @@ class CBaker(Baker):
         v = np.where(gap2, v - .12, v); v = np.where(gap, .10, v)
         v = np.where(below < 4, v - .16, v)
         self.img[m] = ramp("rock", v)[m]
-        e = nd.binary_dilation(m) & ~m
-        self.img[e] = self.INK
+        self.img[m & ((below < 2) | ~np.roll(m, -1, 1))] *= SH(.66)
         hang = 4 + self.n3 * 5 + self.rng.rand(self.w)[None, :] * 5  # 崖頂的草皮蓋過邊緣垂下來
         g = m & (depth < hang)
         self.img[g] = ramp("grass", .74 - depth / 16 + (self.px - .5) * .4)[g]
@@ -334,12 +359,12 @@ class CBaker(Baker):
 
     # ---- 房屋：正面斜頂翼樓＋大片瓦頂。翼樓屋頂左亮右暗、牆面素淨、屋頂飽和 ----
     def dot(self, x, y, name, v):
-        r = RAMP[name]; self.put(x, y, r[int(np.clip(round(v * (len(r) - 1)), 0, len(r) - 1))])
+        r = fine(name); self.put(x, y, r[int(np.clip(round(v * (len(r) - 1)), 0, len(r) - 1))])
 
     def shingle(self, u, d, v):
         """瓦片：u 沿簷方向，d 往屋脊方向的距離。每排 5px、每片 6px，隔排錯開。"""
         row, r = d // 5, d % 5; q = (u + (row % 2) * 3) % 6; n = ((u + (row % 2) * 3) // 6 * 37 + row * 91) % 17 / 17
-        return v + (n - .5) * .10 + (.09 if r == 4 else -.17 if r == 0 else 0) - (.08 if q == 0 else 0)
+        return v + (n - .5) * .16 - (.10 if n > .93 else 0) + (.10 if r == 4 else .03 if r == 3 else -.19 if r == 0 else 0) - (.11 if q == 0 else -.04 if q == 1 else 0)
 
     def slab(self, x0, x1, y0, y1, name):
         """主屋頂：正面看到的整片瓦，上緣亮脊、下緣暗簷。"""
@@ -353,14 +378,37 @@ class CBaker(Baker):
                 self.dot(x, y, name, v)
 
     def wall(self, x0, x1, y0, y1, wood=False):
+        nz = self.noise(9, 5)
         for y in range(y0, y1):
             for x in range(x0, x1):
-                v = .78 - (x - x0) / (x1 - x0) * .14 - max(0, 1 - (y - y0) / 9) * .42 + (self.px[y % self.h, x % self.w] - .5) * .07
+                Y, X = y % self.h, x % self.w
+                v = .80 - (x - x0) / (x1 - x0) * .14 - max(0, 1 - (y - y0) / 10) * .44 + (self.px[Y, X] - .5) * .05 + (nz[Y, X] - .5) * .16
                 if x == x0: v += .10
                 if x >= x1 - 2: v -= .22
-                if wood: self.dot(x, y, "thatch", v - .12 - ((x - x0) % 5 == 0) * .3 - ((x * 3 + y) % 23 == 0) * .12); continue
-                if y >= y1 - 7: self.dot(x, y, "plinth", .85 - (y - y1 + 7) * .10 - ((x + (y - y1 + 7) // 4 * 5) % 10 == 0) * .3)
-                else: self.dot(x, y, "plaster", v)
+                if wood: self.dot(x, y, "thatch", v - .12 - ((x - x0) % 5 == 0) * .32 + ((x - x0) % 5 == 1) * .08 - ((x * 3 + y) % 23 == 0) * .14); continue
+                k = y - y1 + 8
+                if k >= 0:  # 牆腳：一塊塊有倒角的石頭
+                    q = (x + (k // 4) * 5) % 10
+                    self.dot(x, y, "plinth", .74 - k * .05 + (.22 if k % 4 == 0 else 0) - (.42 if q == 0 or k % 4 == 3 else -.10 if q == 1 else 0) + ((x // 10 * 7) % 5 - 2) * .04); continue
+                e = min(x - x0, x1 - 1 - x); r = (y1 - y) // 6
+                if e < (6 if r % 2 else 3) and y > y0 + 5:  # 轉角石
+                    v = .66 - (x - x0 > 9) * .16 - ((y1 - y) % 6 == 0) * .34 + ((y1 - y) % 6 == 5) * .12 - (e == (5 if r % 2 else 2)) * .16
+                    self.dot(x, y, "cobble", v); continue
+                if (nz[Y, X] > .82) and (self.px[Y, X] > .35): v -= .17  # 剝落
+                self.dot(x, y, "plaster", v)
+
+    def ivy(self, x0, y0, h, w=9):
+        """攀在牆角的常春藤。"""
+        for _ in range(h * w // 6):
+            t = self.rng.rand() ** .8; y = y0 - t * h; x = x0 + (self.rng.rand() - .5) * w * (1.25 - t) + np.sin(t * 6) * 2
+            for dx, dy, v in ((0, 0, .62), (1, 0, .48), (0, 1, .40), (1, 1, .22), (-1, 0, .70)): self.dot(int(x) + dx, int(y) + dy, "leaf", v + self.rng.uniform(-.08, .12))
+
+    def planter(self, cx, y):
+        """窗台花箱。"""
+        self.rect(cx - 9, y, cx + 10, y + 4, "wood", lambda a, b: .66 - b * .12)
+        for x in range(cx - 9, cx + 10):
+            for k in range(self.rng.randint(1, 4)): self.dot(x, y - k, "leaf", .35 + k * .16)
+            if x % 3 == 0: self.put(x, y - 2 - x % 2, hexs(("f0d468", "e8785a", "f4ece0")[x // 3 % 3])[0])
 
     def arch(self, cx, by, w, h, door=False):
         """拱門：木框，內部全黑；door=True 是關著的木門。"""
@@ -380,6 +428,7 @@ class CBaker(Baker):
 
     def awning(self, cx, y, name):
         """雨篷窗：半圓雨篷、暗窗、木窗台。"""
+        self.lights.append([cx, y + 14, 30, "window"])
         self.rect(cx - 10, y + 3, cx + 11, y + 19, "wood", lambda a, b: np.where((a < 2) | (a > 18) | (b > 13), .5, .04))
         for i in (-4, 1): self.rect(cx + i, y + 11, cx + i + 4, y + 17, "gold", lambda a, b: .62 - b * .06)
         for j in range(10):
@@ -388,6 +437,7 @@ class CBaker(Baker):
         self.rect(cx - 12, y + 19, cx + 13, y + 22, "wood", lambda a, b: .72 - b * .2)
 
     def window(self, cx, y, w=11, h=15):
+        self.lights.append([cx, y + h // 2, 28, "window"])
         self.rect(cx - w // 2 - 2, y - 2, cx + w // 2 + 3, y + h + 2, "wood", lambda a, b: .30 + (a == 0) * .3)
         self.rect(cx - w // 2, y, cx + w // 2 + 1, y + h, "fire", lambda a, b: np.where((a == w // 2) | (b % 6 == 5), .0, .56 + ((a // 3 + b // 3) % 2) * .14 - b * .012))
 
@@ -399,7 +449,7 @@ class CBaker(Baker):
                 if d > R + 1.6: continue
                 if d > R - .4: self.dot(cx + i, cy + j, "stone", .75 if i + j < 0 else .4); continue
                 k = int((np.arctan2(j, i) + np.pi) / (np.pi / 4)) % 4
-                self.put(cx + i, cy + j, self.INK if d < 2 or abs(d - R * .55) < .6 or i == 0 or j == 0 else RAMP[("fire", "roofb", "gold", "cloth")[k]][4])
+                self.put(cx + i, cy + j, np.array([30, 19, 14.]) if d < 2 or abs(d - R * .55) < .6 or i == 0 or j == 0 else RAMP[("fire", "roofb", "gold", "cloth")[k]][4])
 
     def dormer(self, cx, by, name):
         for y in range(17):
@@ -409,7 +459,7 @@ class CBaker(Baker):
                 elif y > 6: self.dot(cx + x, by - 17 + y, "wood", .04 if y < 15 and abs(x) > 0 else .6)
         for x in range(12, 17):  # 落在主屋頂上的影子
             for y in range(12): 
-                if x - 12 < y / 3: self.img[by - 12 + y, cx + x - 2] *= .7
+                if x - 12 < y / 3: self.img[by - 12 + y, cx + x - 2] *= SH(.7)
 
     def wing(self, cx, by, w, wh, rise, L, name, wood=False):
         """朝正面突出的翼樓。屋頂沿山牆斜邊整片往後推 L 像素。回傳山牆尖的 y。"""
@@ -418,7 +468,7 @@ class CBaker(Baker):
         for x in range(h + 1, h + 9):  # 右側落影：只落在後面的牆和屋頂上，地面的影子交給 cast
             for y in range(by - wh - L // 2, by + 1):
                 X = min(cx + x, self.w - 1)
-                if (self.img[y, X] != self.bare[y, X]).any(): self.img[y, X] *= .74
+                if (self.img[y, X] != self.bare[y, X]).any(): self.img[y, X] *= SH(.74)
         self.wall(cx - h, cx + h, by - wh, by + 1, wood)
         for x in range(-h, h):
             for y in range(int(edge(abs(x))), by - wh):
@@ -453,20 +503,21 @@ class CBaker(Baker):
         m = np.abs(self.img - before).sum(-1) > 0; s = np.zeros_like(m)
         for k in range(1, dx + 1):
             j = round(k * dy / dx); s[j:, k:] |= m[:self.h - j, :self.w - k]
-        s &= ~m; self.img[s] *= .56
+        s &= ~m; self.img[s] *= SH(.56)
 
     def house(self, cx0, cy0, wt=4, name="roof"):
         """民宅，高 3 格：瓦頂主屋＋一座翼樓。翼樓與雨篷窗左右依位置交換。"""
         X0, X1, by = cx0 * T + 3, (cx0 + wt) * T - 3, (cy0 + 3) * T - 3
         flip = (cx0 + cy0) % 2; before = self.img.copy(); self.bare = before
         y1 = by - 42; self.slab(X0, X1, y1 - 58, y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 3)
-        for x in range(X0 + 4, X1 - 4): self.img[y1:y1 + 4, x] *= .62
+        for x in range(X0 + 4, X1 - 4): self.img[y1:y1 + 4, x] *= SH(.62)
         a, b = cx0 * T + 60, cx0 * T + wt * T - 34
         if flip: a, b = 2 * cx0 * T + wt * T - a, 2 * cx0 * T + wt * T - b
         self.rect(b - 7, y1 - 70, b + 8, y1 - 44, "stone", lambda p, q: np.where(q < 5, .9, .62 - p * .02 - ((q % 6 == 5) | ((p + q // 6 * 4) % 8 == 0)) * .25))
         self.rect(b - 4, y1 - 69, b + 5, y1 - 66, "stone", lambda p, q: 0. * p)
-        self.awning(b, by - 34, name); self.dormer(b, y1 - 12, name)
+        self.awning(b, by - 34, name); self.planter(b, by - 13); self.dormer(b, y1 - 12, name)
         self.wing(a, by, 66, 44, 30, 38, name); self.arch(a, by - 1, 26, 40, door=(cx0 % 3 != 0))
+        self.ivy(X0 + 9 if a > (X0 + X1) / 2 else X1 - 9, by - 5, 34)
         for k in (-1, 1): self.rect(a + k * 23 - 3, by - 36, a + k * 23 + 4, by - 22, "wood", lambda p, q: np.where((p < 1) | (p > 5) | (q < 1) | (q > 12), .55, .05))
         self.ink(before); self.cast(before)
 
@@ -475,7 +526,7 @@ class CBaker(Baker):
         X0, X1, by = cx0 * T + 3, (cx0 + w) * T - 3, (cy0 + 4) * T - 3
         before = self.img.copy(); self.bare = before
         y1 = by - 56; self.slab(X0, X1, y1 - (74 if not temple else 48), y1, name); self.wall(X0 + 4, X1 - 4, y1, by - 8)
-        self.img[y1:y1 + 5, X0 + 4:X1 - 4] *= .62
+        self.img[y1:y1 + 5, X0 + 4:X1 - 4] *= SH(.62)
         c = cx0 * T + w * T // 2; mid = lambda i: cx0 * T + i * T + T // 2
         if temple:
             for i in range(w):
@@ -492,7 +543,7 @@ class CBaker(Baker):
                 x = (mid(p) + mid(q)) // 2; self.dormer(x, y1 - 16, name)
             for n, i in enumerate(at):
                 if n == m: continue
-                self.wing(mid(i), by - 3, 58, 48, 28, 50, name); self.awning(mid(i), by - 42, name)
+                self.wing(mid(i), by - 3, 58, 48, 28, 50, name); self.awning(mid(i), by - 42, name); self.planter(mid(i), by - 21)
             t = self.wing(mid(at[m]), by, 66, 56, 34, 56, name); self.arch(mid(at[m]), by - 1, 28, 46); self.rose(mid(at[m]), t + 27, 6)
             self.finial(mid(at[m]), t - 54)
         self.ink(before); self.cast(before)
@@ -514,8 +565,8 @@ class CBaker(Baker):
                     if (i / 13) ** 2 + (j / 7.2) ** 2 <= 1:
                         end = i < -5
                         d = ((i + 9) / 4.) ** 2 + (j / 6.5) ** 2
-                        v = (5 if d < .35 else 3 if d < .7 else 4) if end and d < 1.1 else int(np.clip(3 - j / 3.2 - (i % 6 == 0), 0, 4))
-                        self.put(X + 14 + ox + i, by - 8 + oy + j, RAMP["wood"][v])
+                        v = (.96 if d < .12 else .66 if d < .30 else .88 if d < .55 else .60 if d < .8 else .80) if end and d < 1.1 else .60 - j / 7 * .34 - ((i * 5 + j * 3) % 13 == 0) * .20 - (abs(j) % 3 == 2) * .07
+                        self.dot(X + 14 + ox + i, by - 8 + oy + j, "wood", v)
         self.ink(b)
 
     def palisade(self, X, by):
@@ -527,7 +578,7 @@ class CBaker(Baker):
                 for x in range(-w, w + 1): self.put(X + 4 + k + x, by - 34 + t + y, RAMP["wood"][int(np.clip(4 - (x + 3) // 2 - ((y + k) % 11 == 0), 0, 5))])
         self.rect(X, by - 20, X + 40, by - 17, "wood", lambda x, y: .5 - y * .15)
         self.ink(b)
-        self.img[by:by + 4, X:X + 40] *= .65
+        self.img[by:by + 4, X:X + 40] *= SH(.65)
 
     def fountain(self, cx, cy):
         X, Y = (cx + 1) * T, (cy + 1) * T
@@ -550,6 +601,7 @@ class CBaker(Baker):
                 self.put(int(x), int(y), RAMP["water"][5]); self.put(int(x), int(y) + 1, np.array([214, 228, 240.]))
 
     def lamp(self, cx, by):
+        self.lights.append([cx, by - 50, 74, "lamp"])
         self.shadow(cx + 4, by - 2, 9, 4)
         b = self.img.copy()
         self.rect(cx - 5, by - 5, cx + 5, by, "stone", lambda a, q: .5 - a * .03)
@@ -644,21 +696,21 @@ class CBaker(Baker):
 
     def rock(self, x0, x1, y0, y1, seed=0):
         """一塊粗鑿的石頭：左亮右暗，上緣受光，邊緣不規則。"""
-        n = self.noise(5, 9)
+        n = self.noise(9, 12); self.chip = self.noise(5)
         for y in range(y0, y1):
             q = (y - y0) / max(1, y1 - y0)
             a = x0 + max(0, 5 - (y - y0)) * .9 + (n[y % self.h, x0 % self.w] - .5) * 4
             b = x1 - max(0, 4 - (y - y0)) * 1.1 + (n[y % self.h, x1 % self.w] - .5) * 4
             for x in range(int(a), int(b)):
                 t = (x - a) / max(1, b - a)
-                v = .84 - t * .42 - q * .16 + (self.n4[y % self.h, x % self.w] - .5) * .34 + (self.px[y % self.h, x % self.w] - .5) * .08
+                k = self.chip[y % self.h, x % self.w]; v = .82 - t * .42 - q * .16 + (k - self.chip[(y + 1) % self.h, (x + 1) % self.w]) * .8 + (k - .5) * .10 + (self.px[y % self.h, x % self.w] - .5) * .07 - (abs(k - .5) < .02) * .14
                 if y < y0 + 3: v += .16
                 self.dot(x, y, "stone", v)
 
     def menhir(self, cx, by):
         self.shadow(cx + 9, by - 3, 18, 7); b = self.img.copy()
         self.rock(cx - 11, cx + 12, by - 56, by)
-        self.ink(b); self.swirl(cx, by - 34, 7)
+        self.ink(b); self.swirl(cx, by - 34, 7); self.lights.append([cx, by - 34, 30, "rune"])
         for k in range(9):  # 石腳的草
             x = cx - 12 + k * 3
             for j in range(self.rng.randint(2, 6)): self.put(x, by - j, RAMP["grass"][4 if j else 2])
@@ -675,7 +727,7 @@ class CBaker(Baker):
         self.rock(X0 - 5, X1 + 5, top, top + 32)
         for k in range(3): self.rect(X0 + 22 - k * 6, by - 6 + k * 3, X1 - 22 + k * 6, by - 3 + k * 3, "stone", lambda p, q: .82 - q * .16)
         self.ink(b); self.cast(b, 7, 5)
-        self.swirl(c, (top + by) // 2 + 14, 24); self.swirl(X0 + 16, top + 60, 7); self.swirl(X1 - 16, top + 60, 7)
+        self.lights.append([c, (top + by) // 2 + 14, 80, "rune"]); self.swirl(c, (top + by) // 2 + 14, 24); self.swirl(X0 + 16, top + 60, 7); self.swirl(X1 - 16, top + 60, 7)
         for k in (-54, -27, 27, 54): self.swirl(c + k, top + 17, 6)
 
     def build(self, houses):
@@ -693,8 +745,9 @@ class CBaker(Baker):
                     obj.append(((y + 1) * T - 3, c, x, y, 0, ""))
         for o in sorted(obj, key=lambda o: (o[0], o[2])):
             by, c, x, y = o[:4]
-            before = self.img.copy()
             cx = x * T + T // 2
+            w = self.local(cx - 100, by - 110, cx + 110, by + 24) if len(c) == 1 else (slice(None), slice(None))
+            before = self.img[w].copy()
             if c == "house":
                 self.house(x, y, o[4], o[5])
             elif c in ("manor", "temple"): self.manor(x, y, o[4], o[5], c == "temple")
@@ -713,7 +766,7 @@ class CBaker(Baker):
             elif c == "C": self.tent(x * T, by, self.tentc)
             elif c == "F": self.campfire(x * T, by)
             elif c == "O": self.fountain(x, y)
-            if c in "fpuoPUQlsCiS": self.own(y, before)
+            if c in "fpuoPUQlsCiS": self.own(y, before, w)
 
     def over(self, img):
         """第 r 列物件高出自己那格的部分：遮住站在後面（上方）的人。回傳 RGBA，依列往右排不下，故以列分頁直排。"""
@@ -742,6 +795,12 @@ def make(name, out):
     for f in d.get("flags", []): b.bunting(*f)
     im = b.image(); RAMP.update(keep)
     im.save(f"{out}/{name}.png")
+    # 遊戲裡會動的部分：灰階＝水面（值＝離岸距離×6）；燈光點另存
+    clear = b.wet & (np.abs(b.img - b.water0).sum(-1) < 1)
+    fx = np.zeros((b.h, b.w), "uint8"); fx[clear] = np.clip(b.shore[clear] * 6, 1, 255)
+    if clear.any(): Image.fromarray(fx, "L").save(f"{out}/{name}_water.png")
+    if name != "ch5n": json.dump([[int(p) if not isinstance(p, str) else p for p in l] for l in b.lights], open(f"{out}/{name}_lights.json", "w"))
+    else: json.dump([[int(p) if not isinstance(p, str) else p for p in l] for l in b.lights if l[3] != "rune"], open(f"{out}/{name}_lights.json", "w"))
     ov = b.over(im)
     # 影子（只是變暗）不算前景：只留下物件本體
     Image.fromarray(ov.reshape(-1, b.w, 4), "RGBA").save(f"{out}/{name}_over.png")
@@ -759,4 +818,4 @@ def make(name, out):
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for n in sys.argv[2:] or MAPS: make(n, out)
+    for n in sys.argv[2:] or [n for n in MAPS if n != "t"]: make(n, out)  # t：試畫材質用的小地圖

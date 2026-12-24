@@ -161,17 +161,14 @@ var _glow := {}
 ## 分階光圈，和像素畫風一致
 func _light(p: Vector2, size: int, col: Color, energy: float) -> PointLight2D:
 	if not _glow.has(size):
-		var g := GradientTexture2D.new()
-		g.fill = GradientTexture2D.FILL_RADIAL
-		g.fill_from = Vector2(0.5, 0.5)
-		g.fill_to = Vector2(0.5, 0.0)
-		g.width = size
-		g.height = size
-		var gr := Gradient.new()
-		gr.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-		gr.offsets = PackedFloat32Array([0.0, 0.22, 0.4, 0.58, 0.76, 0.98])
-		gr.colors = PackedColorArray([Color(1, 1, 1), Color(0.8, 0.8, 0.8), Color(0.58, 0.58, 0.58), Color(0.36, 0.36, 0.36), Color(0.16, 0.16, 0.16), Color(0, 0, 0)])
-		g.gradient = gr
+		var im := Image.create(size, size, false, Image.FORMAT_L8)  # 分階的光，階與階之間用網點交錯，看不出一圈一圈
+		for y in size:
+			for x in size:
+				var v := clampf(1.0 - Vector2(x + 0.5, y + 0.5).distance_to(Vector2(size, size) / 2.0) / (size * 0.49), 0, 1)
+				var q: float = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][x % 4 + y % 4 * 4] / 16.0
+				v = floorf(v * 7 + q) / 7.0
+				im.set_pixel(x, y, Color(v, v, v))
+		var g := ImageTexture.create_from_image(im)
 		_glow[size] = g
 	var l := PointLight2D.new()
 	l.texture = _glow[size]

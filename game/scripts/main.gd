@@ -11,6 +11,7 @@ var done := false
 
 
 func _ready() -> void:
+	DisplayServer.window_set_title("灰鷹騎士團")  # project.godot 的 config/name 不改：存檔資料夾跟著它走
 	if not OS.get_cmdline_user_args().has("--manual"):
 		loop()
 

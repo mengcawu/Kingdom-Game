@@ -9,12 +9,18 @@ var has := false
 var fade := 1.0
 var t := 0.0
 var art := {}
+var bt := Node2D.new()  # 按鈕底
+var sel_t := 0.0
+var _last := ""
 
 
 func _ready() -> void:
 	layer = 5
 	hd = G.hd_layer(self, _paint_hd)
 	hd.scale = Vector2(0.8, 0.8)
+	G.crisp(bt)
+	bt.draw.connect(_paint_bt)
+	add_child(bt)
 	add_child(c)
 	c.draw.connect(_paint)
 	i = 1 if has else 0
@@ -27,7 +33,11 @@ func _ready() -> void:
 func _process(d: float) -> void:
 	t += d
 	fade = maxf(0, fade - d * 1.6)
+	var now := str(sub) + str(i)
+	sel_t = sel_t + d if now == _last else 0.0
+	_last = now
 	c.queue_redraw()
+	bt.queue_redraw()
 	hd.queue_redraw()
 
 
@@ -84,6 +94,28 @@ func _paint_hd(c: Node2D) -> void:
 		c.draw_texture_rect(a[0], Rect2(n[1] - a[1], a[0].get_size() / 3), false, Color(1.0, 0.90, 0.84))
 
 
+## 選中的按鈕慢慢放大縮小，斜光掃過；其餘安靜待著
+func _scale(k: int) -> float:
+	return 1.02 + 0.035 * (0.5 - 0.5 * cos(sel_t * 4.8)) if k == i else 1.0
+
+
+func _paint_bt() -> void:
+	for k in _labels().size():
+		var on: bool = sub or k != 1 or has
+		var r := _rect(k)
+		var z := _scale(k)
+		bt.draw_set_transform(r.get_center() * (1 - z), 0, Vector2(z, z))
+		var q := r.grow_individual(8, 1, 8, 1)
+		if k == i:
+			G.box(bt, "k_glow", q.grow(9), Vector2(30, 30))
+		G.box(bt, "k_btn_on" if k == i else "k_btn" if on else "k_btn_off", q, Vector2(16, 12))
+		for e in [q.position.x + 6.5, q.end.x - 6.5]:  # 兩端的寶石另外畫，按鈕拉高也不會變形
+			bt.draw_texture(G.tex("ui/k_gem" if on else "ui/k_gem_off"), Vector2(e, q.get_center().y) - Vector2(6.5, 6.5))
+		if k == i:
+			G.shine(bt, Rect2(q.position + Vector2(16, 3), q.size - Vector2(32, 6)), fmod(sel_t, 2.4) / 0.7, 0.26)
+	bt.draw_set_transform(Vector2.ZERO)
+
+
 func _paint() -> void:
 	c.draw_rect(Rect2(0, 0, 512, 16), Color8(8, 7, 10))
 	c.draw_rect(Rect2(0, 270, 512, 18), Color8(8, 7, 10))
@@ -92,8 +124,10 @@ func _paint() -> void:
 	for k in _labels().size():
 		var r := _rect(k)
 		var on: bool = sub or k != 1 or has
-		G.panel(c, r, Color8(84, 52, 26) if k == i else G.INK)
+		var z := _scale(k)
+		c.draw_set_transform(r.get_center() * (1 - z), 0, Vector2(z, z))
 		G.text(c, r.position + Vector2(0, r.size.y / 2 - 8), _labels()[k], 16, G.PAPER if on else Color8(96, 90, 88), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	c.draw_set_transform(Vector2.ZERO)
 	G.text(c, Vector2(0, 273), "點選行動　拖曳看地圖　右鍵／Esc 換人或取消　按住確定快轉", 11, G.DIM, HORIZONTAL_ALIGNMENT_CENTER, 512)
 	if fade > 0:
 		c.draw_rect(Rect2(0, 0, 512, 288), Color(0, 0, 0, fade))

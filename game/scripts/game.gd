@@ -170,14 +170,62 @@ func hd_layer(parent: Node, paint: Callable) -> Node2D:
 	return n
 
 
+var _sb := {}
+
+
+## 九宮格框飾
+func box(c: CanvasItem, k: String, r: Rect2, m: Vector2, mod := Color.WHITE) -> void:
+	var id := k + str(m) + str(mod.to_rgba32())
+	if not _sb.has(id):
+		var s := StyleBoxTexture.new()
+		s.texture = tex("ui/" + k)
+		for q in 4:
+			s.set_texture_margin(q, m.x if q % 2 == 0 else m.y)
+		s.modulate_color = mod
+		_sb[id] = s
+	c.draw_style_box(_sb[id], r)
+
+
+## 面板：落影、由上而下漸暗的織紋底、金屬倒角框；夠大的面板四角有寶石角牌
 func panel(c: CanvasItem, r: Rect2, fill := INK) -> void:
-	c.draw_rect(r, Color8(8, 7, 10))
-	c.draw_rect(r.grow(-1), BRONZE)
-	c.draw_rect(r.grow(-2), BRONZE_D)
-	c.draw_rect(r.grow(-3), fill)
-	for p in [r.position, r.position + Vector2(r.size.x - 4, 0), r.position + Vector2(0, r.size.y - 4), r.end - Vector2(4, 4)]:
-		c.draw_rect(Rect2(p, Vector2(4, 4)), Color8(8, 7, 10))
-		c.draw_rect(Rect2(p + Vector2(1, 1), Vector2(2, 2)), GOLD)
+	r = Rect2(r.position.round(), r.size.round())
+	c.draw_rect(Rect2(r.position + Vector2(3, 3), r.size), Color(0, 0, 0, 0.34))
+	var big := r.size.x >= 60 and r.size.y >= 60
+	var q := r.grow(-3)
+	var n := clampi(int(q.size.y / 4), 3, 14)
+	for k in n:
+		var y0 := roundf(q.position.y + q.size.y * k / n)
+		var y1 := roundf(q.position.y + q.size.y * (k + 1) / n)
+		c.draw_rect(Rect2(q.position.x, y0, q.size.x, y1 - y0), Color(fill.lerp(Color8(58, 70, 122), 0.34), 1.0).lerp(fill.darkened(0.25), float(k) / (n - 1)))
+	c.draw_texture_rect(tex("ui/k_tile"), q, true)
+	if big:
+		box(c, "k_panel", r, Vector2(14, 14))
+	else:
+		box(c, "k_slim", r, Vector2(5, 5))
+
+
+## 選取列：金褐漸層、上下亮線，隨時間呼吸
+func glow_row(c: CanvasItem, r: Rect2) -> void:
+	var a := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 5.2)
+	for k in 16:  # 左濃右淡
+		var x := r.size.x * k / 16.0
+		c.draw_rect(Rect2(r.position + Vector2(x, 0), Vector2(r.size.x / 16.0, r.size.y)), Color(0.62 + 0.14 * a, 0.36 + 0.08 * a, 0.13, 0.92 - k * 0.045))
+	c.draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), Color(1.0, 0.86, 0.46, 0.55 + 0.45 * a))
+	c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1), Vector2(r.size.x, 1)), Color(1.0, 0.76, 0.36, 0.35 + 0.35 * a))
+
+
+## 一道斜光掃過 r；p 0～1
+func shine(c: CanvasItem, r: Rect2, p: float, a := 0.38) -> void:
+	if p <= 0 or p >= 1:
+		return
+	var h := r.size.y
+	var x := r.position.x - h + (r.size.x + h * 1.6) * p
+	var y := r.position.y
+	var clip := PackedVector2Array([r.position, Vector2(r.end.x, y), r.end, Vector2(r.position.x, r.end.y)])
+	for w in [[0.0, h * 0.34, a], [h * 0.46, h * 0.10, a * 0.7]]:
+		var v: float = x + w[0]
+		for poly in Geometry2D.intersect_polygons(clip, PackedVector2Array([Vector2(v + h * 0.5, y), Vector2(v + h * 0.5 + w[1], y), Vector2(v + w[1], y + h), Vector2(v, y + h)])):
+			c.draw_colored_polygon(poly, Color(1, 0.97, 0.84, w[2]))
 
 
 func text(c: CanvasItem, p: Vector2, s: String, size := 11, col := PAPER, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
@@ -214,11 +262,24 @@ func width(s: String, size := 11) -> float:
 	return (f16 if size == 16 else f11).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
 
+## 體力條：凹槽、三階金屬光、每 1/4 一道刻痕；剩三成以下轉紅並閃動
 func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 18)) -> void:
-	c.draw_rect(r.grow(1), Color8(8, 7, 10))
-	c.draw_rect(r, empty)
-	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), r.size.y)), Color8(238, 186, 62))
-	c.draw_rect(Rect2(r.position, Vector2(ceilf(r.size.x * v / m), 1)), Color8(255, 228, 140))
+	c.draw_rect(r.grow(2), Color8(8, 7, 10))
+	c.draw_rect(r.grow(1), BRONZE_D)
+	c.draw_rect(Rect2(r.position - Vector2(1, 1), Vector2(r.size.x + 2, 1)), BRONZE)
+	c.draw_rect(r, empty.darkened(0.45))
+	c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1), Vector2(r.size.x, 1)), empty)
+	var w := ceilf(r.size.x * v / m)
+	if w > 0:
+		var low := v / m <= 0.3
+		var col := Color8(236, 178, 56) if not low else Color8(226, 78, 44).lightened(0.12 + 0.12 * sin(Time.get_ticks_msec() / 130.0))
+		c.draw_rect(Rect2(r.position, Vector2(w, r.size.y)), col)
+		c.draw_rect(Rect2(r.position, Vector2(w, 1)), col.lightened(0.55))
+		var k := ceilf(r.size.y * 0.4)
+		c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - k), Vector2(w, k)), col.darkened(0.26))
+		c.draw_rect(Rect2(r.position + Vector2(w - 1, 0), Vector2(1, r.size.y)), col.lightened(0.7))
+	for q in [0.25, 0.5, 0.75]:
+		c.draw_rect(Rect2(r.position + Vector2(roundf(r.size.x * q), 0), Vector2(1, r.size.y)), Color(0.06, 0.03, 0.04, 0.45))
 
 
 # ---- 存檔 ----

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 U = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../game/assets/ui/")
 Q = 16  # 超取樣
-RED, BLUE = ((172, 22, 22), (112, 8, 18)), ((44, 68, 146), (24, 38, 92))
+RED, BLUE = ((158, 26, 24), (84, 8, 16)), ((52, 82, 166), (18, 30, 84))
 GOLD = [(150, 84, 14), (244, 176, 40), (255, 232, 132)]
 
 
@@ -83,20 +83,59 @@ def save(p):  # 闔上的書
     p.poly((4.4, 3), (18, 2), (20, 4), (20, 21), (6.4, 22.4), (4.4, 20.4)); p.line(6, 19.4, 20, 18.2, .9, 0); p.line(7.6, 3.4, 7.6, 19, .8, 0); p.poly((13.6, 6), (17, 10), (13.6, 14.4), (10.2, 10.6), on=0); p.disc(13.6, 10.2, 1.3)
 
 
+RAMP_G = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in "3a1c08 6a3a10 96580f c07c1c e0a030 f4c452 fce07e fff2b8 fffce8".split()], float)
+BAY = np.array([[0, 2], [3, 1]]) / 4 - .375
+
+
+def relief(m, n, depth=.95):
+    """把剪影當成一塊打磨過的金屬：離邊越近越斜，左上受光、右下反暗，邊上有一道高光。回傳 n×n 的亮度與覆蓋率。"""
+    from scipy import ndimage as nd
+    q = m.shape[0] // n; d = nd.distance_transform_edt(m) / q  # 單位：成品像素
+    h = np.sqrt(np.clip(d / 2.6, 0, 1)) * 2.6 * depth; h = nd.gaussian_filter(h, q * .28)
+    gy, gx = np.gradient(h, 1 / q)
+    nz = 1 / np.sqrt(gx ** 2 + gy ** 2 + 1); L = np.array([-.50, -.68, .54])
+    lam = (-gx * L[0] - gy * L[1] + L[2]) * nz
+    yy = np.linspace(0, 1, m.shape[0])[:, None]
+    sky = .10 * np.sin(yy * 9 + gx * 1.5)  # 金屬映出的明暗帶
+    v = np.clip(.16 + lam * .74 + sky * nz + np.clip(lam - .86, 0, 1) * 1.6, 0, 1) * m
+    B = lambda a: a.reshape(n, q, n, q).mean((1, 3)); c = B(m.astype(float))
+    return B(v) / np.maximum(c, .01), c
+
+
 def badge(fn, bg, w, h, n):
-    im = np.zeros((h, w, 4), "uint8"); im[..., 3] = 255
-    for c in ((0, 0), (0, -1), (-1, 0), (-1, -1)): im[c][3] = 0
-    im[..., :3] = (20, 12, 10)
-    im[1:-1, 1:-1, :3] = GOLD[1]; im[1, 1:-1, :3] = im[1:-1, 1, :3] = GOLD[2]; im[-2, 2:-1, :3] = im[2:-1, -2, :3] = GOLD[0]
-    if n > 30: im[2:-2, 2:-2, :3] = GOLD[1]
-    e = 3 if n > 30 else 2
-    for y in range(e, h - e):
-        t = (y - e) / (h - 2 * e - 1); im[y, e:w - e, :3] = np.array(bg[0]) * (1 - t) + np.array(bg[1]) * t
-    im[e, e:w - e, :3] = im[e, e:w - e, :3] * .45; im[e:h - e, e, :3] = im[e:h - e, e, :3] * .45
-    p = Pen(n); fn(p); m = p.mask(); oy, ox = (h - n) // 2, (w - n) // 2; M = np.zeros((h + 2, w + 2), bool); M[oy + 1:oy + 1 + n, ox + 1:ox + 1 + n] = m
-    sh = np.roll(M, (1, 1), (0, 1)) & ~M; lit = M & ~np.roll(M, (1, 1), (0, 1)); dk = M & ~np.roll(M, (-1, -1), (0, 1)) & ~lit
-    for q, c in ((sh, (24, 10, 14)), (M, GOLD[1]), (lit, GOLD[2]), (dk, (206, 128, 22))): im[q[1:-1, 1:-1], :3] = c
-    return Image.fromarray(im)
+    """金框琺瑯徽章：外框兩層倒角加四角鉚釘，底面有弧光與菱格暗紋，圖案是浮雕金。"""
+    im = np.zeros((h, w, 3)); y, x = np.mgrid[0:h, 0:w]; big = n > 30
+    e = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)); tl = (x + y) < (w + h) / 2
+    tl = np.where(np.minimum(y, x) == e, True, False)
+    prof = [(0, .02, .02), (1, .80, .42), (2, .58, .26), (3, .20, .62)] if big else [(0, .02, .02), (1, .74, .36), (2, .22, .55)]
+    t = (y - 3) / (h - 7); r = np.hypot((x - w * .38) / w, (y - h * .20) / h)
+    body = np.array(bg[0]) * (1 - t)[..., None] + np.array(bg[1]) * t[..., None]
+    body = body * (1.22 - np.clip(r * 1.05, 0, .62))[..., None]
+    dia = ((x + y) % 6 == 0) | ((x - y) % 6 == 0); body = body * np.where(dia, .90, 1.0)[..., None]
+    im[:] = body
+    lim = len(prof)
+    im[(e == lim)] *= .42; im[(e == lim + 1) & tl] *= .70
+    G = lambda v: RAMP_G[np.clip(np.round(v * 8), 0, 8).astype(int)]
+    for k, a, b in prof: im[e == k] = G(np.where(tl, a, b))[e == k]
+    if big:  # 四角鉚釘
+        for cy, cx in ((3, 3), (3, w - 4), (h - 4, 3), (h - 4, w - 4)):
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    q = dx * dx + dy * dy
+                    if q <= 5: im[cy + dy, cx + dx] = RAMP_G[0] if q > 3 else G(np.array(.72 - (dx + dy) * .20))
+    p = Pen(n); fn(p); m = np.asarray(p.im) > 128; v, c = relief(m, n)
+    oy, ox = (h - n) // 2, (w - n) // 2; P = lambda a: np.pad(a, ((oy, h - n - oy), (ox, w - n - ox)))
+    M = P(c) > .46; V = P(v); O = np.zeros_like(M)
+    for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1)): O |= np.roll(M, (dy, dx), (0, 1))
+    S1 = np.roll(M, (2, 2), (0, 1)) & ~M & ~O; im[S1] *= .55
+    im[O & ~M] = np.array(bg[1]) * .30 + np.array([10, 5, 4])
+    b = np.tile(BAY, (h // 2 + 1, w // 2 + 1))[:h, :w] / 8
+    im[M] = G(V + b * .7)[M]
+    if big:  # 上半的玻璃弧光
+        gl = (np.hypot((x - w * .5) / (w * .62), (y + h * .20) / (h * .62)) < 1) & (e > lim) & ~M & ~O; im[gl] = im[gl] * .86 + np.array([255, 255, 255]) * .14 * .8
+    o = np.zeros((h, w, 4), "uint8"); o[..., :3] = np.clip(im, 0, 255); o[..., 3] = 255
+    for c in ((0, 0), (0, -1), (-1, 0), (-1, -1)): o[c][3] = 0
+    return Image.fromarray(o)
 
 
 if __name__ == "__main__":
