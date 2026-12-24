@@ -23,18 +23,8 @@ VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the na
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
 S = [
-("01", "五元素圖騰", "0–2.5", None,
-"""SHOT: a huge ancient round stone disc set into a dark temple wall, seen straight from the front, filling almost the whole frame, its outer edge slightly cut off at the top and bottom. FIVE large round emblems are carved into it, evenly spaced in a ring around an empty, smooth centre. Each emblem is a simple, bold, abstract SYMBOL made of a few thick curved or angular lines, like an ancient tribal totem sign:
-- top: WOOD, a tree whose branches and roots curl into spirals, thin green crystal inlay in the grooves
-- upper right: FIRE, three curling flame tongues in one swirl, orange-red crystal inlay
-- lower right: EARTH, three stacked angular mountain peaks over a square, amber crystal inlay
-- lower left: METAL, a sharp faceted diamond shape crossed by two straight blade lines, pale gold crystal inlay
-- upper left: WATER, one big wave rolling into a spiral with two ripple lines under it, blue crystal inlay
-Thin carved lines connect the five emblems into one circle. All five are the same size, clearly separated and easy to tell apart at a glance. The crystal inlays glow only very faintly.
-ONLY symbols: no creatures, no giants, no monsters, no animals, no human figures, no faces, no eyes, no masks. No star shape, no letters, no real religious signs.
-The stone is worn, with a few cracks and a little moss at the edge.
-In the lower right corner, small and dark, the back of one hand in a brown leather glove holds up a torch.
-LIGHT: warm torch light from the lower right; the left side of the disc fades into blue-black shadow, but all five symbols can still be recognised.""", None, "只有圖騰，沒有魔神形象。五個圖騰依序亮起由遊戲端做"),
+("01", "五符紋石盤", "0–2.5", None,
+"""（已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）""", None, "已完成"),
 ("02", "洛恩", "2.5–4.5", ["lorn"],
 """SHOT: early morning on the roof edge of an old stone watchtower. LORN sits on the edge, seen from the side and slightly from below, cropped from the waist up, placed in the RIGHT half of the frame. One knee is pulled up, his arm rests on it; his father's long steel sword in its brown scabbard leans against his shoulder. His head is lifted, he looks up into the sky toward the LEFT, calm and thoughtful, lips closed. Wind blows his short messy dark-brown hair and his bright-blue half cape toward the right.
 The LEFT half of the frame is open sky: pale gold near the horizon, light blue above, a few long clouds, one small hawk gliding far away.
@@ -87,11 +77,11 @@ LIGHT: one flash of cold violet lightning from a window on the left cuts hard ac
 1-2.5s: his finger pushes; the white king falls slowly, hits the board and rolls once.
 2.5-4s: a second flash; the masked man behind the chair is gone. The duke only narrows his eyes a little.
 Sound: rain, one chess piece on wood, distant thunder.""", ""),
-("10", "鋼鐵魔神甦醒", "14.5–16", None,
-"""SHOT: deep underground, in total darkness. Extreme close-up of a COLOSSAL ancient steel helmet, so huge that only a part of it fits into the frame: a smooth, worn, faceless steel surface with one long horizontal slit. The slit has just begun to glow with molten gold light. Thick chains as big as tree trunks hang across the steel.
+("10", "地底的封印之門", "14.5–16", None,
+"""SHOT: deep underground, almost total darkness. A COLOSSAL round stone seal door in a rock wall, so huge that only its middle part fits into the frame. One single ancient SIGN is carved into its centre as a plain groove: exactly the sign at the TOP of the stone disc in the SECOND IMAGE (one small ring between two open arcs, one short line above and one below). A thin crack runs through the middle of the door, and cold white light leaks out of the crack and out of the carved groove, as if something behind it has just woken up. Broken thick chains hang down on both sides.
 At the bottom edge, tiny like an ant, stands the black silhouette of ONE man in a long coat, holding up a small lantern; this shows the enormous size.
-Very simple shapes, large quiet black areas, no spikes, no muscles, no body visible.
-LIGHT: only the thin gold line of the slit and its reflection on the chains; dust falls through the light.""", None, "只露頭盔一條縫，體積感靠旁邊的小人撐"),
+Very simple shapes, large quiet black areas. No creature, no giant, no face, no eye, no other symbols, no coloured symbols.
+LIGHT: only the cold white light from the crack and the groove; dust floats in it.""", None, "改成封印之門，不出現魔神形象，和第 01 鏡的「空」符紋呼應"),
 ("11", "洛恩與盧西安交鋒", "16–17.5", ["lorn", "lucian"],
 """SHOT: the instant two swords clash. Extreme close-up in profile, dutch angle, both faces cropped by the frame edges. LEFT: LORN facing right, messy dark-brown hair flying back, teeth clenched, burning determined eyes, blue half cape whipping behind him. RIGHT: LUCIAN facing left, dark-brown slicked-back hair, thin moustache and pointed goatee, high black steel collar with a dark-purple edge, cold narrow eyes. Between them, in the exact centre, their two straight steel blades cross in an X, and a white four-pointed burst of light shines at the crossing point.
 BACKGROUND: no scenery, only diagonal anime speed lines, warm orange behind Lorn on the left, dark violet behind Lucian on the right.
@@ -145,9 +135,14 @@ for n, t, sec, ref, st, vd, note in S:
         k = 1; head = ["FIRST IMAGE = the six people seen from behind, in the right sizes. Copy their hair, clothes, weapons and colours exactly. Do not copy its layout, its fighting poses, its grey background or its drawing style: redraw in the flat cel style described below."]; att = ["ref_backs.png（六人背影合圖）"]
     else:
         k = len(ref or []); head = [f"{ORD[i]} IMAGE = three-view design sheet (front, side, back) of {WHO[x][1]}." for i, x in enumerate(ref or [])] + ([RULE] if ref else []); att = [f"{WHO[x][0]}的三視圖" for x in ref or []]
-    if n != "02": head.append(MATCH.format(n=ORD[k])); att.append("你做好的第 02 鏡")
+    if n == "10": k = 1; head = ["FIRST IMAGE = a finished frame of this same anime. Match its lines, its flat two-tone shading and its colours. Do not copy its person, pose or place.", "SECOND IMAGE = the ancient stone disc from the first shot of this anime. Copy only the shape of the sign at the top."]; att = ["你做好的第 02 鏡", "第 01 鏡（intro_01）"]
+    elif n != "02": head.append(MATCH.format(n=ORD[k])); att.append("你做好的第 02 鏡")
     st = "\n".join(head) + "\n\n" + st + "\n\n" + STYLE
     att = "、".join("①②③"[i] + " " + x for i, x in enumerate(att))
+    if n == "01":
+        md += [f"\n## {n}｜{t}｜{sec} 秒\n", S[0][4] + "\n"]
+        im = Image.open(O + "art/intro_01.webp"); im.thumbnail((960, 540)); bb = io.BytesIO(); im.convert("RGB").save(bb, "JPEG", quality=86)
+        cards.append((n, f"<section><h2>{n}　{t}</h2><p class=s>{sec} 秒　已完成，不用再產圖</p><figure><img alt='五符紋石盤' src='data:image/jpeg;base64,{base64.b64encode(bb.getvalue()).decode()}'><figcaption>intro_01，做第 10 鏡時要附上。長按或按右鍵存圖。</figcaption></figure></section>")); continue
     save = f"intro_{n}.png" + (f"、intro_{n}.mp4" if vd else "")
     md += [f"\n## {n}｜{t}｜{sec} 秒\n", f"附圖：{att}　存檔名：{save}　{note}\n", "### 圖片（16:9）\n```\n" + st + "\n```\n"]
     b = box("圖片（16:9）", st)
@@ -162,5 +157,5 @@ open(O + "PROMPTS.md", "w").write("\n".join(md))
 open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 20-second game opening animation in twelve anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
 <style>:root{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}}:root[data-theme=light]{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}:root[data-theme=dark]{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC",sans-serif}main{max-width:860px;margin:auto;padding:28px 16px 60px}h1{font-size:1.6rem;margin:0 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:0}ol{padding-left:1.3em}.s,figcaption{color:var(--mut);font-size:.88rem;margin:4px 0 12px}section.first{border:2px solid var(--ac)}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}figure{margin:0}img{width:100%;display:block;border-radius:4px}.p{margin-top:14px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 16px;border-radius:6px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;flex:none}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}</style>
-<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 01、08、10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>12 張圖裡只有 5 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
+<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 08、10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>12 張圖裡只有 5 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>""")
