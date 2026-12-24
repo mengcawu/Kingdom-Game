@@ -27,6 +27,7 @@ var _bgm_name := ""
 var _sfx: Array[AudioStreamPlayer] = []
 var _press := Vector2.ZERO
 var _down := false
+var _film := AudioStreamPlayer.new()
 var _drag := false
 var _held := 0.0
 var drag_cb: Callable  # 拖曳地圖時呼叫（位移）
@@ -36,6 +37,7 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	add_child(_bgm)
 	_bgm.volume_db = -9
+	add_child(_film)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -4
@@ -114,6 +116,20 @@ func bgm(n: String) -> void:
 	s.loop = true
 	_bgm.stream = s
 	_bgm.play()
+
+
+## 片頭音樂：只播一次；停止時很快淡出
+func film_music(on: bool) -> void:
+	if on:
+		bgm("")
+		if music:
+			_film.stream = load("res://assets/audio/film.ogg")
+			_film.volume_db = -5
+			_film.play()
+	elif _film.playing:
+		var tw := create_tween()
+		tw.tween_property(_film, "volume_db", -50.0, 0.25)
+		tw.tween_callback(_film.stop)
 
 
 func toggle_music() -> void:
@@ -225,7 +241,8 @@ func shine(c: CanvasItem, r: Rect2, p: float, a := 0.38) -> void:
 	for w in [[0.0, h * 0.34, a], [h * 0.46, h * 0.10, a * 0.7]]:
 		var v: float = x + w[0]
 		for poly in Geometry2D.intersect_polygons(clip, PackedVector2Array([Vector2(v + h * 0.5, y), Vector2(v + h * 0.5 + w[1], y), Vector2(v + w[1], y + h), Vector2(v, y + h)])):
-			c.draw_colored_polygon(poly, Color(1, 0.97, 0.84, w[2]))
+			if not Geometry2D.triangulate_polygon(poly).is_empty():  # 剛擦到邊的細條畫不出來，略過
+				c.draw_colored_polygon(poly, Color(1, 0.97, 0.84, w[2]))
 
 
 func text(c: CanvasItem, p: Vector2, s: String, size := 11, col := PAPER, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:

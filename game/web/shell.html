@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>灰鷹傭兵團 第一～三章</title>
+<title>灰鷹騎士團 第一～三章</title>
 <meta name="claude:search" content="2D 像素戰棋遊戲第一～三章試玩版。山道討伐山賊、王都夜間突圍、森林裡擋下騎士團；有對話、戰鬥演出與自動存檔。A pixel-art tactical RPG demo in Traditional Chinese, playable in the browser with mouse, touch or keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>
@@ -24,7 +24,7 @@ button:focus-visible{outline:3px solid #f6ce6e;outline-offset:3px}
 <body>
 <canvas id="canvas" tabindex="0">您的瀏覽器不支援 canvas</canvas>
 <div id="o">
-<img src="$GODOT_SPLASH" alt="灰鷹傭兵團">
+<img src="$GODOT_SPLASH" alt="灰鷹騎士團">
 <p id="s" role="status">載入中</p>
 <div id="b"><i></i></div>
 <div id="g"><button id="p">開始</button><button id="f">全螢幕開始</button></div>
@@ -46,7 +46,12 @@ window.fetch=async(u,o)=>{
   return new Response(body,{headers:{'Content-Type':'application/wasm'}});
 };
 const fail=e=>{$('s').textContent='載入失敗：'+(e&&e.message||e)+'。請重新整理，或改用新版 Chrome、Edge、Safari。';$('b').style.display='none';console.error(e)};
-const go=()=>{$('o').remove();$('canvas').focus()};
+// 聲音要在點下去的當下啟動，否則瀏覽器不准出聲；遊戲看到 greyhawk_go 才開始放片頭
+const AC=window.AudioContext||window.webkitAudioContext,ctxs=[];
+if(AC)window.AudioContext=window.webkitAudioContext=class extends AC{constructor(...a){super(...a);ctxs.push(this)}};
+const wake=()=>ctxs.forEach(c=>{if(c.state!=='running'&&c.state!=='closed')c.resume().catch(()=>{})});
+for(const e of['pointerup','touchend','keydown'])window.addEventListener(e,wake,true);
+const go=()=>{wake();window.greyhawk_go=1;$('o').remove();$('canvas').focus()};
 $('p').onclick=go;
 $('f').onclick=()=>{const q=document.documentElement.requestFullscreen;if(q)Promise.resolve(q.call(document.documentElement)).catch(()=>{});go()};
 const miss=Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});

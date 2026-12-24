@@ -5,6 +5,7 @@ const FILM_END := 25.375  # 片頭裡切到選單畫面的時間
 
 var c := Node2D.new()
 var vid := VideoStreamPlayer.new()
+var started := false  # 片頭真的開始放了
 var film := false  # 開遊戲時先放片頭
 var ui := 0.0  # 標題與按鈕浮現的程度
 var flash := 0.0
@@ -33,10 +34,18 @@ func _ready() -> void:
 	c.draw.connect(_paint)
 	i = 1 if has else 0
 	if film:
+		fade = 1.0
+		if OS.has_feature("web"):  # 網頁：遊戲在「開始」按鈕後面就已經在跑，等玩家按了才放片頭
+			var w = JavaScriptBridge.get_interface("window")
+			while w and w.greyhawk_go == null:
+				await get_tree().process_frame
+		t = 0.0
+		fade = 1.0
+		started = true
 		vid.stream = load("res://assets/video/intro.ogv")
-		vid.volume_db = -5.0 if G.music else -80.0
 		vid.finished.connect(_menu)
 		vid.play()
+		G.film_music(true)  # 音樂和影片分開：和配樂走同一條路，網頁版比較穩
 	else:
 		ui = 1.0
 		_menu()
@@ -51,6 +60,7 @@ func _menu() -> void:
 	vid.stream = load("res://assets/video/menu.ogv")
 	vid.loop = true
 	vid.play()
+	G.film_music(false)
 	G.bgm("oath")
 
 
@@ -64,7 +74,7 @@ func _process(d: float) -> void:
 	t += d
 	fade = maxf(0, fade - d * (1.6 if not film else 4.0))
 	flash = maxf(0, flash - d * 2.2)
-	if film and vid.stream_position >= FILM_END and ui == 0.0:
+	if film and started and vid.stream_position >= FILM_END and ui == 0.0:
 		flash = 0.9
 		ui = 0.01
 	if ui > 0:
@@ -89,7 +99,7 @@ func pick() -> String:
 	while true:
 		var e: Dictionary = await G.inp
 		if ui < 0.5:  # 片頭播放中：確定、取消都是略過
-			if film and ui == 0.0 and e.k in ["ok", "back"]:
+			if film and started and ui == 0.0 and e.k in ["ok", "back"]:
 				_skip()
 			continue
 		var h := -1
@@ -149,7 +159,7 @@ func _paint_bt() -> void:
 func _paint() -> void:
 	if ui > 0:
 		_paint_ui()
-	if film and ui == 0.0 and t > 1.0 and t < 4.0:
+	if film and started and ui == 0.0 and t > 1.0 and t < 4.0:
 		G.text(c, Vector2(0, 270), "按確定鍵或點一下可以略過", 11, Color(G.DIM, minf(1, minf(t - 1, 4 - t) * 2) * 0.7), HORIZONTAL_ALIGNMENT_RIGHT, 502)
 	if flash > 0:
 		c.draw_rect(Rect2(0, 0, 512, 288), Color(1, 0.97, 0.90, flash * flash))
