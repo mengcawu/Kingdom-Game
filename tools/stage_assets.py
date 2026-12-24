@@ -34,7 +34,8 @@ for i in range(4):
             if tong > 0: o[y, x] = C[min(6, 1 + int(tong / 9.5 * 7.5 + (1 - t) * 1.6))]
     m = o[..., 3] > 0; Image.fromarray(o).save(U + f"fire_{i}.png")
 def logo(txt, px, fn, gap=4):
-    f = next(f for f in (ImageFont.truetype(sys.argv[2], px, index=i) for i in range(10)) if 'TC' in f.getname()[0])  # NotoSerifCJK-Black.ttc 的繁中字面
+    f = next(f for f in (ImageFont.truetype(sys.argv[2], px, index=i) for i in range(10)) if 'TC' in f.getname()[0])  # NotoSerifCJK-Black.ttc 的繁中字面，或 NotoSerifTC 可變字重
+    if sys.argv[2].endswith('.ttf'): f.set_variation_by_axes([900])
     w = sum(int(f.getlength(c)) + gap for c in txt) + 8; m = Image.new("L", (w, px + 26), 0); d = ImageDraw.Draw(m); x = 4
     for c in txt: d.text((x, 0), c, font=f, fill=255); x += int(f.getlength(c)) + gap
     m = np.asarray(m) > 110; ys = np.where(m.any(1))[0]; m = np.pad(m[ys[0]:ys[-1] + 1], ((3, 5), (0, 2)))
@@ -47,4 +48,4 @@ def logo(txt, px, fn, gap=4):
     for y in range(H): o[y, m[y]] = (*ramp[min(4, int((y - 3) / (H - 8) * 5))], 255)
     hi = m & ~sh(m, 1, 0); o[hi] = (255, 253, 236, 255); lo = m & ~sh(m, -1, 0); o[lo] = (96, 58, 30, 255)
     Image.fromarray(o).save(U + fn); print(fn, W, H)
-logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("第二章", 34, "ch2.png"); logo("第三章", 34, "ch3.png"); logo("第四章", 34, "ch4.png"); logo("完", 58, "fin.png")
+logo(sys.argv[3], 58, "logo.png"); logo("第一章", 34, "ch1.png"); logo("第二章", 34, "ch2.png"); logo("第三章", 34, "ch3.png"); logo("第四章", 34, "ch4.png"); logo("第五章", 34, "ch5.png"); logo("完", 58, "fin.png")

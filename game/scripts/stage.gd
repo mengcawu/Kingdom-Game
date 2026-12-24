@@ -7,6 +7,7 @@ const Unit := preload("res://scripts/unit.gd")
 const Hud := preload("res://scripts/hud.gd")
 const Dialog := preload("res://scripts/dialog.gd")
 const Battle := preload("res://scripts/battle.gd")
+const MapFx := preload("res://scripts/mapfx.gd")
 const DIR4 := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 var rows: Array = []
@@ -21,6 +22,7 @@ var chests: Array = []  # {cell, items, open, node}
 var hud := Hud.new()
 var dlg := Dialog.new()
 var battle := Battle.new()
+var mapfx := MapFx.new()
 var cam := Vector2.ZERO
 var _pan: Tween
 var follow: Node2D = null
@@ -57,6 +59,8 @@ func _ready() -> void:
 		l.add_child(d[0])
 	hud.stage = self
 	add_child(battle)
+	mapfx.st = self
+	add_child(mapfx)
 	G.drag_cb = func(rel: Vector2):
 		if free_cam:
 			if _pan:
@@ -414,7 +418,7 @@ func _player() -> void:
 	show_cursor = true
 	free_cam = true
 	while result == "" and not ready_units().is_empty():
-		hud.hint = chapter.hint(null) if turn <= 2 else ""
+		hud.hint = chapter.hint(null) if turn <= 2 else chapter.notice()
 		free_cam = true
 		show_cursor = true  # 劇情對話會把選取框關掉，每次都要打開
 		var e: Dictionary = await G.inp
@@ -736,10 +740,16 @@ func attack(a, t) -> void:
 				dealt += b.dmg
 		b.hp = hp.duplicate()
 		blows.append(b)
-	hud.hide_all = true
-	if G.anim:
+	if G.anim and battle.can(ally) and battle.can(foe):
+		hud.hide_all = true
 		await battle.play(ally, foe, blows, chapter.battle_bg(foe.cell), hp0)
+	elif G.anim and not G.turbo:
+		show_cursor = false
+		await pan_to(t.cell)
+		for b in blows:
+			await mapfx.blow(ally if b.side == 0 else foe, foe if b.side == 0 else ally, b)
 	else:
+		show_cursor = false
 		for b in blows:
 			var v = foe if b.side == 0 else ally
 			G.sfx("hit" if b.hit else "miss")
@@ -760,7 +770,8 @@ func attack(a, t) -> void:
 		units.erase(dead)
 		if dead.side == 0:
 			dead.hp = dead.hp_max
-			fallen[dead.id] = dead.to_dict()
+			if not DB.CHAR[dead.id].has("guest"):
+				fallen[dead.id] = dead.to_dict()
 		stats["kill" if dead.side == 1 else "lost"] += 1
 	if ally.hp > 0 and dealt > 0:
 		if dead == foe and not foe.items.is_empty() and ally.items.size() < 8:
@@ -780,7 +791,9 @@ func attack(a, t) -> void:
 
 func cast_heal(u, t) -> void:
 	var v: int = mini(DB.heal_amt(u), t.hp_max - t.hp)
-	if u.side == 0 and G.anim:
+	if G.anim and not G.turbo and not (battle.can(u) and battle.can(t)):
+		await mapfx.heal(u, t, v)
+	elif u.side == 0 and G.anim:
 		hud.hide_all = true
 		await battle.play_heal(u, t, v, chapter.battle_bg(t.cell))
 		hud.hide_all = false
@@ -981,7 +994,8 @@ func party() -> Dictionary:
 	out.merge(reserve)
 	for u in side(0):
 		u.hp = u.hp_max
-		out[u.id] = u.to_dict()
+		if not DB.CHAR[u.id].has("guest"):  # 只幫一場的人不帶走
+			out[u.id] = u.to_dict()
 	return out
 
 

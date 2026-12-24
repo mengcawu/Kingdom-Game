@@ -50,13 +50,15 @@ func _run() -> void:
 	await process_frame
 	G = root.get_node("G")
 	var part: String = OS.get_cmdline_user_args()[1]
-	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360, "keep": 380, "siege": 400, "climb": 430, "ted": 450, "vow": 470, "duke": 490}[part]
+	n = {"title": 0, "map": 20, "battle": 40, "bow": 60, "camp": 80, "cliff": 90, "day": 100, "night": 120, "fight2": 140, "out2": 160, "ttl": 180, "dawn": 200, "wood": 230, "steal": 250, "holy": 270, "out3": 300, "sub": 330, "wave": 340, "knife": 360, "keep": 380, "siege": 400, "climb": 430, "ted": 450, "vow": 470, "duke": 490, "high": 520, "wind": 550, "fio": 570, "stone": 600, "ring": 620}[part]
 	if part in ["day", "night", "fight2", "out2"]:
 		await _ch2(part)
 	elif part in ["dawn", "wood", "steal", "holy", "out3", "wave", "knife"]:
 		await _ch3(part)
 	elif part in ["keep", "siege", "climb", "ted", "vow", "duke"]:
 		await _ch4(part)
+	elif part in ["high", "wind", "fio", "stone", "ring"]:
+		await _ch5(part)
 	elif part in ["ttl", "sub"]:
 		var t = load("res://scripts/title.gd").new()
 		t.has = true
@@ -530,3 +532,77 @@ func _ch4(part: String) -> void:
 	for i in 24:
 		await sec(0.04)
 		await shot("duke")
+
+
+func _ch5(part: String) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch5.gd").new()
+	ch.st = st
+	st.chapter = ch
+	if part in ["high", "ring"]:
+		if part == "high":
+			ch.prologue()
+		else:
+			st.story["carve"] = true
+			ch.epilogue()
+		for i in 40:
+			await sec(1.0)
+			if i > 1:
+				await shot(part)
+			await ok()
+			await ok()
+		return
+	ch.setup()
+	var lorn = st.find("lorn")
+	var fio = st.find("fio")
+	if part == "stone":
+		st.find("gray").place_at(Vector2i(7, 5))
+		st.cam = st.center_of(Vector2i(7, 5))
+		st.find("gray").place_at(Vector2i(4, 15))
+		lorn.place_at(Vector2i(7, 5))
+		st.find("chip").place_at(Vector2i(8, 6))
+		ch.on_act(lorn)
+		for i in 9:
+			await sec(1.0)
+			await shot("stone")
+			await ok()
+			await ok()
+		return
+	if part == "wind":
+		ch.intro()
+		for i in 13:
+			await sec(1.0)
+			if i > 1:
+				await shot("intro")
+			await ok()
+			await ok()
+		await sec(0.5)
+		st.turn = 3
+		st.flags["t3"] = true
+		st.run()
+		for i in 6:
+			await sec(0.4)
+			await shot("gale")
+		return
+	st.cam = st.center_of(Vector2i(17, 6))
+	var merc = st.find("merc")
+	merc.place_at(Vector2i(18, 6))
+	await sec(0.4)
+	seed(3)
+	st.attack(fio, merc)
+	for i in 14:
+		await sec(0.11)
+		await shot("fio")
+	await sec(1.4)
+	await ok()
+	st.find("warden").place_at(Vector2i(16, 6))
+	st.cast_heal(st.find("warden"), fio)
+	for i in 6:
+		await sec(0.2)
+		await shot("heal")
+	await sec(1.5)
+	await ok()
+	st.hud.status(fio, [fio])
+	await sec(0.3)
+	await shot("status")

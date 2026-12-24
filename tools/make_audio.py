@@ -42,6 +42,15 @@ save("bell", sum(dec(np.sin(2 * np.pi * f * t_(2.2)), p) * a for f, p, a in ((22
 t = t_(1.7); f = np.where(t < .32, 196., 294.) * (1 + .005 * np.sin(2 * np.pi * 5 * t) * (t > .6)); ph = np.cumsum(f) / R  # 遠處的號角：兩個音
 save("horn", sum(np.sin(2 * np.pi * k * ph) / k for k in range(1, 7)) * np.minimum(1, t * 18) * np.where(t < .32, 1, np.exp(-(t - .32) * 1.1)) * env(len(t), .02, .5), .26)
 
+def wind(s, f0, f1):  # 風聲：窄頻雜訊，音高跟著陣風起落
+    n = int(R * s); x = rng.uniform(-1, 1, n); y = np.zeros(n); a = b = 0.; u = np.arange(n) / n
+    f = f0 + (f1 - f0) * np.sin(np.pi * u) ** 1.5 + 60 * np.sin(2 * np.pi * 2.3 * u * s)
+    c = 2 * np.cos(2 * np.pi * f / R) * .992; 
+    for i in range(n): a, b = x[i] + c[i] * a - .984 * b, a; y[i] = a
+    return y / np.abs(y).max() * np.sin(np.pi * u) ** .8
+save("wind", wind(.8, 500, 1300), .42)
+save("gale", wind(2.6, 260, 720) * .7 + wind(2.6, 480, 1150) * .4, .5)
+
 N = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
 def hz(n):
     k = N[n[:-1]] + 12 * (int(n[-1]) + 1); return 440 * 2 ** ((k - 69) / 12)

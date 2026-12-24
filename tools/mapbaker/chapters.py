@@ -1,8 +1,8 @@
-"""第 1～4 章地圖：python3 chapters.py <輸出資料夾> [地圖名…]
+"""第 1～5 章地圖：python3 chapters.py <輸出資料夾> [地圖名…]
 每張地圖輸出 <名>.png（地面）、<名>_over.png（樹冠等會遮住後排人物的部分，依列分段）、maps.json（地形字元）。
 
 字元：. 草  = 土路  ~ 水  R 崖  P 森林  f/p 單棵樹  , 石板  V 城牆  G 門洞  H 房屋  O 噴水池
-     l 路燈  s 攤位  b 酒桶  x 木箱  ^ 牆頂  W 牆面  t 階梯  d 室內地板  D 室內牆  c 地毯  F 營火  C 帳篷
+     l 路燈  s 攤位  b 酒桶  x 木箱  ^ 牆頂  W 牆面  t 階梯  d 室內地板  D 室內牆  c 地毯  F 營火  C 帳篷  S 立石
 """
 import json, os, sys
 import numpy as np
@@ -28,6 +28,10 @@ RAMP["fire"] = hexs("7a1c08 b83c0c e4701a f6a52c fbd45c fff3b4")
 
 RAMP["pineb"] = hexs("0e1622 182638 233a54 2f4e6a 40667e 5c8494 80a0a8")
 RAMP["pineo"] = hexs("280f08 45190c 672a12 883e1a a65826 bc7a40 cc9c68")
+RAMP["highland"] = hexs("1c2210 2c3416 414a1e 5a6028 757636 938e4a b2a862")
+RAMP["pinehigh"] = hexs("121a0c 1e2c14 2c401c 3c5424 50692e 6a8240 889c58")
+RAMP["winddim"] = hexs("17181c 1c1d22 212228 26272e")
+RAMP["wind"] = hexs("2c6a70 5cb4b0 b4f0e0 f0fffa")
 
 
 def plan(w, h, *ops, fill="."):
@@ -102,6 +106,14 @@ p..=====..f...PP..~~~...PPPP
                           ("i", 4, 13, 3, 1), ("i", 15, 13, 3, 1), ("L", 17, 15, 1, 1), ("o", 2, 12, 1, 1), ("u", 21, 12, 1, 1),
                           ("P", 0, 16, 3, 4), ("u", 3, 17, 1, 1), ("P", 14, 17, 3, 2), ("Q", 20, 15, 3, 2), ("P", 20, 17, 4, 3), ("p", 13, 18, 1, 1), ("o", 19, 18, 1, 1), ("p", 1, 15, 1, 1),
                           ("r", 11, 17, 1, 1), ("r", 12, 17, 1, 1), ("r", 12, 16, 1, 1))),
+    "ch5": dict(seed=41, swap=dict(grass="highland", pine="pinehigh"), lean=.30, build=[("gate5", 15, 0, 5, ""), ("house", 1, 3, 4, "thatch")],
+                rows=plan(28, 20, ("R", 9, 0, 17, 3), ("R", 0, 9, 8, 2), ("R", 11, 9, 10, 2), ("R", 24, 9, 4, 2),
+                          ("=", 0, 15, 7, 2), ("=", 5, 14, 5, 2), ("=", 8, 9, 2, 6), ("=", 8, 6, 3, 4), ("=", 10, 6, 5, 1), ("=", 9, 14, 14, 2), ("=", 21, 9, 2, 6), ("=", 20, 6, 3, 4), ("=", 22, 6, 6, 2), ("=", 23, 14, 5, 1),
+                          (",", 14, 4, 7, 4), ("S", 13, 4, 1, 1), ("S", 21, 4, 1, 1), ("S", 13, 7, 1, 1), ("S", 21, 8, 1, 1), ("S", 15, 8, 1, 1), ("S", 19, 8, 1, 1), ("S", 6, 5, 1, 1),
+                          ("r", 12, 11, 1, 3), ("r", 12, 13, 5, 1), ("r", 24, 12, 4, 1), ("~", 13, 17, 9, 3), ("~", 15, 16, 5, 1),
+                          ("r", 2, 13, 3, 1), ("r", 2, 12, 1, 1),
+                          ("P", 0, 0, 3, 2), ("u", 3, 0, 1, 1), ("p", 6, 1, 1, 1), ("P", 26, 0, 2, 3), ("p", 25, 4, 1, 1), ("u", 27, 3, 1, 1), ("p", 6, 8, 1, 1), ("o", 0, 7, 1, 1), ("u", 11, 4, 1, 1), ("p", 24, 8, 1, 1),
+                          ("P", 0, 18, 4, 2), ("u", 0, 17, 1, 1), ("p", 6, 18, 1, 1), ("P", 7, 19, 3, 1), ("p", 10, 17, 1, 1), ("p", 6, 12, 1, 1), ("P", 25, 18, 3, 2), ("u", 27, 17, 1, 1), ("p", 19, 12, 1, 1), ("o", 24, 16, 1, 1), ("p", 0, 12, 1, 1))),
     "village": dict(seed=7, build=[("manor", 4, 0, 7, "roof"), ("house", 13, 1, 4, "roofg")], rows=art(18, """
 PPu..............u
 Pp................
@@ -128,7 +140,8 @@ PPPPPuPPPPPPPPPuPP
 PPPPPPPPQPPPPPPPPP""")),
     "hall": dict(seed=17, build=[], rows=plan(18, 11, ("d", 1, 2, 16, 8), ("c", 7, 2, 4, 9), fill="D")),
 }
-SIZE = dict(house=3, manor=4, temple=4, shed=2)
+MAPS["ch5n"] = {**MAPS["ch5"], "swap": dict(MAPS["ch5"]["swap"], wind="winddim")}  # 封印鬆動後：刻紋熄滅
+SIZE = dict(house=3, manor=4, temple=4, shed=2, gate5=4)
 CITY = ",VGtHdDc^W"
 
 
@@ -621,6 +634,50 @@ class CBaker(Baker):
         self.rect(X + 10, by - 14, X + 31, by - 10, "wood", lambda a, q: .4 - q * .08)
         self.rect(X + 13, by - 11, X + 28, by - 7, "wood", lambda a, q: .3 - q * .06)
 
+    def swirl(self, cx, cy, r):
+        """風的刻紋：一道往內捲的單線。"""
+        for i in range(int(r * 22)):
+            t = i / (r * 22); a = t * 2.6 * 2 * np.pi - .6; q = r * (1 - t * .86)
+            x, y = cx + np.cos(a) * q, cy + np.sin(a) * q
+            self.put(int(round(x)), int(round(y)), RAMP["wind"][2])
+        for i in range(int(r * .8)): self.put(int(cx + r * .8 + i), int(cy - r * .52 - i * .1), RAMP["wind"][2])
+
+    def rock(self, x0, x1, y0, y1, seed=0):
+        """一塊粗鑿的石頭：左亮右暗，上緣受光，邊緣不規則。"""
+        n = self.noise(5, 9)
+        for y in range(y0, y1):
+            q = (y - y0) / max(1, y1 - y0)
+            a = x0 + max(0, 5 - (y - y0)) * .9 + (n[y % self.h, x0 % self.w] - .5) * 4
+            b = x1 - max(0, 4 - (y - y0)) * 1.1 + (n[y % self.h, x1 % self.w] - .5) * 4
+            for x in range(int(a), int(b)):
+                t = (x - a) / max(1, b - a)
+                v = .84 - t * .42 - q * .16 + (self.n4[y % self.h, x % self.w] - .5) * .34 + (self.px[y % self.h, x % self.w] - .5) * .08
+                if y < y0 + 3: v += .16
+                self.dot(x, y, "stone", v)
+
+    def menhir(self, cx, by):
+        self.shadow(cx + 9, by - 3, 18, 7); b = self.img.copy()
+        self.rock(cx - 11, cx + 12, by - 56, by)
+        self.ink(b); self.swirl(cx, by - 34, 7)
+        for k in range(9):  # 石腳的草
+            x = cx - 12 + k * 3
+            for j in range(self.rng.randint(2, 6)): self.put(x, by - j, RAMP["grass"][4 if j else 2])
+
+    def windgate(self, cx0, cy0, w):
+        """風門：嵌在岩壁裡的古石門，兩根立柱、一根橫樑，門扇是整塊石板。"""
+        X0, X1, by = cx0 * T + 6, (cx0 + w) * T - 6, (cy0 + SIZE["gate5"]) * T - 4
+        b = self.img.copy(); top = cy0 * T + 26; c = (X0 + X1) // 2
+        self.blocks(X0 + 30, top + 26, X1 - 30, by - 6, "stone", 200, 400, .34)
+        self.rect(c - 1, top + 30, c + 1, by - 6, "stone", lambda p, q: 0. * p)
+        for x in (X0 + 30, X1 - 36): self.rect(x, top + 30, x + 6, by - 6, "stone", lambda p, q: 0. * p + .06)
+        self.rect(X0 + 30, top + 30, X1 - 30, top + 38, "stone", lambda p, q: .02 + q * .02)
+        for a in (X0, X1 - 32): self.rock(a, a + 32, top + 24, by)
+        self.rock(X0 - 5, X1 + 5, top, top + 32)
+        for k in range(3): self.rect(X0 + 22 - k * 6, by - 6 + k * 3, X1 - 22 + k * 6, by - 3 + k * 3, "stone", lambda p, q: .82 - q * .16)
+        self.ink(b); self.cast(b, 7, 5)
+        self.swirl(c, (top + by) // 2 + 14, 24); self.swirl(X0 + 16, top + 60, 7); self.swirl(X1 - 16, top + 60, 7)
+        for k in (-54, -27, 27, 54): self.swirl(c + k, top + 17, 6)
+
     def build(self, houses):
         full, self.g = self.g, self.base
         self.terrain()
@@ -632,7 +689,7 @@ class CBaker(Baker):
         obj = [((cy + SIZE[k]) * T, k, cx, cy, w, n) for k, cx, cy, w, n in houses]
         for y, r in enumerate(self.g):
             for x, c in enumerate(r):
-                if c in "fpuoPUQlsbxCFLi" or (c == "O" and r[x - 1] != "O" and self.g[y - 1][x] != "O"):
+                if c in "fpuoPUQlsbxCFLiS" or (c == "O" and r[x - 1] != "O" and self.g[y - 1][x] != "O"):
                     obj.append(((y + 1) * T - 3, c, x, y, 0, ""))
         for o in sorted(obj, key=lambda o: (o[0], o[2])):
             by, c, x, y = o[:4]
@@ -642,19 +699,21 @@ class CBaker(Baker):
                 self.house(x, y, o[4], o[5])
             elif c in ("manor", "temple"): self.manor(x, y, o[4], o[5], c == "temple")
             elif c == "shed": self.shed(x, y)
+            elif c == "gate5": self.windgate(x, y, o[4])
             elif c == "L": self.logs(x * T, by)
             elif c == "i": self.palisade(x * T, by)
             elif c in "PUQ": self.grove(cx, by, ("pine", "pineb", "pineo")["PUQ".index(c)])
             elif c == "f": self.leaf_tree(cx, by, self.rng.uniform(.84, .88))
             elif c in "puo": self.pine(cx, by, self.rng.uniform(.79, .83), ("pine", "pineb", "pineo")["puo".index(c)])
             elif c == "l": self.lamp(cx, by)
+            elif c == "S": self.menhir(cx, by)
             elif c == "s": self.stall(x * T, by)
             elif c == "b": self.barrel(x * T, by)
             elif c == "x": self.crate(x * T, by)
             elif c == "C": self.tent(x * T, by, self.tentc)
             elif c == "F": self.campfire(x * T, by)
             elif c == "O": self.fountain(x, y)
-            if c in "fpuoPUQlsCi": self.own(y, before)
+            if c in "fpuoPUQlsCiS": self.own(y, before)
 
     def over(self, img):
         """第 r 列物件高出自己那格的部分：遮住站在後面（上方）的人。回傳 RGBA，依列往右排不下，故以列分頁直排。"""
@@ -676,10 +735,12 @@ def make(name, out):
     d = MAPS[name]
     rows = d["rows"].strip("\n").split("\n")
     assert len({len(r) for r in rows}) == 1, (name, [len(r) for r in rows])
-    b = CBaker(rows, d["seed"]); b.tentc = d.get("tent", "canvasb")
+    keep = dict(RAMP)
+    for k, v in d.get("swap", {}).items(): RAMP[k] = RAMP[v]
+    b = CBaker(rows, d["seed"]); b.lean = d.get("lean", 0); b.tentc = d.get("tent", "canvasb")
     b.build(d["build"])
     for f in d.get("flags", []): b.bunting(*f)
-    im = b.image()
+    im = b.image(); RAMP.update(keep)
     im.save(f"{out}/{name}.png")
     ov = b.over(im)
     # 影子（只是變暗）不算前景：只留下物件本體

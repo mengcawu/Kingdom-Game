@@ -15,6 +15,7 @@ static var _mat: Shader
 
 var id := ""
 var uname := ""
+var art := ""  # 用誰的圖；通常就是自己
 var side := 0  # 0 我方 1 敵方
 var cell := Vector2i.ZERO
 var facing := "down"
@@ -38,6 +39,7 @@ var boss := false
 var horse := false
 var fly := false
 var light := false  # 樹林不減速
+var mark := false: set = _set_mark  # 頭上的金色箭頭：倒下就會失敗、又和別人長得像的人
 var way := ""  # 敵方的進攻路線（章節自訂）
 var bar := Node2D.new()
 var wid := ""  # 目前兵器的道具 id（能換兵器的人才有）
@@ -48,6 +50,7 @@ var wap := 0
 
 func setup(uid: String, c: Vector2i, s := 0) -> void:
 	id = uid
+	art = DB.CHAR[uid].get("art", uid) if DB.CHAR.has(uid) else uid
 	side = s
 	cell = c
 	position = Vector2(c * TILE)
@@ -80,7 +83,7 @@ ivec2 p=ivec2(UV/TEXTURE_PIXEL_SIZE); float th=float((p.x*5+p.y*3+(p.x*p.y)%7)%1
 	sprite.scale = Vector2(SIZE, SIZE)
 	sprite.position = Vector2(TILE * (1.0 - SIZE) / 2.0, TILE - 1.0 - FEET * SIZE)
 	sprite.texture_filter = TEXTURE_FILTER_LINEAR
-	sprite.sprite_frames = _frames(id)
+	sprite.sprite_frames = _frames(art)
 	add_child(sprite)
 	bar.z_index = 2  # 血條不被垛口、下一列的樹冠蓋住
 	bar.draw.connect(_draw_bar)
@@ -123,7 +126,17 @@ func _process(_delta: float) -> void:
 	z_index = 11 + 2 * ceili(position.y / TILE - 0.01)
 
 
+func _set_mark(v: bool) -> void:
+	mark = v
+	bar.queue_redraw()
+
+
 func _draw_bar() -> void:
+	if mark:
+		for k in 5:
+			bar.draw_rect(Rect2(14 + k, -12 + k, 12 - k * 2, 1), Color8(20, 14, 16))
+		for k in 4:
+			bar.draw_rect(Rect2(16 + k, -11 + k, 8 - k * 2, 1), Color8(255, 214, 92))
 	if hp < hp_max and hp > 0:  # 受傷才顯示腳邊小血條
 		bar.draw_rect(Rect2(7, 37, 26, 4), Color8(20, 14, 16))
 		bar.draw_rect(Rect2(8, 38, 24, 2), Color8(110, 20, 18))

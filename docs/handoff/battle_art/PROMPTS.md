@@ -1,4 +1,4 @@
-# 第 1～4 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）
+# 第 1～5 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）
 
 
 ## 第 1 章｜尼奧｜背面・朝左上
@@ -645,6 +645,44 @@ IMPORTANT: this is a POWERFUL full-body lunge, not an arm movement. The back foo
 
 Rules: THRUST DIRECTION: always DIAGONAL, down toward the LOWER-RIGHT corner. The sword tip is ALWAYS LOWER than the sword hand, in every frame. The blade is NEVER horizontal, never at chest or shoulder height during the thrust, never points straight at the right edge. The blade keeps the same slope from the first frame to the last; it only slides forward and back along that line. It never turns, swings or bends. The body keeps the three-quarter FRONT view of the first frame: we always see his chest and both eyes, he never turns into a side view. The cape keeps the same length and moves only a little. Exactly one straight sword. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. The weapon stays in his RIGHT hand the whole time and never changes hands. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
 Background stays flat solid pure green #00FF00 for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
+```
+
+
+## 第 5 章｜菲歐｜背面・朝左上
+
+參考圖：① base_back.png　② 菲歐的一般比例三視圖（你雲端那張）
+
+### 1. 站姿（16:9）
+```
+Edit the FIRST image: replace the character with the young elf wind mage.
+
+KEEP EXACTLY as in the FIRST image: the head size, the body height, the long legs, the adult body proportions, the camera angle, the size and position in the frame, the empty space around, the outlines and the way of shading. The body is slimmer and feminine, but the head size and body height stay the same. Hair, helmet or hood may be taller, but the face stays the same small size. Head from hair top to chin = 18% of the body height.
+
+NEW CHARACTER: Copy the face, hair and the COMPLETE outfit from the BACK view of the SECOND image (three-view character design sheet): every piece of clothing, armour, belt, strap and colour. If the text and the sheet differ, follow the sheet. The sheet shows a flat, straight back view: take ONLY the clothes from it and redraw them turned to the angle of the FIRST image. Do not copy its pose, its white background or its drawing style. chin-length jade-green hair with ragged, wind-blown ends, one long thin lock on her LEFT side wrapped in white cord with a tiny bronze bell at the end, long pointed elf ears sticking out through the hair. A white hooded cloak with the hood DOWN, lying on her upper back; the cloak ends at mid-thigh, split in the middle, with a teal border and one single-line teal spiral embroidered in the centre of the back. Below it a short grey-green tunic skirt, dark-brown leggings and soft tan knee boots.
+
+NEW POSE: Calm and light on her feet: body turned to the left like in the FIRST image, back straight, knees almost straight. Her left foot is one small step forward toward the LEFT edge, her right foot behind it toward the right. A long pale ash-wood staff in her RIGHT hand (RIGHT side of the image), held upright; its top is bent into an open crook, and three small bronze chimes hang inside the crook. Her left arm is bent forward toward the LEFT edge of the image at waist height, the open hand visible in front of her body. The cloak hangs down quietly. Viewpoint unchanged: THREE-QUARTER back view, exactly the same body angle as the FIRST image: hips, shoulders and head are all turned toward the LEFT edge of the image, walking-away direction UPPER-LEFT. We see her back at an angle, and at the left edge of the head only a thin edge of her cheek (or hood), no eyes, no mouth. Both feet point to the left. NOT a straight, flat, symmetrical back view. Her LEFT hand is on the LEFT side of the image, her RIGHT hand on the RIGHT side.
+
+REMOVE everything that belonged to the old character: the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard.
+
+An adult, serious medieval fantasy character. NOT a cartoon, NOT cute, NOT a child, NO big eyes, NO bigger head, NO rough brush texture. The whole weapon stays inside the frame, far from the edges. Change the background to completely flat pure magenta #FF00FF. No ground, no shadow, no effects, no text.
+```
+
+### 2. 攻擊影片（第一格放站姿圖）
+```
+4-second battle attack animation, ONE continuous shot, camera completely fixed: no zoom, no pan, no cuts. Start exactly from the first frame. She keeps her BACK to the camera the entire time; her face is never shown.
+
+Exact timing:
+0.0-0.4s HOLD: exactly the stance of the first frame, still.
+0.4-1.5s WIND-UP: she lifts the staff straight up with her RIGHT hand only, on the RIGHT side of the image, until the crook is higher than her head; the left hand draws back to her chest.
+1.5-1.8s HIT: she sweeps her open LEFT hand forward toward the LEFT edge of the image in one sudden gesture, palm up, leaning slightly forward; the staff stays raised and upright on the right side.
+1.8-2.7s FREEZE: she holds the gesture: left arm stretched forward with open palm, staff raised on the right; the hem of the cloak lifts only a little.
+2.7-3.4s RECOVER: she lowers the staff straight down and bends the left arm back to the ready stance.
+3.4-4.0s HOLD: exactly the same stance and position as the first frame.
+
+IMPORTANT: she attacks ON THE SPOT. No running, no dashing, no stepping, no jumping. The feet stay planted in the same place; only the knees, hips, torso and arms move. Clear, snappy key poses like a 1990s game sprite: hold each pose, move fast between poses.
+
+Rules: Exactly one staff, always one rigid straight pole; the three chimes stay inside the crook. The hood stays DOWN the whole time. No wind lines, no magic, no glow: the wind is added later in the game. Everything stays inside the frame. Same character, face, outfit, colours, proportions as the first frame. No garment gets longer and no new cloth appears. Every frame looks like a separate clean drawing: the same clean outlines and the same colours, always sharp and in focus. Never turn into a painting, 3D or realistic video. No texture appears.
+Background stays flat solid pure magenta #FF00FF for the whole clip. No slash trail, no motion blur, no smear, no ghosting, no sparks, no light effects, no shadow, no ground, no text, no sound.
 ```
 
 

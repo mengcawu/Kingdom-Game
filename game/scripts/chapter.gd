@@ -39,6 +39,11 @@ func hint(_u) -> String:
 	return ""
 
 
+## 每回合都顯示在上方的提醒（第三回合起；前兩回合顯示 hint）
+func notice() -> String:
+	return ""
+
+
 func on_turn(_n: int) -> void:
 	pass
 

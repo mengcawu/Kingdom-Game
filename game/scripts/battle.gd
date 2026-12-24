@@ -8,7 +8,7 @@ const ALLY_POS := Vector2(478, 345)
 const ENEMY_POS := Vector2(142, 292)
 
 const Vfx := preload("res://scripts/vfx.gd")
-const SPELL := {"mage": "flame", "friar": "holy", "serene": "lance"}  # 誰用哪一種攻擊法術
+const SPELL := {"mage": "flame", "friar": "holy", "serene": "lance", "fio": "wind"}  # 誰用哪一種攻擊法術
 
 static var info: Dictionary = {}
 
@@ -33,6 +33,15 @@ var _i := 0
 var _t := 0.0
 var _on := false
 signal done
+
+
+static func spell(u) -> String:
+	return SPELL.get(u.id, SPELL.get(u.art, "wind"))
+
+
+## 有沒有戰鬥圖；沒有的人改在地圖上演（mapfx.gd）
+func can(u) -> bool:
+	return info.has(u.art)
 
 
 func _ready() -> void:
@@ -263,11 +272,11 @@ func play_heal(u, t, v: int, bgname: String) -> void:
 
 
 func _load(k: int, u, at: Vector2) -> void:
-	var j: Dictionary = info[u.id]
+	var j: Dictionary = info[u.art]
 	var fr: Array = []
-	while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.id, fr.size()]):
-		fr.append(G.tex("battle/%s/%d" % [u.id, fr.size()]))
-	who[k] = {"id": u.id, "name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
+	while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.art, fr.size()]):
+		fr.append(G.tex("battle/%s/%d" % [u.art, fr.size()]))
+	who[k] = {"spell": spell(u), "name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
 
 
 func _run() -> void:
@@ -385,14 +394,18 @@ func _magic(b: Dictionary, j: Dictionary, a: int) -> void:
 		_shot({a: {"f": int(j.pre[i][0])}}, j.pre[i][1])
 	var t0 := _end()
 	_ev(t0, 200, func(c, _ms, n): Vfx.burst(c, p, 30, 1, n, col))
-	_ev(t0, 1150, func(c, ms, n): Vfx.circle(c, at, 96, ms, n, col, SPELL.values().find(SPELL[who[a].id])), true)
+	_ev(t0, 1150, func(c, ms, n): Vfx.circle(c, at, 96, ms, n, col, SPELL.values().find(who[a].spell) % 3), true)
 	_shot({a: {"f": j.hit}}, 280, {"snd": "magic"})
 	var t1 := _end()
-	match SPELL[who[a].id]:
+	match who[a].spell:
 		"flame":
 			_ev(t1, 720, func(c, ms, n): Vfx.flame(c, at, 78, ms, n, col, false), true)
 			_ev(t1, 720, func(c, ms, n): Vfx.flame(c, at, 78, ms, n, col, true))
 			_shot({a: {"f": j.hit}}, 150, {"snd": "fire"})
+		"wind":
+			_ev(t1, 860, func(c, ms, n): Vfx.wind(c, at, 74, ms, n, col, false), true)
+			_ev(t1, 860, func(c, ms, n): Vfx.wind(c, at, 74, ms, n, col, true))
+			_shot({a: {"f": j.hit}}, 340, {"snd": "wind"})
 		"holy":
 			for i in 3:  # 三道細光先落，再收成一道
 				var q := at + Vector2([-62, 58, 0][i], [6, -6, 4][i])

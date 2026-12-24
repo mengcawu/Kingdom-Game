@@ -35,6 +35,7 @@ def ramp(name, v, dither=0.35):
 
 
 class Baker:
+    lean = 0.0
     def __init__(self, layout, seed=3):
         self.g = layout
         self.H, self.W = len(layout), len(layout[0])
@@ -229,7 +230,7 @@ class Baker:
                 self.put(xx, yy, RAMP["wood"][int(np.clip(4 - (xx - cx + 3) * .6, 0, 5))])
         hh, half = 46 * s, 17.5 * s * wide
         u = (self.y - (by - 4 * s - hh)) / hh
-        dx = self.x - cx
+        dx = self.x - cx - self.lean * np.maximum(by - 8 * s - self.y, 0)  # lean：被風吹斜的樹
         prof = np.zeros_like(u)
         for a0, a1, w0, w1 in ((0, .42, .06, .62), (.24, .72, .30, .84), (.50, 1.0, .52, 1.0)):
             k = (u - a0) / (a1 - a0)

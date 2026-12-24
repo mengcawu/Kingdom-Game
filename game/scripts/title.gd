@@ -32,11 +32,11 @@ func _process(d: float) -> void:
 
 
 func _rect(k: int) -> Rect2:
-	return Rect2(48, 146 + k * 38, 150, 32) if not sub else Rect2(48, 132 + k * 32, 168, 28)
+	return Rect2(48, 146 + k * 38, 150, 32) if not sub else Rect2(48, 131 + k * 27, 168, 25)
 
 
 func _labels() -> Array:
-	return ["第一章　山道", "第二章　慶典之夜", "第三章　騎士與遺物", "第四章　灰鷹的誓言"] if sub else ["從頭開始", "繼續遊戲", "選擇章節"]
+	return ["第一章　山道", "第二章　慶典之夜", "第三章　騎士與遺物", "第四章　灰鷹的誓言", "第五章　呼嘯高原"] if sub else ["從頭開始", "繼續遊戲", "選擇章節"]
 
 
 ## 回傳章節 id；空字串＝繼續遊戲
@@ -88,7 +88,7 @@ func _paint() -> void:
 	c.draw_rect(Rect2(0, 0, 512, 16), Color8(8, 7, 10))
 	c.draw_rect(Rect2(0, 270, 512, 18), Color8(8, 7, 10))
 	c.draw_texture(G.tex("ui/logo"), Vector2(20, 36))
-	G.text(c, Vector2(28, 112), "第一～四章試玩版", 16, G.DIM)
+	G.text(c, Vector2(28, 112), "第一～五章試玩版", 16, G.DIM)
 	for k in _labels().size():
 		var r := _rect(k)
 		var on: bool = sub or k != 1 or has

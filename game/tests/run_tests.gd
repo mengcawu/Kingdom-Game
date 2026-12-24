@@ -88,6 +88,7 @@ func _run() -> void:
 	await _ch2(DBS)
 	await _ch3(DBS)
 	await _ch4(DBS)
+	await _ch5(DBS)
 
 	var used: Rect2i = load("res://assets/units/lorn/lorn_walk_front_1.png").get_image().get_used_rect()
 	var foot: float = (used.end.y - 9) / 40.0
@@ -322,4 +323,69 @@ func _ch4(DBS) -> void:
 	check(not ch.flees(luc), "葛雷擊敗盧西安：滅口")
 	await ch.on_down(luc, st.find("gray"))
 	check(st.result == "win" and st.story.lucian_dead, "擊敗盧西安就過關，並記住是誰下的手")
+	st.queue_free()
+
+
+func _ch5(DBS) -> void:
+	var st = load("res://scripts/stage.gd").new()
+	root.add_child(st)
+	var ch = load("res://scripts/ch5.gd").new()
+	ch.st = st
+	st.chapter = ch
+	# 第四章的舊存檔：奇普還沒有兵器欄位
+	ch.setup({"chip": {"id": "chip", "side": 0, "x": 0, "y": 0, "hp": 70, "hp_max": 70, "ap": 50, "dp": 24, "dx": 30, "lv": 10, "xp": 0, "items": [], "awake": true, "hold": false, "wid": ""}})
+	var lorn = st.find("lorn")
+	var fio = st.find("fio")
+	var chip = st.find("chip")
+	var dusk = st.find("dusk")
+	var hunter = st.find("hunter")
+	check(st.side(0).size() == 8 and chip.wid == "dagger0" and chip.lv == 10, "第五章：八人在場，舊存檔接得上")
+	var cells := {}
+	for u in st.units:
+		cells[u.cell] = true
+	check(cells.size() == st.units.size() and st.units.all(func(u): return st.terrain(u.cell)[1] > 0), "第五章：站位合法、沒有重疊")
+	var f: Dictionary = st.flow(lorn.cell, false)
+	check(st.units.all(func(u): return f.has(u.cell)) and st.chests.all(func(c): return f.has(c.cell)), "所有人與寶箱都走得到")
+	check(ch.WAVES.values().all(func(w): return w.all(func(e): return f.has(e[1]))), "援兵進場的格子都走得到")
+	check(fio.art == "monk" and not st.battle.can(fio) and st.battle.can(hunter) and st.battle.can(dusk), "還沒有戰鬥圖的人改在地圖上演")
+	check(st.battle.SPELL.values().all(func(k): return k in ["flame", "holy", "lance", "wind"]), "每種法術都有對應的演出")
+	# 強風
+	ch._wind(2)
+	check(hunter.rng == [2, 3] and fio.rng == [1, 2], "平時：弓箭 3 格，菲歐 2 格")
+	ch._wind(3)
+	check(hunter.rng == [2, 2] and st.find("nicole").rng == [2, 2] and fio.rng == [1, 3] and st.find("serene").rng == [1, 2], "強風：弓箭 2 格，菲歐 3 格，其他法術不變")
+	ch._wind(4)
+	check(hunter.rng == [2, 3] and DBS.CHAR.fio.rng == [1, 2], "風停後恢復")
+	check("下回合起風" in ch.banner(2) and "強風" in ch.banner(3) and ch.windy(6), "強風提前一回合預告")
+	# 立石
+	st.find("gray").place_at(Vector2i(7, 5))
+	await ch.on_act(st.find("gray"))
+	check(st.story.get("scrape", false), "葛雷先到立石旁，會把刻痕抹掉")
+	st.find("gray").place_at(Vector2i(4, 15))
+	lorn.place_at(Vector2i(7, 5))
+	var ap0: int = chip.ap
+	await ch.on_act(lorn)
+	await ch.on_act(lorn)
+	check(st.story.get("carve", false) and chip.wpn == "巴洛的獵刀" and chip.ap == ap0 + 8 and chip.items.count("dagger0") == 1, "洛恩找到刻痕，奇普換上獵刀，只發生一次")
+	# 存檔、離隊的人
+	var s2 = load("res://scripts/stage.gd").new()
+	root.add_child(s2)
+	var c2 = load("res://scripts/ch5.gd").new()
+	s2.chapter = c2
+	c2.st = s2
+	s2.load_map("ch5")
+	c2.dress()
+	s2.restore(JSON.parse_string(JSON.stringify(st.snapshot())))
+	check(s2.find("chip").wpn == "巴洛的獵刀" and s2.find("fio").art == "monk" and s2.units.filter(func(u): return u.way == "gate").size() == 4, "讀檔後兵器、借用的圖、敵人路線都還在")
+	s2.queue_free()
+	var p: Dictionary = st.party()
+	check(p.has("fio") and not p.has("warden") and p.size() == 7, "過關後菲歐入隊，守風人留下")
+	# 勝敗
+	await ch.on_down(st.find("warden"), dusk)
+	check(st.result == "", "守風人倒下還能繼續")
+	await ch.on_down(fio, dusk)
+	check(st.result == "lose", "菲歐倒下就失敗")
+	st.result = ""
+	await ch.on_down(dusk, lorn)
+	check(st.result == "win", "擊敗祭司就過關")
 	st.queue_free()

@@ -1,4 +1,4 @@
-"""產生第 1～4 章全角色的戰鬥站姿／攻擊影片提示詞、雜兵參考圖與複製用網頁。用法：python3 tools/battle_prompts.py"""
+"""產生第 1～5 章全角色的戰鬥站姿／攻擊影片提示詞、雜兵參考圖與複製用網頁。用法：python3 tools/battle_prompts.py"""
 import base64, html, io, os
 from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -111,10 +111,15 @@ C = [
  "brown hair in a messy round bun on top of the head with loose strands at the neck, a small wooden pencil behind her LEFT ear. A dark-red checked neckerchief lying as a triangle on the upper back. A cream-white blouse with sleeves rolled up to the elbows, a brown bodice laced up the back, a white apron tied at the back of the waist in a big bow with two hanging ends, a wide brick-red skirt to the calves, brown laced ankle boots.",
  "Frightened but standing her ground: body turned to the left like in the FIRST image, left foot half a step forward toward the LEFT edge, shoulders raised. She holds a round wooden serving tray with both hands in front of her chest like a small shield; from behind only its edge is visible at the LEFT side of the body. No beer mugs, no weapon.",
  None,""),
+("fio","菲歐",55,"back","magenta","sheet","she","the young elf wind mage",
+ "chin-length jade-green hair with ragged, wind-blown ends, one long thin lock on her LEFT side wrapped in white cord with a tiny bronze bell at the end, long pointed elf ears sticking out through the hair. A white hooded cloak with the hood DOWN, lying on her upper back; the cloak ends at mid-thigh, split in the middle, with a teal border and one single-line teal spiral embroidered in the centre of the back. Below it a short grey-green tunic skirt, dark-brown leggings and soft tan knee boots.",
+ "Calm and light on her feet: body turned to the left like in the FIRST image, back straight, knees almost straight. Her left foot is one small step forward toward the LEFT edge, her right foot behind it toward the right. A long pale ash-wood staff in her RIGHT hand (RIGHT side of the image), held upright; its top is bent into an open crook, and three small bronze chimes hang inside the crook. Her left arm is bent forward toward the LEFT edge of the image at waist height, the open hand visible in front of her body. The cloak hangs down quietly.",
+ ("lifts the staff straight up with her RIGHT hand only, on the RIGHT side of the image, until the crook is higher than her head; the left hand draws back to her chest","sweeps her open LEFT hand forward toward the LEFT edge of the image in one sudden gesture, palm up, leaning slightly forward; the staff stays raised and upright on the right side","holds the gesture: left arm stretched forward with open palm, staff raised on the right; the hem of the cloak lifts only a little","lowers the staff straight down and bends the left arm back to the ready stance"),
+ "Exactly one staff, always one rigid straight pole; the three chimes stay inside the crook. The hood stays DOWN the whole time. No wind lines, no magic, no glow: the wind is added later in the game."),
 ]
 BG = {"green": ("pure green", "#00FF00"), "magenta": ("pure magenta", "#FF00FF")}
 PR = {"he": ("he","his","him","He","His"), "she": ("she","her","her","She","Her")}
-DONE = {c[0] for c in C} - {"duke", "ted"}  # 使用者已定案的站姿
+DONE = {c[0] for c in C} - {"duke", "ted", "fio"}  # 使用者已定案的站姿
 
 # 全部用「編輯底圖」，不從零生成：底圖已有正確比例與畫風。規則見 docs/handoff/BATTLE_ART_RULES.md
 def still(c):
@@ -157,7 +162,7 @@ Exactly one dagger. Delete the old right arm and the old dagger near the hip com
 OLD = {"back":"the brown hair, the navy vest, the bright-blue half cape, the single shoulder plate, his old chest straps, his old sword and his old scabbard", "front":"the red headband, the mask, the brown vest, the shirt, the belts and pouches, the wrist wraps and the axe"}
 
 T = {"heavy": ((0.4,1.7,2.0,2.6,3.4)), "bow": ((0.4,1.6,1.8,2.4,3.4)), "cast": ((0.4,1.5,1.8,2.7,3.4)), "knife": ((0.4,1.0,1.3,2.0,3.2)), "norm": ((0.4,1.1,1.4,2.0,3.2))}
-KIND = {"chip":"knife","gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","mage":"cast"}
+KIND = {"chip":"knife","gray":"heavy","brugg":"heavy","heavy":"heavy","archer":"bow","nicole":"bow","friar":"cast","serene":"cast","fio":"cast","mage":"cast"}
 # 段落和一般攻擊不同的角色：自己的時間表與移動規則。公爵只做手勢，紫色閃電由遊戲畫
 TIMELINE = {"duke": ("""0.0-0.4s HOLD: exactly the stance of the first frame, still.
 0.4-1.0s RAISE: his RIGHT hand leaves the cane and rises on the LEFT side of the image, until the open hand is above his right shoulder, a little higher than the top of his head and well away from it, with only empty background around the hand. Elbow bent, palm facing up, fingers spread and slightly curled, as if holding an invisible ball. The LEFT hand stays on the cane.
@@ -192,14 +197,14 @@ Background stays flat solid {bn} {hx} for the whole clip. No slash trail, no mot
 """
 
 def thumb(i, v):
-    i = i.replace("_back",""); s = Image.open(f"{U}{i}/{i}_walk_{v}_1.png").convert("RGBA").resize((80,80),0)
+    i = i.replace("_back","").replace("fio","monk"); s = Image.open(f"{U}{i}/{i}_walk_{v}_1.png").convert("RGBA").resize((80,80),0)
     b = io.BytesIO(); s.save(b,"PNG"); return base64.b64encode(b.getvalue()).decode()
 
 def main():
     os.makedirs(O+"ref", exist_ok=True)
-    md = ["# 第 1～4 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）\n"]; cards = []
-    for ch in (1,2,3,4,17,5):
-        T1 = f"第 {ch} 章" if ch<5 else "第 17 章頭目（試玩版用不到，不急）" if ch==17 else "只會被攻擊的角色（只要站姿，不做影片）"; cards.append(f"<h2>{T1}</h2>")
+    md = ["# 第 1～5 章戰鬥圖提示詞（由 tools/battle_prompts.py 產生，請改腳本不要改這份）\n"]; cards = []
+    for ch in (1,2,3,4,55,17,5):
+        T1 = "第 5 章" if ch==55 else f"第 {ch} 章" if ch<5 else "第 17 章頭目（試玩版用不到，不急）" if ch==17 else "只會被攻擊的角色（只要站姿，不做影片）"; cards.append(f"<h2>{T1}</h2>")
         for c in [c for c in C if c[2]==ch]:
             r1 = "base_back.png" if c[3]=="back" else "bandit_still.png"
             r2t = f"　② {c[1].split('（')[0]}的一般比例三視圖（你雲端那張）" if c[5]=="sheet" else "（只放這一張）"
@@ -212,13 +217,13 @@ def main():
             def box(t, txt): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=7>{html.escape(txt)}</textarea></div>"
             cards.append(f"<section><header><img alt='' src='data:image/png;base64,{thumb(c[0],c[3])}'><div><h3>{c[1]}</h3><p>{face}　背景{'綠' if c[4]=='green' else '洋紅'}</p>{"" if done else f"<p>參考圖：① {r1}{r2t}</p>"}<p>存檔名：{c[0]}_still.png{f'、{c[0]}_atk.mp4' if v else ''}</p></div></header>{"<p>站姿已完成（你的 FLOW 圖）："+c[0]+"_still.png，直接做影片。</p>" if done else box('1. 站姿（FLOW 編輯圖片，16:9）',s)}{box('2. 攻擊影片（MUSE，第一格放站姿圖）',v) if v else ''}</section>")
     open(O+"PROMPTS.md","w").write("\n".join(md))
-    page = """<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰鬥圖提示詞 第1-4章</title><style>
+    page = """<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戰鬥圖提示詞 第1-5章</title><style>
 :root{color-scheme:light dark}body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:auto;padding:16px;background:light-dark(#f6f3ec,#1b1917);color:light-dark(#26211b,#ece6da)}
 h1{font-size:24px}h2{margin:36px 0 8px;font-size:20px}h3{margin:0;font-size:18px}section{background:light-dark(#fff,#26231f);border:1px solid light-dark(#d9d2c3,#403a32);border-radius:8px;padding:14px;margin:14px 0}
 header{display:flex;gap:14px;align-items:center}header p{margin:0;font-size:14px;overflow-wrap:anywhere}img{image-rendering:pixelated;width:80px;height:80px;background:#64822a;border-radius:6px;flex:none}
 .p{margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}button{font:inherit;padding:8px 18px;min-height:44px;border:0;border-radius:6px;background:#8a4b1f;color:#fff;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;border:1px solid light-dark(#d9d2c3,#403a32);border-radius:6px;padding:8px;background:light-dark(#fbf9f4,#1f1c19);color:inherit}</style>
-<h1>戰鬥圖提示詞：第 1～4 章</h1><p>每個角色兩步：先在 FLOW 用「編輯圖片」換角色，再把結果當第一格放進 MUSE。第一張參考圖是<b>底圖</b>，順序不能對調。正面角色底圖是 bandit_still.png，背面角色底圖是 base_back.png。山賊站姿已完成，直接做影片；洛恩全部完成，不在清單內。</p>"""+"".join(cards)+"""
+<h1>戰鬥圖提示詞：第 1～5 章</h1><p>每個角色兩步：先在 FLOW 用「編輯圖片」換角色，再把結果當第一格放進 MUSE。第一張參考圖是<b>底圖</b>，順序不能對調。正面角色底圖是 bandit_still.png，背面角色底圖是 base_back.png。山賊站姿已完成，直接做影片；洛恩全部完成，不在清單內。</p>"""+"".join(cards)+"""
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>"""
     open(O+"prompts.html","w").write(page)
     print(len(C),"組；最長站姿",max(len(still(c)) for c in C),"字元；最長影片",max(len(video(c)) for c in C if c[10]))

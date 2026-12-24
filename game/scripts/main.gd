@@ -2,7 +2,7 @@ extends Node
 ## 標題與章節流程
 
 const Stage := preload("res://scripts/stage.gd")
-const CH := {"ch1": preload("res://scripts/ch1.gd"), "ch2": preload("res://scripts/ch2.gd"), "ch3": preload("res://scripts/ch3.gd"), "ch4": preload("res://scripts/ch4.gd")}
+const CH := {"ch1": preload("res://scripts/ch1.gd"), "ch2": preload("res://scripts/ch2.gd"), "ch3": preload("res://scripts/ch3.gd"), "ch4": preload("res://scripts/ch4.gd"), "ch5": preload("res://scripts/ch5.gd")}
 const Title := preload("res://scripts/title.gd")
 
 var stage

@@ -218,6 +218,28 @@ static func flame(c: CanvasItem, at: Vector2, w: float, ms: float, u: float, col
 	img(c, "circle_05", at, Vector2.ONE * w * 3.4, 0, a(col[1], 0.8 * k), GROUND)
 
 
+## 旋風：往上張開的渦流，幾條光帶繞著目標盤旋。front＝人物前面那半圈
+static func wind(c: CanvasItem, at: Vector2, w: float, ms: float, u: float, col: Array, front: bool) -> void:
+	var k := env(u, 0.14, 0.35)
+	var h := 250.0 * ease(minf(1, u / 0.3), 0.4)
+	if not front:
+		for i in 7:
+			var ph := fposmod(ms / 620 + i / 7.0, 1.0)
+			img(c, "twirl_02" if i % 2 else "twirl_03", at + Vector2(sin(ms * 0.006 + i) * 5, -ph * h), Vector2.ONE * w * (1.3 + ph * 1.9), ms * 0.013 + i, a(col[1], 0.75 * k * sin(ph * PI)), 0.30)
+		img(c, "circle_05", at, Vector2.ONE * w * 3.2, 0, a(col[2], 0.8 * k), GROUND)
+	for i in 6:  # 螺旋光帶
+		var ph := fposmod(ms / 700 + i / 6.0, 1.0)
+		var an := ms * 0.011 + i * TAU / 6
+		if (sin(an + 0.7) > 0) != front:
+			continue
+		var pts := PackedVector2Array()
+		for q in 10:
+			var v := q / 9.0
+			var r := w * (0.45 + 0.85 * ph) * (1 + v * 0.12)
+			pts.append(at + Vector2(cos(an + v * 1.7) * r, sin(an + v * 1.7) * r * 0.30 - ph * h - v * 16))
+		arc(c, pts, 5.0 * (1 - ph * 0.5), k * sin(ph * PI), col, true)
+
+
 ## 光槍：從天上斜射下來釘在地上
 static func lance(c: CanvasItem, at: Vector2, u: float, col: Array) -> void:
 	var fall := minf(1, u / 0.28)
