@@ -66,23 +66,21 @@ MUS_LY_B = """[Instrumental]
 [Ending: one huge final chord, long ring in the hall, solo flute repeats the first notes of the melody]
 
 [End]"""
-LOGO = """Create ONE finished GAME TITLE LOGO, letters and emblem together in one picture.
+LOGO = """Create ONE finished, WIDE HORIZONTAL GAME TITLE LOGO, letters and emblem together in one picture.
 
 FIRST IMAGE = the layout sketch of this logo. Keep its composition, the size and place of every part and, above all, the exact shape of the Chinese letters. Redraw everything in finished, professional quality; the sketch itself is only rough.
 SECOND IMAGE = LORN, the hero of the game. Copy from it only the look of his sword (round steel pommel, brown leather grip, steel blade) and the spread-wing hawk emblem on his shoulder plate.
 
-THE TITLE, five Chinese characters in two lines:
-upper line, large: 灰鷹
-lower line: 騎士團
-Every character must be correct and easy to read, with exactly the strokes of the first image: no missing, extra, joined or invented strokes. No other text anywhere.
+THE TITLE: five Chinese characters in ONE single horizontal line, from left to right, all the same height: 灰 鷹 騎 士 團
+Never break the title into two lines. Every character must be correct and easy to read, with exactly the strokes of the first image: no missing, extra, joined or invented strokes. No other text anywhere.
 
 THE LETTERS: thick, heavy, carved-looking letters in warm ivory white, flat colour with a very light worn stone texture. The outer edges have small chips and sharp sword cuts, some stroke ends are cut to a point like a blade. One thin dark outline and a narrow dark shadow behind the letters, so they stand out from the emblem.
 
-THE SWORD IS PART OF THE TITLE: the character 士 in the middle of the lower line is formed by an upright sword, point down. The crossguard is its upper horizontal stroke, the blade is its vertical stroke, a short ivory bar across the blade is its lower horizontal stroke. The leather grip and the round pommel rise between 灰 and 鷹. It must still read clearly as 士.
+THE SWORD IS PART OF THE TITLE: the fourth character 士 is formed by an upright sword, point down. The crossguard is its upper horizontal stroke, the blade is its vertical stroke, a short ivory bar across the blade is its lower horizontal stroke. The leather grip and the round pommel rise high above the line of letters, the point comes out below it. It must still read clearly as 士.
 
 THE EMBLEM BEHIND THE LETTERS, darker and simpler than the letters, drawn like an old woodcut or engraved crest in only a few flat colours:
-- a proud ash-grey HAWK, seen from the front, its head above the letters turned to the left, sharp hooked beak, one amber eye, both wings spread wide and high behind 灰 and 鷹; long blade-like feathers with fine engraved lines, worn and broken a little at the edges
-- behind it one tall midnight-blue KITE SHIELD with a worn dark-iron rim, its pointed bottom below the lower line
+- a proud ash-grey HAWK, seen from the front, its head and breast above the middle of the title, turned to the left, sharp hooked beak, one amber eye, both wings stretched far out to the left and right above the letters, as wide as the whole title; long blade-like feathers with fine engraved lines, worn and broken a little at the edges
+- behind it one midnight-blue KITE SHIELD with a worn dark-iron rim, centred behind the third character, only its pointed bottom showing below the letters
 - small touches of old gold on the beak, the rim and a few feather edges
 
 STYLE: high-end logo of a big fantasy adventure game: bold, clean shapes, strong silhouette, strong contrast between ivory letters and dark emblem, readable even when small. Flat graphic crest, not a 3D render, not a photo, not a cartoon mascot, no plastic shine, no glow, no lens flare.
