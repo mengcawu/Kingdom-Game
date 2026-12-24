@@ -1,12 +1,12 @@
-# 開場動畫（20 秒、12 鏡，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）
+# 開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）
 
 
-## 01｜五符紋石盤｜0–2.5 秒
+## 01｜五符紋石盤｜0–3.5 秒
 
 （已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）
 
 
-## 02｜洛恩｜2.5–4.5 秒
+## 02｜洛恩｜3.5–5.5 秒
 
 附圖：① 洛恩的三視圖　存檔名：intro_02.png、intro_02.mp4　已通過（2026-12-24），原圖在 art/intro_02.webp，後面每一張都附上它當畫風標準
 
@@ -41,7 +41,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 03｜尼奧｜4.5–6 秒
+## 03｜尼奧｜5.5–7 秒
 
 附圖：① 尼奧的三視圖、② 你做好的第 02 鏡　存檔名：intro_03.png　
 
@@ -67,7 +67,7 @@ FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a ca
 ```
 
 
-## 04｜妮可｜6–7.5 秒
+## 04｜妮可｜7–8.5 秒
 
 附圖：① 妮可的三視圖、② 你做好的第 02 鏡　存檔名：intro_04.png、intro_04.mp4　
 
@@ -103,7 +103,7 @@ Hand-drawn 2D cel anime, limited animation: the pose is held, only the named par
 ```
 
 
-## 05｜奇普｜7.5–9 秒
+## 05｜奇普｜8.5–10 秒
 
 附圖：① 奇普的三視圖、② 你做好的第 02 鏡　存檔名：intro_05.png　
 
@@ -129,7 +129,7 @@ FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a ca
 ```
 
 
-## 06｜瑟琳｜9–10.5 秒
+## 06｜瑟琳｜10–11.5 秒
 
 附圖：① 瑟琳的三視圖、② 你做好的第 02 鏡　存檔名：intro_06.png　
 
@@ -155,7 +155,7 @@ FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a ca
 ```
 
 
-## 07｜葛雷｜10.5–12 秒
+## 07｜葛雷｜11.5–13 秒
 
 附圖：① 葛雷的三視圖、② 你做好的第 02 鏡　存檔名：intro_07.png　臉藏一半，替後面的劇情埋伏筆
 
@@ -168,35 +168,6 @@ SECOND IMAGE = a finished frame of this same anime. Match its lines, its flat tw
 SHOT: heavy rain at dusk in an old hillside graveyard. GRAY kneels on one knee in front of a simple stone with an old sword stuck in the ground beside it, seen from the front and slightly from above, cropped from the waist up, in the CENTRE-LEFT of the frame. His head is bowed; the upper half of his face is hidden in shadow, only the mouth and the short wine-red beard are clear. Grey plate armour, brown padded collar. One steel gauntlet rests on the pommel of the old sword in the right foreground, large and out of focus.
 Rain falls in thin straight white lines, drops splash on his shoulder plates.
 LIGHT: weak grey-blue light from behind, almost no colour except the dark red of his beard.
-
-DRAWING STYLE: one still FRAME from the opening of an early-2000s Japanese TV fantasy anime, digital cel animation.
-- Thin, clean, even dark-brown outlines.
-- FLAT colours in only TWO tones: one base colour and one hard-edged shadow shape. One small hard highlight in the hair and in the eyes.
-- Smooth, simple skin and cloth. No texture, no brush strokes, no grain, no hatching, no scratches.
-- Slim, natural adult anime proportions and elegant faces.
-- Behind the character a soft, simple, painted anime background, a little out of focus.
-- One strong light source with a soft glow that bleeds over the edges. Clear, fresh colours.
-It must look like a paused TV anime, NOT like an illustration: not a poster, not key art, not a trading card, not a western comic, no thick black inking, no painterly rendering, no 3D, no photo, no chibi, no pixel art.
-FRAME: 16:9, one full-bleed film frame with the subject cropped close, like a camera shot. No panels, no border, no black bars, no text, no letters, no logo, no watermark.
-```
-
-
-## 08｜四國旗幟｜12–13 秒
-
-附圖：① 你做好的第 02 鏡　存檔名：intro_08.png　
-
-### 圖片（16:9）
-```
-FIRST IMAGE = a finished frame of this same anime. Match its lines, its flat two-tone shading and its colours exactly. Do not copy its person, pose or place.
-
-SHOT: four big war banners streaming in a strong wind, seen from below against a bright sky with racing clouds, cropped so close that only parts of the banners fill the frame and overlap each other diagonally. No people, no poles in the centre.
-THE FOUR BANNERS, from the left front to the right back, each ONE flat cloth colour with ONE simple flat emblem:
-1. royal blue with a gold diamond
-2. teal with three silver waves
-3. crimson with a black mountain and a gold flame
-4. ochre-yellow with a dark-brown square tower
-Big, simple folds in two tones. Original emblems, no real flag, no letters.
-LIGHT: the sun shines through the cloth from behind, so the colours glow.
 
 DRAWING STYLE: one still FRAME from the opening of an early-2000s Japanese TV fantasy anime, digital cel animation.
 - Thin, clean, even dark-brown outlines.

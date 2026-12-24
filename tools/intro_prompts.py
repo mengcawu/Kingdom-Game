@@ -1,4 +1,4 @@
-"""產生開場動畫（20 秒、12 鏡，賽璐璐動畫片頭）與選單畫面的提示詞、參考圖、複製用網頁。用法：python3 tools/intro_prompts.py"""
+"""產生開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面的提示詞、參考圖、複製用網頁。用法：python3 tools/intro_prompts.py"""
 import base64, html, io, os
 from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -23,9 +23,9 @@ VID = "Hand-drawn 2D cel anime, limited animation: the pose is held, only the na
 
 # 編號, 標題, 秒數, 附哪些人的三視圖, 畫面, 影片（沒有就由我在遊戲裡用運鏡和光影做動）, 給使用者看的說明
 S = [
-("01", "五符紋石盤", "0–2.5", None,
+("01", "五符紋石盤", "0–3.5", None,
 """（已完成，不用再產圖。成品 art/intro_01.webp：使用者的 FLOW 石盤圖，五個圓盤由 tools/intro_runes.py 改成無填色的古老刻紋，順時針為空、火、水、地、風。）""", None, "已完成"),
-("02", "洛恩", "2.5–4.5", ["lorn"],
+("02", "洛恩", "3.5–5.5", ["lorn"],
 """SHOT: early morning on the roof edge of an old stone watchtower. LORN sits on the edge, seen from the side and slightly from below, cropped from the waist up, placed in the RIGHT half of the frame. One knee is pulled up, his arm rests on it; his father's long steel sword in its brown scabbard leans against his shoulder. His head is lifted, he looks up into the sky toward the LEFT, calm and thoughtful, lips closed. Wind blows his short messy dark-brown hair and his bright-blue half cape toward the right.
 The LEFT half of the frame is open sky: pale gold near the horizon, light blue above, a few long clouds, one small hawk gliding far away.
 LIGHT: low morning sun from the left; a bright edge of light on his nose, cheek, hair and arm, the rest in soft cool shadow.""",
@@ -34,11 +34,11 @@ LIGHT: low morning sun from the left; a bright edge of light on his nose, cheek,
 2-3s: the soft shadow of the hawk passes once over his face; he blinks once.
 3-4s: his eyes follow the bird; a very small smile.
 Sound: wind, one distant hawk cry.""", "已通過（2026-12-24），原圖在 art/intro_02.webp，後面每一張都附上它當畫風標準"),
-("03", "尼奧", "4.5–6", ["neo"],
+("03", "尼奧", "5.5–7", ["neo"],
 """SHOT: inside a small wooden inn in the late afternoon. NEO sits sideways on a wooden bench beside a window, cropped from the chest up, large in the LEFT half of the frame, the camera slightly tilted. He holds the steel tip of his lance up close to his face and checks its edge with one eye half closed, with a confident half smile. His very short wine-red hair, the small silver earring, the tall stand-up collar of the deep-maroon coat.
 The bright steel tip in the foreground reflects the window light. Behind him, out of focus: wooden beams, a table with two cups.
 LIGHT: strong orange light from the window on the right, dust shining in the beam, deep brown shadow behind him.""", None, ""),
-("04", "妮可", "6–7.5", ["nicole"],
+("04", "妮可", "7–8.5", ["nicole"],
 """SHOT: a sunny flat roof above a medieval town. NICOLE ties up her hair, seen from the front and slightly from the side, cropped from the waist up, in the RIGHT half of the frame. Both arms are raised behind her head, gathering her honey-blonde hair into a high ponytail; she holds the end of the mustard-yellow ribbon lightly between her lips. Her bright eyes look past the camera to the left. Cream shirt with rolled-up sleeves, brown leather vest, mustard neck scarf, long leather guard on her left forearm. Her bow leans on the wall beside her.
 LEFT half, out of focus: red tiled roofs, white laundry on a line, a very bright blue summer sky with one big white cloud.
 LIGHT: strong noon sun from above left, a bright edge on her hair, soft blue shadow on her face.""",
@@ -47,27 +47,18 @@ LIGHT: strong noon sun from above left, a bright edge on her hair, soft blue sha
 2-3s: she pulls the ribbon tight with one quick movement, the ponytail springs up once.
 3-4s: she lowers her arms a little and looks straight at the camera with a bright, confident look.
 Sound: wind, distant town bells.""", ""),
-("05", "奇普", "7.5–9", ["chip"],
+("05", "奇普", "8.5–10", ["chip"],
 """SHOT: festival night in the capital. CHIP crouches on a roof ridge, seen from below at a tilted angle, cropped from the knees up, in the LEFT half of the frame. His olive-green hood is UP, messy black hair falls over his forehead, green eyes sparkle, a cheeky grin with closed teeth. He has just flicked a gold coin into the air with his thumb: the coin spins in front of his face, large and shining.
 RIGHT half, below him and out of focus: rows of warm orange paper lanterns over a crowded street, far away the dark castle towers, a deep-blue night sky.
 LIGHT: warm orange light from the lanterns below, cool blue moonlight on the edge of his hood.""", None, ""),
-("06", "瑟琳", "9–10.5", ["serene"],
+("06", "瑟琳", "10–11.5", ["serene"],
 """SHOT: inside a quiet white stone chapel. SERENE prays, seen in profile facing LEFT, cropped from the chest up, in the RIGHT half of the frame. Her head is slightly bowed, her eyes are closed, her hands are folded around her tall silver staff with a gold ring at the top. Very long straight silver-lavender hair falls over her white capelet, a thin braid with a small white ribbon.
 LEFT half, out of focus: a tall window of pale blue and violet stained glass; its coloured light falls through the air in clear diagonal beams. Two or three white petals float in the light.
 LIGHT: soft white-violet light from the window on the left, a glowing edge along her face and hair, pale lavender shadows.""", None, ""),
-("07", "葛雷", "10.5–12", ["gray"],
+("07", "葛雷", "11.5–13", ["gray"],
 """SHOT: heavy rain at dusk in an old hillside graveyard. GRAY kneels on one knee in front of a simple stone with an old sword stuck in the ground beside it, seen from the front and slightly from above, cropped from the waist up, in the CENTRE-LEFT of the frame. His head is bowed; the upper half of his face is hidden in shadow, only the mouth and the short wine-red beard are clear. Grey plate armour, brown padded collar. One steel gauntlet rests on the pommel of the old sword in the right foreground, large and out of focus.
 Rain falls in thin straight white lines, drops splash on his shoulder plates.
 LIGHT: weak grey-blue light from behind, almost no colour except the dark red of his beard.""", None, "臉藏一半，替後面的劇情埋伏筆"),
-("08", "四國旗幟", "12–13", None,
-"""SHOT: four big war banners streaming in a strong wind, seen from below against a bright sky with racing clouds, cropped so close that only parts of the banners fill the frame and overlap each other diagonally. No people, no poles in the centre.
-THE FOUR BANNERS, from the left front to the right back, each ONE flat cloth colour with ONE simple flat emblem:
-1. royal blue with a gold diamond
-2. teal with three silver waves
-3. crimson with a black mountain and a gold flame
-4. ochre-yellow with a dark-brown square tower
-Big, simple folds in two tones. Original emblems, no real flag, no letters.
-LIGHT: the sun shines through the cloth from behind, so the colours glow.""", None, ""),
 ("09", "公爵與黑衣人", "13–14.5", ["duke", "masked"],
 """SHOT: a dark study at night. THE DUKE sits in a high-backed black chair beside a small chess table, seen from the front and slightly from below, cropped from the waist up, in the RIGHT half of the frame. Silver-grey hair slicked back into a low ponytail, lean clean-shaven face, cold amber eyes, deep-purple coat with silver embroidery, big black fur collar, silver crescent clasp. His chin rests on one black-gloved hand; with one finger of the other hand he tips over the WHITE KING on the chess board in the left foreground, which is large and just starting to fall. He does not look at the piece, he looks straight at the camera without a smile.
 LEFT behind the chair, almost swallowed by the dark: a man in a black hood and black mask; only his pale eyes and a small silver crescent on the mask can be seen.
@@ -125,7 +116,7 @@ for im in bk:
     im = fit(im, im.width * k, im.height * k); o.paste(im, (x, 860 - im.height), im); x += im.width + round(20 * k)
 o.save(O + "ref_backs.png", optimize=True)
 
-md = ["# 開場動畫（20 秒、12 鏡，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）\n"]
+md = ["# 開場動畫（20 秒、11 鏡，編號跳過 08，賽璐璐動畫片頭）與選單畫面提示詞（由 tools/intro_prompts.py 產生，請改腳本不要改這份）\n"]
 cards = []
 def box(t, x): return f"<div class=p><div class=h><b>{t}</b><button>複製</button></div><textarea readonly rows=6>{html.escape(x)}</textarea></div>"
 def b64(n):
@@ -157,5 +148,5 @@ open(O + "PROMPTS.md", "w").write("\n".join(md))
 open(O + "prompts.html", "w").write("""<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>灰鷹傭兵團 開場動畫提示詞</title><meta name="claude:search" content="Copy-ready image and video prompts for a 20-second game opening animation in twelve anime-style shots plus a title menu picture. Each shot has a reference picture and copy buttons. Written in Chinese with English prompts.">
 <style>:root{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}}:root[data-theme=light]{--bg:#f4f1ea;--fg:#26221c;--mut:#6d6456;--card:#fffdf8;--line:#d9d0bf;--ac:#7a4a1c;color-scheme:light}:root[data-theme=dark]{--bg:#17151a;--fg:#ece6d8;--mut:#a79e8c;--card:#211e25;--line:#3a3540;--ac:#e0a857;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC",sans-serif}main{max-width:860px;margin:auto;padding:28px 16px 60px}h1{font-size:1.6rem;margin:0 0 8px;text-wrap:balance}h2{font-size:1.2rem;margin:0}ol{padding-left:1.3em}.s,figcaption{color:var(--mut);font-size:.88rem;margin:4px 0 12px}section.first{border:2px solid var(--ac)}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}figure{margin:0}img{width:100%;display:block;border-radius:4px}.p{margin-top:14px}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 16px;border-radius:6px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;flex:none}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical}</style>
-<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 08、10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>12 張圖裡只有 5 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
+<main><h1>開場動畫 20 秒，賽璐璐片頭</h1><ol><li>第 02 鏡的圖已通過，其他每一鏡都把它一起附上，當作畫風標準。</li><li>建議順序：03 到 07 五個人物，再做 09、11，最後 10、12。</li><li>三視圖請用一般頭身比例的那張，不要用 Q 版。附圖順序照編號放。</li><li>12 張圖裡只有 5 張要做影片，其餘由遊戲端做動。</li></ol>""" + "".join(c[1] for c in cards) + """</main>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.closest('.p').querySelector('textarea');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok){try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}}b.textContent=ok?'已複製':'已選取，請手動複製';setTimeout(()=>b.textContent='複製',1800)})</script></html>""")
