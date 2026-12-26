@@ -133,22 +133,23 @@ func windy(n: int) -> bool:
 	return n % 3 == 0
 
 
-## 起風的回合：弓箭只能射 2 格，菲歐的法術能到 3 格。讀檔、援兵進場後都要重算
+## 起風的回合：弓箭只能射 2 格，菲歐的攻擊力變成 1.5 倍。讀檔、援兵進場後都要重算
 func _wind(n: int) -> void:
 	for u in st.units:
 		var r: Array = DB.CHAR[u.id].rng.duplicate()
 		if windy(n):
-			if u.id == "fio":
-				r[1] = 3
-			elif r[0] > 1:
+			if r[0] > 1:
 				r[1] = 2
 		u.rng = r
+		u.boost = 1.5 if u.id == "fio" and windy(n) else 1.0
 
 
 func setup(team := {}) -> void:
 	st.load_map("ch5")
 	dress()
 	for a in [["lorn", 5, 15, 10], ["neo", 6, 14, 10], ["gray", 4, 15, 9], ["nicole", 3, 15, 9], ["chip", 4, 16, 9], ["serene", 3, 16, 9], ["fio", 17, 6, 9]]:
+		if st.absent(a[0], team):
+			continue
 		var u = st.add_ally(a[0], Vector2i(a[1], a[2]), team, a[3])
 		u.train(a[3])
 		if u.items.is_empty():
@@ -208,13 +209,13 @@ func banner(n: int) -> String:
 
 
 func notice() -> String:
-	return "強風：弓箭射程 2 格，菲歐射程 3 格" if windy(st.turn) else "風向變了，下一回合會起強風" if windy(st.turn + 1) else ""
+	return "強風：弓箭射程 2 格，菲歐攻擊力 1.5 倍" if windy(st.turn) else "風向變了，下一回合會起強風" if windy(st.turn + 1) else ""
 
 
 func hint(u) -> String:
 	if u == null:
 		return "崖上的弓手射程 3 格。先等等，第三回合起風時再衝過去" if st.turn == 1 else "下一回合起強風，弓箭只剩 2 格射程"
-	return {"fio": "菲歐怕近身。站在立石之間，讓守風人擋在前面", "warden": "守風人能治療兩格內的同伴", "chip": "奇普能打開東南邊上了鎖的寶箱", "neo": "尼奧跑得最快，可以先趕去石環",
+	return {"fio": "菲歐怕近身。站在立石之間，讓守風人擋在前面", "warden": "守風人能替三格內的同伴治療", "chip": "奇普能打開東南邊上了鎖的寶箱", "neo": "尼奧跑得最快，可以先趕去石環",
 		"lorn": "西側高地有塊孤單的立石，像是有人刻過字", "serene": "瑟琳的聖光不怕重甲", "gray": "葛雷走在最前面，替後面的人擋箭", "nicole": "崖下的窪地裡，有只寶箱"}.get(u.id, "")
 
 

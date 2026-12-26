@@ -84,6 +84,8 @@ func setup(team := {}) -> void:
 	st.load_map("ch3")
 	dress()
 	for a in [["lorn", 12, 9, 7], ["neo", 12, 10, 7], ["gray", 13, 9, 7], ["nicole", 10, 10, 5], ["chip", 11, 8, 5]]:
+		if st.absent(a[0], team):
+			continue
 		var u = st.add_ally(a[0], Vector2i(a[1], a[2]), team, a[3])
 		if u.items.is_empty():
 			u.items = ["potion"]

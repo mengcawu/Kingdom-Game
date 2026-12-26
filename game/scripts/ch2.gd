@@ -142,10 +142,12 @@ func setup(team := {}) -> void:
 	st.load_map("ch2")
 	dress()
 	st.add_ally("lorn", Vector2i(24, 10), team, 4)
-	st.add_ally("neo", Vector2i(23, 10), team, 4)
+	if not st.absent("neo", team):
+		st.add_ally("neo", Vector2i(23, 10), team, 4)
 	var n = st.add_ally("nicole", Vector2i(24, 9), team, 3)
 	n.items = ["potion", "potion"]
-	st.reserve["gray"] = team.get("gray", {})
+	if not st.absent("gray", team):
+		st.reserve["gray"] = team.get("gray", {})
 	for e in [["guard", 17, 10, []], ["guard", 18, 12, ["potion"]], ["bowman", 14, 10, []], ["guard", 14, 4, []], ["guard", 14, 16, ["potion"]], ["bowman", 9, 9, []], ["guard", 9, 11, []]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.items = e[3]
@@ -226,6 +228,8 @@ func on_turn(n: int) -> void:
 
 ## 第三回合：葛雷從南街趕來
 func _gray_joins() -> void:
+	if st.fallen.has("gray"):
+		return
 	st.scene_begin()
 	var g = await _enter("gray", Vector2i(16, 18), Vector2i(0, 1), 0)
 	st.reserve.erase("gray")

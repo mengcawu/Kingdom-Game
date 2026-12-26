@@ -31,7 +31,12 @@ var cursor := Vector2i.ZERO
 var show_cursor := false
 var free_cam := false  # 玩家操作中：可拖曳、可貼邊捲動
 var mouse := Vector2(-1, -1)
-var range_cells: Dictionary = {}
+var range_cells: Dictionary = {}: set = _set_range
+var range_from := Vector2i.ZERO  # 範圍從誰身上攤開
+var range_t := 0.0
+var pick_white := false  # 正在選目標：攻擊範圍也用白底
+var aim := Vector2i(-1, -1)  # 敵人出手前，先框住要打的那一格
+var gold := 0
 var hit_cells: Dictionary = {}
 var chapter
 var turn := 1
@@ -197,7 +202,13 @@ func cell_at(p: Vector2) -> Vector2i:
 	return Vector2i(((p + cam.round()) / T).floor())
 
 
+func _set_range(v: Dictionary) -> void:
+	range_cells = v
+	range_t = 0.0
+
+
 func _process(delta: float) -> void:
+	range_t += delta
 	if follow:
 		var p := follow.position + Vector2(20, 20)
 		var to := _clamp(Vector2(clampf(cam.x, p.x - 352, p.x - 160), clampf(cam.y, p.y - 184, p.y - 104)))
@@ -221,12 +232,16 @@ func _hover(p: Vector2) -> void:
 
 func _draw_marks() -> void:
 	var a := 0.30 + 0.12 * sin(Time.get_ticks_msec() / 1000.0 * 4.5)
+	var gc: Color = chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20)
 	for c in goal_cells:
-		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20), a + 0.06))
+		marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(gc, a + 0.06))
 	for c in goal_cells:
-		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color((chapter.GOAL_COL if chapter else Color(1.0, 0.76, 0.20)).lightened(0.25), 0.5 + a), false, 2.0)
-	_zone(range_cells, Color(1.0, 0.96, 0.78), a)
-	_zone(hit_cells, Color(0.95, 0.20, 0.12), a + 0.08)
+		marks.draw_rect(Rect2(c.x * T + 1, c.y * T + 1, T - 2, T - 2), Color(gc.lightened(0.25), 0.5 + a), false, 2.0)
+	_zone(range_cells, Color(0.96, 0.95, 0.90))
+	_zone(hit_cells, Color(0.96, 0.95, 0.90) if pick_white else Color(1.0, 0.26, 0.16), 1.0 if pick_white else 1.15)
+	if aim.x >= 0:
+		for e in [[-1.0, Color(0.06, 0.05, 0.08, 0.8), 3.0], [0.5, Color(0.93, 0.95, 1.0), 1.5]]:
+			marks.draw_rect(Rect2(Vector2(aim * T) + Vector2(1, 1) * e[0], Vector2(T, T) - Vector2(2, 2) * e[0]), e[1], false, e[2])
 	if show_cursor:  # 四角金扣，平滑地一張一縮
 		var g := 1.6 * (0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 5.6)) - 0.8
 		for q in 4:
@@ -236,16 +251,12 @@ func _draw_marks() -> void:
 		marks.draw_set_transform(Vector2.ZERO)
 
 
-## 範圍格：每格中間淡、邊上濃，整片外緣描一道亮邊
-func _zone(cells, col: Color, a: float) -> void:
+## 範圍格：整片均勻的半透明白，沒有格線也沒有外框。從人物身上一圈一圈往外攤開，之後慢慢一明一暗
+func _zone(cells, col: Color, k := 1.0) -> void:
+	var a := k * (0.30 - 0.15 * cos(minf(range_t, 0.6) / 0.6 * PI) * float(range_t < 0.6) + 0.15 * cos((range_t - 0.6) * 2.9) * float(range_t >= 0.6))
 	for c in cells:
-		var o := Vector2(c * T)
-		marks.draw_rect(Rect2(o, Vector2(T, T)), Color(col, a * 0.55))
-		for k in 3:
-			marks.draw_rect(Rect2(o + Vector2(k, k) + Vector2(0.5, 0.5), Vector2(T - k * 2 - 1, T - k * 2 - 1)), Color(col, a * (0.75 - k * 0.22)), false, 1.0)
-		for d in [[Vector2i.UP, Rect2(0, 0, T, 2)], [Vector2i.DOWN, Rect2(0, T - 2, T, 2)], [Vector2i.LEFT, Rect2(0, 0, 2, T)], [Vector2i.RIGHT, Rect2(T - 2, 0, 2, T)]]:
-			if not cells.has(c + d[0]):
-				marks.draw_rect(Rect2(o + d[1].position, d[1].size), Color(col.lightened(0.25), 0.45 + a))
+		if range_t > dist(c, range_from) * 0.022:
+			marks.draw_rect(Rect2(c.x * T, c.y * T, T, T), Color(col, a))
 
 
 func reach(u) -> Dictionary:
@@ -379,7 +390,7 @@ func run() -> String:
 
 
 func snapshot() -> Dictionary:
-	return {"chapter": chapter.ID, "turn": turn, "flags": flags, "stats": stats, "story": story, "fallen": fallen, "reserve": reserve, "units": units.map(func(u): return u.to_dict()),
+	return {"chapter": chapter.ID, "turn": turn, "flags": flags, "stats": stats, "story": story, "fallen": fallen, "reserve": reserve, "gold": gold, "units": units.map(func(u): return u.to_dict()),
 		"chests": chests.map(func(c): return {"x": c.cell.x, "y": c.cell.y, "items": c.items, "open": c.open, "lock": c.lock})}
 
 
@@ -390,6 +401,7 @@ func restore(d: Dictionary) -> void:
 	story = d.get("story", {})
 	fallen = d.get("fallen", {})
 	reserve = d.get("reserve", {})
+	gold = int(d.get("gold", 0))
 	for q in d.units:
 		add_unit(q.id, Vector2i(q.x, q.y), int(q.side)).from_dict(q)
 	for q in d.chests:
@@ -406,7 +418,7 @@ func _phase(s: int) -> void:
 		if result != "":
 			return
 	G.bgm(chapter.MUSIC[s])
-	await hud.banner(chapter.banner(turn) if s == 0 else "敵方行動", s)
+	await hud.phase(s, turn, chapter.banner(turn).get_slice("　", 1) if s == 0 else "")
 	for i in resume_acted.size():
 		units[i].acted = resume_acted[i]
 	resume_acted = []
@@ -491,10 +503,10 @@ func _nav(e: Dictionary) -> void:
 
 func _inspect(u) -> void:
 	range_cells = stops(u, reach(u)) if not u.hold else {u.cell: true}
+	range_from = u.cell
 	hit_cells = ring(range_cells, u.rng)
 	for c in range_cells:
 		hit_cells.erase(c)
-	range_cells.erase(u.cell)
 	while true:
 		var e: Dictionary = await G.inp
 		_nav(e)
@@ -513,8 +525,8 @@ func _command(u) -> void:
 		free_cam = true
 		var r := reach(u)
 		var st := stops(u, r)
+		range_from = u.cell
 		range_cells = st.duplicate()
-		range_cells.erase(u.cell)
 		hit_cells = {}
 		var threat := ring(st, u.rng)
 		for o in side(1):
@@ -587,7 +599,7 @@ func _action(u, strike = null) -> bool:
 		var foes := targets(u)
 		var thief: bool = DB.CHAR[u.id].has("thief")
 		var holy: bool = DB.CHAR[u.id].has("holy")
-		var hurt := units.filter(func(o): return holy and o.side == u.side and dist(o.cell, u.cell) <= 2 and o.hp < o.hp_max)
+		var hurt := units.filter(func(o): return holy and o.side == u.side and u.mp >= DB.HEAL_MP and dist(o.cell, u.cell) <= DB.HEAL_RNG and o.hp < o.hp_max)
 		var loot := units.filter(func(o): return o.side != u.side and dist(o.cell, u.cell) == 1 and not o.items.is_empty())
 		hud.hint = "選擇指令。按右鍵、Esc 或點選單外面可以取消移動" if turn <= 2 else ""
 		var m: int = await hud.cross(screen(u.cell), [
@@ -602,7 +614,7 @@ func _action(u, strike = null) -> bool:
 					await attack(u, t)
 					return true
 			1 when holy:
-				var t = await _pick(u, hurt, false, null, func(o): return "治療術　%s 恢復 %d" % [o.uname, mini(DB.heal_amt(u), o.hp_max - o.hp)], 2)
+				var t = await _pick(u, hurt, false, null, func(o): return "治療術 -MP %02d　%s 恢復 %d" % [DB.HEAL_MP, o.uname, mini(DB.heal_amt(u), o.hp_max - o.hp)], DB.HEAL_RNG)
 				if t:
 					await cast_heal(u, t)
 					return true
@@ -615,7 +627,7 @@ func _action(u, strike = null) -> bool:
 				await hud.status(u, [u])
 			2:
 				var k: int = await hud.choose(u.items)
-				if k >= 0 and DB.ITEM[u.items[k]].has("ap"):
+				if k >= 0 and DB.ITEM[u.items[k]].has("by"):
 					var by: Array = DB.ITEM[u.items[k]].by
 					var who := units.filter(func(o): return o.side == u.side and dist(o.cell, u.cell) <= 1 and o.id in by)
 					if who.is_empty():
@@ -625,9 +637,10 @@ func _action(u, strike = null) -> bool:
 					if who[0] != u:
 						return true
 				elif k >= 0:
-					var al := units.filter(func(o): return o.side == u.side and dist(o.cell, u.cell) <= 1 and o.hp < o.hp_max)
+					var mp: bool = DB.ITEM[u.items[k]].has("mp")
+					var al := units.filter(func(o): return o.side == u.side and dist(o.cell, u.cell) <= 1 and (o.mp < o.mp_max if mp else o.hp < o.hp_max))
 					if al.is_empty():
-						await hud.toast("大家都沒有受傷")
+						await hud.toast("沒有人需要恢復魔力" if mp else "大家都沒有受傷")
 						continue
 					var t = await _pick(u, al, false)
 					if t:
@@ -644,8 +657,9 @@ func _pick(u, list: Array, fight: bool, want = null, tip = null, rad := 1):
 	for k in list.size():
 		if want == null and fight and list[k].hp < list[i].hp:
 			i = k
-	hit_cells = {} if not fight else ring({u.cell: true}, u.rng)
-	range_cells = {} if fight else ring({u.cell: true}, [0, rad])
+	range_from = u.cell
+	pick_white = true
+	range_cells = ring({u.cell: true}, u.rng if fight else [0, rad])
 	hud.hint = ""
 	var got = null
 	while true:
@@ -685,6 +699,7 @@ func _pick(u, list: Array, fight: bool, want = null, tip = null, rad := 1):
 			break
 	hud.forecast = {}
 	hud.hint = ""
+	pick_white = false
 	hit_cells = {}
 	range_cells = {}
 	if got:
@@ -699,7 +714,7 @@ func _system() -> bool:
 			-1:
 				return false
 			0:
-				await hud.goal(chapter.GOAL)
+				await hud.goal(chapter.GOAL, true)
 				return false
 			1:
 				while true:
@@ -715,7 +730,9 @@ func _system() -> bool:
 				await hud.toast("已存檔")
 				return false
 			3:
-				return true
+				if await hud.ask("neo" if find("neo") else "lorn", "還有 %d 個人沒有行動。要結束這一回合嗎？" % ready_units().size()):
+					return true
+				return false
 	return false
 
 
@@ -755,8 +772,11 @@ func attack(a, t) -> void:
 		b.hp = hp.duplicate()
 		blows.append(b)
 	if G.anim and battle.can(ally) and battle.can(foe):
+		await _dim(1.0, 0.2)
 		hud.hide_all = true
 		await battle.play(ally, foe, blows, chapter.battle_bg(foe.cell), hp0)
+		hud.hide_all = false
+		await _dim(0.0, 0.2)
 	elif G.anim and not G.turbo:
 		show_cursor = false
 		await pan_to(t.cell)
@@ -794,7 +814,9 @@ func attack(a, t) -> void:
 			await hud.toast("%s 得到了%s" % [ally.uname, DB.ITEM[foe.items[0]].name])
 		var e := DB.exp_gain(ally, foe, mini(dealt, hp0[1]), dead == foe)
 		var up: Dictionary = ally.gain(e)
-		await hud.toast("%s　EX +%d" % [ally.uname, e])
+		var pay: int = DB.gold(foe) if dead == foe else 0
+		gold += pay
+		await hud.reward(ally, e, pay)
 		if not up.is_empty():
 			G.sfx("levelup")
 			await hud.levelup(ally, up)
@@ -803,15 +825,22 @@ func attack(a, t) -> void:
 		dead.queue_free()
 
 
+## 地圖變暗、變亮，分四階，像翻頁一樣俐落
+func _dim(to: float, sec: float) -> void:
+	if G.turbo:
+		return
+	var from := dlg.black
+	for i in 4:
+		dlg.black = lerpf(from, to, (i + 1) / 4.0)
+		await G.wait(sec / 4)
+
+
+## 治療一律演在地圖上：聖光從天上照到受傷的人身上，不進戰鬥畫面
 func cast_heal(u, t) -> void:
 	var v: int = mini(DB.heal_amt(u), t.hp_max - t.hp)
-	if G.anim and not G.turbo and not (battle.can(u) and battle.can(t)):
+	u.mp -= DB.HEAL_MP
+	if G.anim and not G.turbo:
 		await mapfx.heal(u, t, v)
-	elif u.side == 0 and G.anim:
-		hud.hide_all = true
-		await battle.play_heal(u, t, v, chapter.battle_bg(t.cell))
-		hud.hide_all = false
-		t.hp += v
 	else:
 		t.hp += v
 		G.sfx("heal")
@@ -821,7 +850,7 @@ func cast_heal(u, t) -> void:
 	if u.side == 0:
 		var e := clampi(int(60.0 * v / t.hp_max), 8, 30)
 		var up: Dictionary = u.gain(e)
-		await hud.toast("%s　EX +%d" % [u.uname, e])
+		await hud.reward(u, e, 0)
 		if not up.is_empty():
 			G.sfx("levelup")
 			await hud.levelup(u, up)
@@ -830,10 +859,13 @@ func cast_heal(u, t) -> void:
 func use_item(u, t, k: int) -> void:
 	var it: Dictionary = DB.ITEM[u.items[k]]
 	u.items.remove_at(k)
-	var v := mini(it.heal, t.hp_max - t.hp)
+	var v := mini(it.mp, t.mp_max - t.mp) if it.has("mp") else mini(it.heal, t.hp_max - t.hp)
 	G.sfx("heal")
-	t.hp += v
-	hud.pop(screen(t.cell), "+%d" % v, G.GREEN)
+	if it.has("mp"):
+		t.mp += v
+	else:
+		t.hp += v
+	hud.pop(screen(t.cell), "+%d" % v, Color8(120, 190, 250) if it.has("mp") else G.GREEN)
 	await t.flash(Color.WHITE, 0.5)
 	await G.wait(0.3)
 
@@ -845,7 +877,7 @@ func steal(u, t) -> void:
 		G.sfx("chest")
 		await hud.toast("得手！%s 偷到了%s" % [u.uname, DB.ITEM[it].name])
 		var up: Dictionary = u.gain(20)
-		await hud.toast("%s　EX +20" % u.uname)
+		await hud.reward(u, 20, 0)
 		if not up.is_empty():
 			G.sfx("levelup")
 			await hud.levelup(u, up)
@@ -858,10 +890,10 @@ func steal(u, t) -> void:
 func give_weapon(u, t, k: int) -> void:
 	var it: String = u.items[k]
 	u.items.remove_at(k)
-	var d: int = DB.ITEM[it].ap - t.wap
+	var d: int = t.gear_diff(it)
 	t.equip(it)
 	G.sfx("ok")
-	await hud.toast("%s 換上了%s　AP %+d" % [t.uname, DB.ITEM[it].name, d])
+	await hud.toast("%s 換上了%s　%s %+d" % [t.uname, DB.ITEM[it].name, DB.effect(DB.ITEM[it])[0], d])
 
 
 func _open_chest(u) -> void:
@@ -891,7 +923,7 @@ func _ai(u) -> void:
 		await use_item(u, u, pot)
 		u.acted = true
 		return
-	if DB.CHAR[u.id].has("holy") and await _ai_heal(u, r, st, foes):
+	if DB.CHAR[u.id].has("holy") and u.mp >= DB.HEAL_MP and await _ai_heal(u, r, st, foes):
 		return
 	var best := -999.0
 	var to: Vector2i = u.cell
@@ -954,9 +986,10 @@ func _ai(u) -> void:
 		follow = null
 	if tgt:
 		await pan_to(u.cell)
-		hit_cells = {tgt.cell: true}
-		await G.wait(0.35)
-		hit_cells = {}
+		aim = tgt.cell
+		G.sfx("cursor")
+		await G.wait(0.4)
+		aim = Vector2i(-1, -1)
 		await attack(u, tgt)
 	if is_instance_valid(u) and u.hp > 0:
 		u.acted = true
@@ -965,7 +998,7 @@ func _ai(u) -> void:
 			await chapter.on_act(u)
 
 
-## 僧侶：兩格內有人體力低於七成就先治療，沒有才照一般方式攻擊
+## 僧侶：施法距離內有人體力低於七成就先治療，沒有才照一般方式攻擊
 func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
 	var t = null
 	var to: Vector2i = u.cell
@@ -975,7 +1008,7 @@ func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
 			continue
 		for c in st:
 			var d := dist(c, o.cell) if o != u else 0
-			if d > 2:
+			if d > DB.HEAL_RNG:
 				continue
 			var v: float = (1.0 - float(o.hp) / o.hp_max) * 100 + minf(5, foes.map(func(f): return dist(f.cell, c)).min()) * 3
 			if v > best:
@@ -990,9 +1023,9 @@ func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
 		follow = u
 		await u.walk_path(path(r, to, u.cell))
 		follow = null
-	range_cells = {t.cell: true}
+	aim = t.cell
 	await G.wait(0.35)
-	range_cells = {}
+	aim = Vector2i(-1, -1)
 	await cast_heal(u, t)
 	u.acted = true
 	if u.side == 0:
@@ -1004,13 +1037,24 @@ func _ai_heal(u, r: Dictionary, st: Dictionary, foes: Array) -> bool:
 ## 下一章的隊伍：在場的、撤退的、還沒到場的，都補滿體力帶走
 func party() -> Dictionary:
 	var out := {}
+	for id in fallen:  # 倒下的人要到教堂復活，才能再上場
+		fallen[id]["down"] = true
 	out.merge(fallen)
 	out.merge(reserve)
 	for u in side(0):
 		u.hp = u.hp_max
+		u.mp = u.mp_max
 		if not DB.CHAR[u.id].has("guest"):  # 只幫一場的人不帶走
 			out[u.id] = u.to_dict()
 	return out
+
+
+## 倒下還沒復活的人：這一章不上場，名字繼續留在名單裡
+func absent(id: String, team: Dictionary) -> bool:
+	if team.get(id, {}).get("down", false):
+		fallen[id] = team[id]
+		return true
+	return false
 
 
 ## 把隊伍名單裡的人放上地圖；名單裡沒有就用新的

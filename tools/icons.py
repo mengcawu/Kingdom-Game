@@ -58,6 +58,9 @@ def armor(p):  # 胸甲＋肩甲
     p.line(12, 7.5, 12, 15, .8, 0); p.line(6.5, 16, 17.5, 16, .9, 0); p.line(12, 17.5, 12, 22, .8, 0)
 def potion(p):
     p.box(9.8, 2, 14.2, 4.6); p.box(10.4, 5.4, 13.6, 10); p.disc(12, 15.6, 6.4); p.disc(12, 15.6, 5, 0); p.poly((7.2, 15), (9.6, 14), (13, 15.6), (16.8, 14.6), (16.2, 18), (14, 20.3), (10, 20.3), (7.8, 18)); p.disc(9.6, 12.6, .9)
+def ether(p):  # 細頸瓶與水滴
+    p.box(10, 1.6, 14, 4); p.box(10.7, 4.6, 13.3, 9); p.poly((10.7, 8.4), (13.3, 8.4), (18.6, 19.6), (17, 22), (7, 22), (5.4, 19.6)); p.poly((12, 9.6), (16.6, 19.6), (15.8, 20.6), (8.2, 20.6), (7.4, 19.6), on=0)
+    p.poly((12, 11.4), (14.4, 16.4), (13.6, 18.8), (10.4, 18.8), (9.6, 16.4))
 def item(p):  # 束口袋
     p.disc(12, 15.8, 8.4, ry=6.2); p.poly((7.4, 11), (9.6, 8), (6.8, 3.4), (10.4, 4.6), (12.4, 2.6), (14, 4.6), (17.6, 3.8), (14.6, 8), (16.6, 11)); p.line(8, 8.7, 16, 8.7, 1, 0)
     p.line(14, 8.7, 18.6, 12, 1.2); p.line(8.2, 13, 7, 17.6, .8, 0); p.line(12, 12.4, 12, 16.4, .8, 0); p.line(15.8, 13, 17, 17, .8, 0)
@@ -142,6 +145,7 @@ if __name__ == "__main__":
     R = dict(sword=sword, greatsword=greatsword, lance=lance, axe=axe, bigaxe=bigaxe, bow=bow, armor=armor, dagger=dagger, magic=magic)
     for k, f in R.items(): badge(f, RED, 28, 24, 20).save(U + f"ic_{k}.png")
     badge(potion, BLUE, 28, 24, 20).save(U + "ic_potion.png")
+    badge(ether, BLUE, 28, 24, 20).save(U + "ic_ether.png")
     # 指令圖示：能用＝藍底，不能用＝紅底（檔名加 _x）
     for k, f in dict(atk=atk, magic=magic, steal=steal, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save).items():
         badge(f, BLUE, 44, 44, 34).save(U + f"m_{k}.png")

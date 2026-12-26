@@ -4,6 +4,8 @@ extends Node2D
 const OFF := [Vector2(0, -54), Vector2(-60, 0), Vector2(60, 0), Vector2(0, 54), Vector2(60, -54)]  # 上 左 右 下 右上
 const DIRI := {Vector2i.UP: 0, Vector2i.LEFT: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 3}
 
+const MOSAIC := "shader_type canvas_item; uniform float px = 1.0; uniform float k = 0.0;
+void fragment() { vec2 v = vec2(512.0, 288.0); vec2 uv = (floor((UV - 0.5) * v / px) + 0.5) * px / v + 0.5; vec3 c = texture(TEXTURE, clamp(uv, 0.001, 0.999)).rgb; c = mix(c, floor(c * 7.0 + 0.5) / 7.0 * vec3(0.60, 0.70, 0.92), k); COLOR = vec4(c, 1.0); }"
 var stage
 var hide_all := false
 var hint := ""
@@ -14,7 +16,11 @@ var menu_i := 0
 var list: Array = []
 var list_i := 0
 var msg := ""
-var ban := {}
+var ph := {}  # 回合字：side、t、turn、sub
+var qa := {}  # 詢問：who、s、i、t
+var rew := {}  # 得到經驗：u、e、gold、t
+var live := false  # 任務面板下方要不要列回合與人數
+var mosaic := TextureRect.new()  # 回合交替那一瞬間的畫面
 var goal_lines: Array = []
 var lv := {}
 var pops: Array = []
@@ -33,6 +39,19 @@ var _last := -1
 
 func _ready() -> void:
 	_hd = G.hd_layer(self, _paint_hd)
+	var ml := CanvasLayer.new()  # 回合交替時，把地圖打成馬賽克再收回來
+	ml.layer = 8
+	add_child(ml)
+	var code := Shader.new()  # 要先寫好內容再交給材質，反過來會不生效
+	code.code = MOSAIC
+	mosaic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mosaic.size = Vector2(512, 288)
+	mosaic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	mosaic.visible = false
+	mosaic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mosaic.material = ShaderMaterial.new()
+	mosaic.material.shader = code
+	ml.add_child(mosaic)
 	_top.draw.connect(_paint_top)
 	add_child(_top)
 	G.crisp(_ic)
@@ -43,6 +62,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	for p in pops:
 		p.t += delta
+	for q in [ph, qa, rew]:
+		if not q.is_empty():
+			q.t += delta
+	if not ph.is_empty():
+		var u := clampf((ph.t - PH_MOS) / (PH_BACK - PH_MOS), 0, 1)
+		var m := sin(u * PI)
+		mosaic.visible = u > 0 and u < 1 and mosaic.texture != null
+		mosaic.material.set_shader_parameter("px", maxf(1.0, roundf(26.0 * m * m)))
+		mosaic.material.set_shader_parameter("k", minf(1, m * 1.3))
 	pops = pops.filter(func(p): return p.t < 0.9)
 	menu_t = menu_t + delta if not menu.is_empty() else 0.0
 	list_t = list_t + delta if not list.is_empty() else 0.0
@@ -155,9 +183,10 @@ func levelup(u, d: Dictionary) -> void:
 	lv = {}
 
 
-func goal(lines: Array) -> void:
+func goal(lines: Array, now := false) -> void:
 	if G.turbo:
 		return
+	live = now
 	goal_lines = lines
 	await G.wait(0.2)
 	await _any()
@@ -172,16 +201,73 @@ func _any() -> void:
 			return
 
 
-func banner(s: String, side: int) -> void:
+## 回合交替：兩個字從左右滑進來會合 → 地圖打成越來越粗的馬賽克再還原 → 兩個字往左右分開。
+## 我方回合再翻出一塊 TURN 牌；sub 是這一章的倒數（再撐幾回合、風向）
+const PH_IN := 0.26
+const PH_MOS := 0.40
+const PH_BACK := 1.55
+const PH_OUT := 1.70
+const PH_END := 1.95
+const PL_END := 1.20
+
+
+func phase(side: int, turn: int, sub := "") -> void:
 	if G.turbo:
 		return
-	ban = {"s": s, "side": side, "v": 0.0}
-	var tw := create_tween()
-	tw.tween_method(func(v): ban.v = v, 0.0, 1.0, 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.tween_interval(0.75)
-	tw.tween_method(func(v): ban.v = v, 1.0, 2.0, 0.22).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
-	await tw.finished
-	ban = {}
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		mosaic.texture = ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	ph = {"side": side, "t": 0.0, "turn": turn, "sub": "" if sub == "我方行動" else sub, "snd": false}
+	G.sfx("swing")
+	while ph.t < PH_END + (PL_END if side == 0 else 0.0):
+		await get_tree().process_frame
+		if ph.t > PH_IN and not ph.snd:
+			ph.snd = true
+			G.sfx("hit")
+	ph = {}
+	mosaic.visible = false
+
+
+## 是／否。左邊是說話的人，文字一個一個打出來
+func ask(who: String, s: String) -> bool:
+	if G.turbo:
+		return true
+	qa = {"who": who, "s": s, "i": 0, "t": 0.0}
+	var got := false
+	while true:
+		var e: Dictionary = await G.inp
+		var hov := -1
+		if e.has("pos"):
+			for i in 2:
+				if _ask_rect(i).has_point(e.pos):
+					hov = i
+		if e.k == "hover" and hov >= 0 or e.k == "dir":
+			var k: int = hov if hov >= 0 else 1 - qa.i
+			if k != qa.i:
+				qa.i = k
+				G.sfx("cursor")
+		elif e.k == "back" or e.k == "ok" and e.mouse and hov < 0:
+			G.sfx("cancel")
+			break
+		elif e.k == "ok":
+			got = (hov if e.mouse else qa.i) == 0
+			G.sfx("ok" if got else "cancel")
+			break
+	qa = {}
+	return got
+
+
+func _ask_rect(i: int) -> Rect2:
+	return Rect2(368 + i * 62, 250, 54, 24)
+
+
+## 得到經驗與賞錢：頭像加一行字
+func reward(u, e: int, pay: int) -> void:
+	if G.turbo:
+		return
+	rew = {"u": u, "e": e, "gold": pay, "t": 0.0}
+	await G.wait(1.05)
+	rew = {}
 
 
 # ---- 繪製 ----
@@ -195,7 +281,7 @@ func _draw() -> void:
 	if stat:
 		_draw_status()
 		return
-	if stage.show_cursor and menu.is_empty() and list.is_empty() and forecast.is_empty() and goal_lines.is_empty() and msg == "":
+	if stage.show_cursor and menu.is_empty() and list.is_empty() and forecast.is_empty() and goal_lines.is_empty() and qa.is_empty() and rew.is_empty() and msg == "":
 		_draw_info()
 	if not forecast.is_empty():
 		_draw_forecast()
@@ -224,21 +310,32 @@ func _draw() -> void:
 		G.text(self, r.position + Vector2(16, 9), msg, 16)
 	for p in pops:
 		var q: Vector2 = p.p + Vector2(-20, -40 - 18 * minf(p.t * 3, 1))
+		for d in [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 2)]:
+			G.text(self, q + d, p.s, 16, Color(0.05, 0.04, 0.07), HORIZONTAL_ALIGNMENT_CENTER, 40)
 		G.text(self, q, p.s, 16, p.c, HORIZONTAL_ALIGNMENT_CENTER, 40)
 	if not goal_lines.is_empty():
-		var gr := Rect2(86, 60, 340, 60 + goal_lines.size() * 26)
+		var gr := Rect2(86, 60 if not live else 44, 340, (60 if not live else 88) + goal_lines.size() * 26)
 		_open(goal_t, gr.get_center())
 		G.panel(self, gr)
-		draw_rect(Rect2(116, 93, 280, 1), G.BRONZE_D)
-		G.text(self, Vector2(86, 72), "任務目標", 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
+		var y: float = gr.position.y
+		draw_rect(Rect2(116, y + 33, 280, 1), G.BRONZE_D)
+		G.text(self, Vector2(86, y + 12), "任務目標" + ("　TURN·%02d" % stage.turn if live else ""), 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 340)
 		for i in goal_lines.size():
-			G.text(self, Vector2(116, 102 + i * 26), goal_lines[i], 16)
+			G.text(self, Vector2(116, y + 42 + i * 26), goal_lines[i], 16)
+		if live:
+			var y1 := y + 46 + goal_lines.size() * 26
+			draw_rect(Rect2(116, y1, 280, 1), G.BRONZE_D)
+			G.text(self, Vector2(86, y1 + 10), "敵方 %d　　我方 %d　　金幣 %d" % [stage.side(1).size(), stage.side(0).size(), stage.gold], 16, G.LAB, HORIZONTAL_ALIGNMENT_CENTER, 340)
 		draw_set_transform(Vector2.ZERO)
 	if not lv.is_empty():
 		_draw_lv()
-	if not ban.is_empty():
-		_draw_banner()
-	if hint != "" and forecast.is_empty() and list.is_empty() and ban.is_empty() and msg == "":
+	if not rew.is_empty():
+		_draw_reward()
+	if not qa.is_empty():
+		_draw_ask()
+	if not ph.is_empty():
+		_draw_phase()
+	if hint != "" and forecast.is_empty() and list.is_empty() and ph.is_empty() and qa.is_empty() and msg == "":
 		var w := G.width(hint, 11) + 24
 		var r := Rect2((512 - w) / 2, 4, w, 21)
 		G.box(self, "k_name", r.grow_individual(8, 1, 8, 1), Vector2(16, 6), Color(0.62, 0.72, 1.0))
@@ -316,17 +413,15 @@ func _draw_info() -> void:
 		G.text(self, r.position + Vector2(10, 20), "A%+03d  D%+03d  EV%+03d  MV%d" % [roundi(t[2] * 100), roundi(t[3] * 100), t[4], t[1]], 11, G.LAB)
 	var u = stage.unit_at(c)
 	if u:
-		_draw_unit(u, Vector2(304 if right else 6, 196))
+		_draw_unit(u, Vector2(304 if right else 6, 182))
 
 
-func _draw_unit(u, p: Vector2) -> void:  # 只放名字、等級、體力；其餘看「狀態」
-	G.panel(self, Rect2(p, Vector2(202, 46)))
+func _draw_unit(u, p: Vector2) -> void:  # 只放名字、等級、體力、魔力；其餘看「狀態」
+	G.panel(self, Rect2(p, Vector2(202, 60)))
 	G.text(self, p + Vector2(10, 7), u.uname, 16, name_col(u))
-	G.text(self, p + Vector2(18 + G.width(u.uname, 16), 11), DB.CHAR[u.id].cls, 11, G.DIM)
+	G.text(self, p + Vector2(18 + G.width(u.uname, 16), 11), u.cls, 11, G.DIM)
 	G.text(self, p + Vector2(156, 11), "LV·%02d" % u.lv, 11, G.LAB)
-	G.text(self, p + Vector2(10, 28), "HP", 11, G.LAB)
-	G.bar(self, Rect2(p + Vector2(30, 31), Vector2(106, 6)), u.hp, u.hp_max)
-	G.text(self, p + Vector2(144, 28), "%03d/%03d" % [u.hp, u.hp_max])
+	G.hpmp(self, p + Vector2(10, 28), u, 106, u.hp)
 
 
 func name_col(u) -> Color:
@@ -352,25 +447,24 @@ func status(u, group: Array) -> void:
 
 func _draw_status() -> void:
 	var u = stat
-	var d: Dictionary = DB.CHAR[u.id]
 	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.03, 0.55))
 	G.panel(self, Rect2(8, 6, 144, 144))  # 左上：頭像；沒有頭像的小兵放大地圖上的樣子（都畫在高清層）
 	G.panel(self, Rect2(155, 6, 349, 144))
 	G.text(self, Vector2(168, 14), u.uname, 16, name_col(u))
-	G.text(self, Vector2(168, 14), d.cls, 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 322)
+	G.text(self, Vector2(168, 14), u.cls, 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 322)
 	draw_rect(Rect2(168, 34, 322, 1), G.BRONZE_D)
 	var n := [["LV", "%02d" % u.lv], ["EX", "%02d" % u.xp if u.side == 0 else "--"], ["DX", "%03d" % u.dx], ["MV", "%02d" % u.mv],
 		["HIT", "%03d" % (u.hit + u.dx)], ["AP", "%03d" % u.ap], ["EV", "%03d" % u.dx], ["DP", "%03d" % u.dp]]
 	for i in 8:
 		G.stat(self, 194 + i % 2 * 68, 42 + i / 2 * 25, n[i][0], n[i][1])
-	for k in [["HP", u.hp, u.hp_max, 42, Color8(110, 20, 18)], ["MP", 0, 0, 80, Color8(110, 20, 18)]]:
+	for k in [["HP", u.hp, u.hp_max, 42, null], ["MP", u.mp, u.mp_max, 80, G.MPC]]:
 		G.stat(self, 344, k[3], k[0], "")
-		G.bar(self, Rect2(354, k[3] + 4, 136, 8), k[1], maxi(1, k[2]), k[4])
+		G.bar(self, Rect2(354, k[3] + 4, 136, 8), k[1], maxi(1, k[2]), Color8(110, 20, 18), k[4])
 		G.text(self, Vector2(354, k[3] + 15), "%03d/%03d" % [k[1], k[2]], 16, G.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, 136)
 	G.stat(self, 352, 117, "RNG", "%d~%d" % u.rng if u.rng[1] > 1 else "1")
 	G.panel(self, Rect2(8, 153, 496, 114))
 	_draw_item(Vector2(20, 159), u.wic, u.wpn, "AP", u.wap)  # 左上兵器、左二防具，其餘是道具；先排左欄再排右欄
-	_draw_item(Vector2(20, 185), "armor", d.arm, "DP", d.adp)
+	_draw_item(Vector2(20, 185), "armor", u.arm, "DP", u.adp)
 	for i in mini(u.items.size(), 6):
 		var it: Dictionary = DB.ITEM[u.items[i]]
 		_draw_item(Vector2(20 + (i + 2) / 4 * 244, 159 + (i + 2) % 4 * 26), it.ic, it.name, DB.effect(it)[0], DB.effect(it)[1])
@@ -387,6 +481,10 @@ func _draw_item(p: Vector2, ic: String, s: String, lab: String, v: int) -> void:
 func _paint_hd(c: Node2D) -> void:
 	if hide_all:
 		return
+	if not rew.is_empty():
+		_face(c, rew.u.id, Rect2(122, 223, 52, 52))
+	if not qa.is_empty():
+		_face(c, qa.who, Rect2(10, 202, 76, 76))
 	var u = stat if stat else lv.get("u")
 	if u == null:
 		return
@@ -428,35 +526,82 @@ func _draw_forecast() -> void:
 
 func _draw_lv() -> void:
 	var u = lv.u
-	G.panel(self, Rect2(106, 56, 300, 164))
+	G.panel(self, Rect2(106, 56, 300, 164 if u.mp_max == 0 else 188))
 	G.panel(self, Rect2(115, 87, 102, 102))
 	G.text(self, Vector2(106, 66), "%s　LV·%02d" % [u.uname, u.lv], 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 300)
 	var i := 0
-	for k in [["HP", "hp", u.hp_max], ["AP", "ap", u.ap], ["DP", "dp", u.dp], ["DX", "dx", u.dx]]:
+	for k in [["HP", "hp", u.hp_max], ["AP", "ap", u.ap], ["DP", "dp", u.dp], ["DX", "dx", u.dx]] + ([["MP", "mp", u.mp_max]] if u.mp_max > 0 else []):
 		var y := 94 + i * 24
 		G.stat(self, 260, y, k[0], "%03d" % k[2])
 		G.text(self, Vector2(332, y), "+%d" % lv.d[k[1]], 16, G.GREEN)
 		i += 1
 
 
-func _draw_banner() -> void:
-	var v: float = ban.v
-	var a := v if v < 1 else 2 - v
-	draw_rect(Rect2(0, 0, 512, 288), Color(0.02, 0.02, 0.04, 0.35 * a))
-	var h := roundf(52 * a)
-	draw_rect(Rect2(0, 144 - h / 2, 512, h), Color8(22, 30, 52) if ban.side == 0 else Color8(56, 18, 16))
-	for k in 4:  # 中間亮、兩端暗
-		draw_rect(Rect2(k * 64, 144 - h / 2, 512 - k * 128, h), Color(1.0, 0.86, 0.6, 0.035))
-	if h > 18:
-		for y in [144 - h / 2, 144 + h / 2 - 9]:
-			draw_texture_rect(G.tex("ui/k_band"), Rect2(0, y, 512, 9), true)
-	var s: String = ban.s
-	var w := G.width(s, 16) * 2
-	var o := (1 - v) * 420 if v < 1 else 0.0
-	var half: int = s.length() / 2
-	draw_set_transform(Vector2.ZERO, 0, Vector2(2, 2))
-	if v <= 1:
-		var x := (512 - w) / 4
-		G.text(self, Vector2(x - o / 2, 64), s.left(half), 16, G.PAPER)
-		G.text(self, Vector2(x + G.width(s.left(half), 16) + o / 2, 64), s.substr(half), 16, G.PAPER)
+func _draw_phase() -> void:
+	var t: float = ph.t
+	var a := G.tex("ui/ph_player" if ph.side == 0 else "ui/ph_enemy")
+	var b := G.tex("ui/ph_phase")
+	var wa := a.get_width() / 2.0
+	var wb := b.get_width() / 2.0
+	var h := a.get_height() / 2.0
+	var x := roundf(256 - (wa + 12 + wb) / 2)
+	var o := 0.0
+	if t < PH_IN:
+		o = 1 - ease(t / PH_IN, 0.55)
+	elif t > PH_OUT:
+		o = ease((t - PH_OUT) / (PH_END - PH_OUT), 1.8)
+	if t < PH_END:
+		draw_texture_rect(a, Rect2(roundf(x - o * (x + wa + 8)), 118, wa, h), false)
+		draw_texture_rect(b, Rect2(roundf(x + wa + 12 + o * (512 - x - wa)), 118, wb, h), false)
+		return
+	# TURN 牌：一條細線展開 → 上下翻開 → 停一下 → 往下滑走
+	t -= PH_END
+	var sub: String = ph.sub
+	var w := maxf(118, G.width(sub, 16) + 36)
+	var full := 28.0 if sub == "" else 48.0
+	var kx := clampf(t / 0.12, 0, 1)
+	var ky := clampf((t - 0.10) / 0.10, 0.08, 1)
+	var dy := 26 * ease(clampf((t - 0.98) / 0.22, 0, 1), 2.0)
+	var al := 1 - clampf((t - 1.04) / 0.16, 0, 1)
+	var r := Rect2(256 - w * kx / 2, 144 - full * ky / 2 + dy, w * kx, full * ky)
+	modulate.a = 1.0
+	if al <= 0:
+		return
+	if ky < 1:
+		draw_rect(r.grow(2), Color8(8, 7, 10))
+		draw_rect(r, Color8(58, 78, 146))
+		draw_rect(Rect2(r.position, Vector2(r.size.x, 1)), G.GOLD)
+		return
 	draw_set_transform(Vector2.ZERO)
+	G.panel(self, r, Color8(26, 34, 74))
+	var s := "TURN·%02d" % ph.turn
+	G.bold(self, Vector2(256 - G.width(s, 16) / 2, r.position.y + 7), s, G.PAPER)
+	if sub != "":
+		G.text(self, Vector2(r.position.x, r.position.y + 26), sub, 16, G.GOLD, HORIZONTAL_ALIGNMENT_CENTER, w)
+
+
+func _face(c: Node2D, id: String, r: Rect2) -> bool:
+	if not ResourceLoader.exists("res://assets/portraits/%s.webp" % id):
+		return false
+	c.draw_texture_rect(G.tex("portraits/" + id), r, false)
+	return true
+
+
+func _draw_reward() -> void:
+	var has := ResourceLoader.exists("res://assets/portraits/%s.webp" % rew.u.id)
+	G.panel(self, Rect2(116, 218, 280, 62))
+	var x := 186 if has else 134
+	var s := "得到經驗 %d 點！" % rew.e
+	G.text(self, Vector2(x, 228 if rew.gold > 0 else 240), s.left(int(rew.t * 34)), 16)
+	if rew.gold > 0:
+		s = "得到賞金 %d！" % rew.gold
+		G.text(self, Vector2(x, 252), s.left(maxi(0, int(rew.t * 34) - 9)), 16, G.GOLD)
+
+
+func _draw_ask() -> void:
+	G.panel(self, Rect2(4, 196, 504, 88))
+	G.text(self, Vector2(100, 210), qa.s.left(int(qa.t * 30)), 16)
+	for i in 2:
+		var r := _ask_rect(i)
+		G.box(self, "k_btn_on" if i == qa.i else "k_btn", r.grow_individual(6, 1, 6, 1), Vector2(16, 12))
+		G.text(self, r.position + Vector2(0, 4), ["是", "否"][i], 16, G.PAPER if i == qa.i else G.DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)

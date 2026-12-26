@@ -129,6 +129,8 @@ func setup(team := {}) -> void:
 	st.load_map("ch4")
 	dress()
 	for a in [["lorn", 12, 8, 9], ["neo", 11, 7, 9], ["gray", 11, 9, 8], ["nicole", 9, 9, 7], ["chip", 13, 7, 7], ["serene", 12, 7, 7]]:
+		if st.absent(a[0], team):
+			continue
 		var u = st.add_ally(a[0], Vector2i(a[1], a[2]), team, a[3])
 		u.train(a[3])  # 前面出場少的人，等級至少補到這裡
 		if u.items.is_empty():
@@ -190,7 +192,7 @@ func banner(n: int) -> String:
 func hint(u) -> String:
 	if u == null:
 		return "門洞只有兩格寬，兩個人就能擋住。敵人踩上紅色格子就失守" if st.turn == 1 else "留一、兩個人在門後，隨時準備補位"
-	return {"serene": "瑟琳能治療兩格內的同伴，也能用聖光攻擊", "nicole": "妮可站在城牆上射箭更準。上下城牆要走兩側的階梯", "gray": "葛雷最耐打，讓他堵在門洞裡",
+	return {"serene": "瑟琳能替三格內的同伴治療，但攻擊只打得到相鄰的敵人", "nicole": "妮可站在城牆上射箭更準。上下城牆要走兩側的階梯", "gray": "葛雷最耐打，讓他堵在門洞裡",
 		"neo": "尼奧能隔著一個人刺出去，站在葛雷後面也打得到", "chip": "奇普腳程快，可以先去地窖開寶箱", "lorn": "洛恩倒下就輸了。受傷時退到瑟琳旁邊"}.get(u.id, "")
 
 

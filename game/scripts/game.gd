@@ -280,7 +280,7 @@ func width(s: String, size := 11) -> float:
 
 
 ## 體力條：凹槽、三階金屬光、每 1/4 一道刻痕；剩三成以下轉紅並閃動
-func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 18)) -> void:
+func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 18), fill = null) -> void:
 	c.draw_rect(r.grow(2), Color8(8, 7, 10))
 	c.draw_rect(r.grow(1), BRONZE_D)
 	c.draw_rect(Rect2(r.position - Vector2(1, 1), Vector2(r.size.x + 2, 1)), BRONZE)
@@ -288,8 +288,8 @@ func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 1
 	c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1), Vector2(r.size.x, 1)), empty)
 	var w := ceilf(r.size.x * v / m)
 	if w > 0:
-		var low := v / m <= 0.3
-		var col := Color8(236, 178, 56) if not low else Color8(226, 78, 44).lightened(0.12 + 0.12 * sin(Time.get_ticks_msec() / 130.0))
+		var low: bool = v / m <= 0.3 and fill == null
+		var col: Color = fill if fill != null else Color8(236, 178, 56) if not low else Color8(226, 78, 44).lightened(0.12 + 0.12 * sin(Time.get_ticks_msec() / 130.0))
 		c.draw_rect(Rect2(r.position, Vector2(w, r.size.y)), col)
 		c.draw_rect(Rect2(r.position, Vector2(w, 1)), col.lightened(0.55))
 		var k := ceilf(r.size.y * 0.4)
@@ -299,17 +299,36 @@ func bar(c: CanvasItem, r: Rect2, v: float, m: float, empty := Color8(110, 20, 1
 		c.draw_rect(Rect2(r.position + Vector2(roundf(r.size.x * q), 0), Vector2(1, r.size.y)), Color(0.06, 0.03, 0.04, 0.45))
 
 
+const MPC := Color8(96, 176, 74)  # 魔力條：綠
+
+
+## HP／MP 兩條：不會法術的人，MP 是一條空的暗紅槽、數字 000
+func hpmp(c: CanvasItem, p: Vector2, u, w: float, hp: int, full := true) -> void:
+	for k in [["HP", hp, u.hp_max, null, 0], ["MP", u.mp, u.mp_max, MPC, 14]]:
+		var y: float = p.y + k[4]
+		text(c, Vector2(p.x, y), k[0], 11, LAB)
+		bar(c, Rect2(p.x + 20, y + 3, w, 6), k[1], maxi(1, k[2]), Color8(110, 20, 18), k[3])
+		text(c, Vector2(p.x + 28 + w, y), "%03d/%03d" % [k[1], k[2]] if full else "%03d" % k[1], 11, PAPER if k[1] == k[2] else GREEN)
+
+
 # ---- 存檔 ----
-func save(d: Dictionary) -> void:
-	var f := FileAccess.open(SAVE, FileAccess.WRITE)
+const SLOTS := 4
+
+
+func _slot(n: int) -> String:  # 0 是自動記錄，1～4 是旅店裡手動存的
+	return SAVE if n == 0 else "user://slot%d.json" % n
+
+
+func save(d: Dictionary, n := 0) -> void:
+	var f := FileAccess.open(_slot(n), FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
 
 
-func load_save() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
+func load_save(n := 0) -> Dictionary:
+	if not FileAccess.file_exists(_slot(n)):
 		return {}
-	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+	var d = JSON.parse_string(FileAccess.get_file_as_string(_slot(n)))
 	return d if d is Dictionary else {}
 
 

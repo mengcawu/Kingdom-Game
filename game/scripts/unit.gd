@@ -28,6 +28,11 @@ var hold := false  # 守在原地，有人進入攻擊範圍才動
 var items: Array = []
 var hp := 1: set = _set_hp
 var hp_max := 1
+var mp := 0: set = _set_mp
+var mp_max := 0
+var cls := ""
+var promoted := false
+var boost := 1.0  # 章節給的攻擊倍率（強風時的菲歐）
 var ap := 1
 var dp := 1
 var dx := 1
@@ -51,6 +56,9 @@ var wid := ""  # 目前兵器的道具 id（能換兵器的人才有）
 var wpn := ""
 var wic := ""
 var wap := 0
+var aid := ""  # 防具，同上
+var arm := ""
+var adp := 0
 
 
 func setup(uid: String, c: Vector2i, s := 0) -> void:
@@ -62,6 +70,12 @@ func setup(uid: String, c: Vector2i, s := 0) -> void:
 	if DB.CHAR.has(uid):
 		var d: Dictionary = DB.CHAR[uid]
 		uname = d.name
+		cls = d.cls
+		mp_max = d.get("mp", 0)
+		mp = mp_max
+		aid = d.get("aid", "")
+		arm = d.arm
+		adp = d.adp
 		hp_max = d.hp
 		for k in ["ap", "dp", "dx", "mv", "hit", "rng", "lv"]:
 			set(k, d[k])
@@ -121,6 +135,10 @@ func _set_hp(v: int) -> void:
 	hp = clampi(v, 0, hp_max)
 	queue_redraw()
 	bar.queue_redraw()
+
+
+func _set_mp(v: int) -> void:
+	mp = clampi(v, 0, mp_max)
 
 
 func face(dir: String) -> void:
@@ -195,7 +213,7 @@ func place_at(c: Vector2i) -> void:
 	position = Vector2(c * TILE)
 
 
-func walk_path(path: Array) -> void:
+func walk_path(path: Array, step := STEP) -> void:
 	if G.turbo:
 		if not path.is_empty():
 			place_at(path[-1])
@@ -205,7 +223,7 @@ func walk_path(path: Array) -> void:
 		var d: Vector2i = c - cell
 		face("left" if d == Vector2i.LEFT else "right" if d == Vector2i.RIGHT else "up" if d == Vector2i.UP else "down")
 		var tw := create_tween()
-		tw.tween_property(self, "position", Vector2(c * TILE), STEP)
+		tw.tween_property(self, "position", Vector2(c * TILE), step)
 		await tw.finished
 		cell = c
 	moving = false
@@ -233,17 +251,58 @@ func vanish() -> void:
 
 
 func _wield(it: String) -> void:
+	var d: Dictionary = DB.ITEM[it]
+	if d.has("dp"):
+		aid = it
+		arm = d.name
+		adp = d.dp
+		return
 	wid = it
-	wpn = DB.ITEM[it].name
-	wic = DB.ITEM[it].ic
-	wap = DB.ITEM[it].ap
+	wpn = d.name
+	wic = d.ic
+	wap = d.ap
 
 
-## 換兵器：AP 跟著變，舊的那把收進道具
+## 換上之後 AP／DP 會差多少
+func gear_diff(it: String) -> int:
+	return DB.ITEM[it].ap - wap if DB.ITEM[it].has("ap") else DB.ITEM[it].dp - adp
+
+
+func can_wear(it: String) -> bool:
+	return id in DB.ITEM[it].get("by", [])
+
+
+## 換兵器或防具：數值跟著變，舊的那件收進道具
 func equip(it: String) -> void:
-	items.append(wid)
-	ap += DB.ITEM[it].ap - wap
+	var old := wid if DB.ITEM[it].has("ap") else aid
+	if old != "":
+		items.append(old)
+	if DB.ITEM[it].has("ap"):
+		ap += gear_diff(it)
+	else:
+		dp += gear_diff(it)
 	_wield(it)
+
+
+## 轉職：換稱號，能力一次提高；回傳增加的數值
+func promote() -> Dictionary:
+	var p: Array = DB.PROMO[id]
+	promoted = true
+	cls = p[0]
+	var r := {"hp": p[1], "mp": p[2], "ap": p[3], "dp": p[4], "dx": p[5], "mv": p[6]}
+	hp_max += r.hp
+	mp_max += r.mp
+	ap += r.ap
+	dp += r.dp
+	dx += r.dx
+	mv += r.mv
+	hp = hp_max
+	mp = mp_max
+	return r
+
+
+func _mp_grow(n: int) -> int:
+	return (4 + int(promoted) * 2) * n if mp_max > 0 else 0
 
 
 ## 頭目敗退：往外跑開，不是倒下
@@ -265,9 +324,11 @@ func gain(e: int) -> Dictionary:  # 回傳升級增加的數值；沒升級為�
 	xp -= 100
 	lv += 1
 	var g: Array = DB.CHAR[id].grow
-	var r := {"hp": g[0] + randi() % 3, "ap": g[1] + randi() % 2, "dp": g[2], "dx": g[3]}
+	var r := {"hp": g[0] + randi() % 3, "ap": g[1] + randi() % 2, "dp": g[2], "dx": g[3], "mp": _mp_grow(1)}
 	hp_max += r.hp
 	hp += r.hp
+	mp_max += r.mp
+	mp += r.mp
 	ap += r.ap
 	dp += r.dp
 	dx += r.dx
@@ -283,11 +344,13 @@ func train(to: int) -> void:
 	dp += n * g[2]
 	dx += n * g[3]
 	lv += n
+	mp_max += _mp_grow(n)
 	hp = hp_max
+	mp = mp_max
 
 
 func to_dict() -> Dictionary:
-	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold, "wid": wid, "way": way}
+	return {"id": id, "side": side, "x": cell.x, "y": cell.y, "hp": hp, "hp_max": hp_max, "ap": ap, "dp": dp, "dx": dx, "lv": lv, "xp": xp, "items": items, "awake": awake, "hold": hold, "wid": wid, "aid": aid, "mp": mp, "mp_max": mp_max, "promoted": promoted, "way": way}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -298,5 +361,12 @@ func from_dict(d: Dictionary) -> void:
 	awake = d.awake
 	hold = d.hold
 	way = d.get("way", "")
-	if d.get("wid", "") not in ["", wid]:
-		_wield(d.wid)
+	promoted = d.get("promoted", false)
+	if promoted:
+		cls = DB.PROMO[id][0]
+		mv = DB.CHAR[id].mv + DB.PROMO[id][6]
+	mp_max = int(d.get("mp_max", mp_max + _mp_grow(maxi(0, lv - DB.CHAR[id].lv))))  # 舊存檔沒有魔力：照等級補
+	mp = int(d.get("mp", mp_max))
+	for k in ["wid", "aid"]:
+		if d.get(k, "") not in ["", get(k)]:
+			_wield(d[k])

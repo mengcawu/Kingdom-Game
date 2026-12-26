@@ -1,6 +1,6 @@
 extends SceneTree
 ## 法術逐格截圖（固定時間步進，不看機器快慢）：
-## xvfb-run -a godot --path . --rendering-driver opengl3 -s tests/spells.gd -- <輸出資料夾> <duke|mage|friar|serene|heal|dukemiss> [每格毫秒]
+## xvfb-run -a godot --path . --rendering-driver opengl3 -s tests/spells.gd -- <輸出資料夾> <duke|mage|friar|serene|dukemiss> [每格毫秒]
 
 class U:
 	var id := ""
@@ -9,6 +9,8 @@ class U:
 	var lv := 9
 	var hp := 80
 	var hp_max := 106
+	var mp := 20
+	var mp_max := 30
 
 
 func _init() -> void:
@@ -33,13 +35,11 @@ func _go() -> void:
 	b.set_process(false)
 	var lorn := _u("lorn", "洛恩")
 	match o[1]:
-		"heal":
-			b.play_heal(_u("serene", "瑟琳"), _u("lorn", "洛恩", 30), 42, "fort")
 		"serene":
-			b.play(_u("serene", "瑟琳"), _u("merc", "私兵"), [{"side": 0, "hit": true, "crit": false, "dmg": 40, "hp": {0: 80, 1: 40}}], "fort", {0: 80, 1: 80})
+			b.play(_u("serene", "瑟琳"), _u("merc", "私兵"), [{"side": 0, "hit": true, "crit": false, "dmg": 40, "hp": {0: 80, 1: 40}}], "fort", {0: 80, 1: 80}, true)
 		_:
 			var id: String = o[1].replace("miss", "")
-			b.play(lorn, _u(id, id), [{"side": 1, "hit": not o[1].ends_with("miss"), "crit": false, "dmg": 40, "hp": {0: 40, 1: 80}}], "fort", {0: 80, 1: 80})
+			b.play(lorn, _u(id, id), [{"side": 1, "hit": not o[1].ends_with("miss"), "crit": false, "dmg": 40, "hp": {0: 40, 1: 80}}], "fort", {0: 80, 1: 80}, true)
 	var i := 0
 	while b._on:
 		for k in 2:

@@ -351,11 +351,11 @@ func _ch5(DBS) -> void:
 	check(st.battle.SPELL.values().all(func(k): return k in ["flame", "holy", "lance", "wind"]), "每種法術都有對應的演出")
 	# 強風
 	ch._wind(2)
-	check(hunter.rng == [2, 3] and fio.rng == [1, 2], "平時：弓箭 3 格，菲歐 2 格")
+	check(hunter.rng == [2, 3] and fio.rng == [1, 1] and fio.boost == 1.0, "平時：弓箭 3 格，施法的人只打相鄰")
 	ch._wind(3)
-	check(hunter.rng == [2, 2] and st.find("nicole").rng == [2, 2] and fio.rng == [1, 3] and st.find("serene").rng == [1, 2], "強風：弓箭 2 格，菲歐 3 格，其他法術不變")
+	check(hunter.rng == [2, 2] and st.find("nicole").rng == [2, 2] and fio.boost == 1.5 and st.find("serene").boost == 1.0, "強風：弓箭 2 格，菲歐攻擊 1.5 倍")
 	ch._wind(4)
-	check(hunter.rng == [2, 3] and DBS.CHAR.fio.rng == [1, 2], "風停後恢復")
+	check(hunter.rng == [2, 3] and fio.boost == 1.0, "風停後恢復")
 	check("下回合起風" in ch.banner(2) and "強風" in ch.banner(3) and ch.windy(6), "強風提前一回合預告")
 	# 立石
 	st.find("gray").place_at(Vector2i(7, 5))

@@ -10,6 +10,9 @@ const ENEMY_POS := Vector2(142, 292)
 const Vfx := preload("res://scripts/vfx.gd")
 const SPELL := {"mage": "flame", "friar": "holy", "serene": "lance", "fio": "wind"}  # 誰用哪一種攻擊法術
 
+## 敵人在前景，畫得比我方大：一般人 1.12 倍，重裝與頭目再大一號，頭頂會高出背景畫框
+const BIG := {"heavy": 1.24, "knight": 1.22, "brugg": 1.26, "lucian": 1.2, "vera": 1.18, "duke": 1.2, "merc": 1.14, "mage": 1.1, "friar": 1.08}
+
 static var info: Dictionary = {}
 
 var shots: Array = []  # {ms, st:{key:{f,o,red}}, fx, dark, only, bg, hp:{key:hp}, snd}
@@ -26,7 +29,7 @@ var glow_f := Node2D.new()  # 疊加發光：人物前面
 var shade := Node2D.new()  # 施法時壓暗場景
 var evs: Array = []  # {t0, ms, f, back} 法術光影，照時間軸逐格重畫
 var tone: Array = []  # {t0, ms, dark, shake}
-var mirror := false  # 治療：兩個人都是我方，輪流站在同一個位置
+var grand := false  # 法術的大場面；一般攻擊只用短促的一擊
 var top := Node2D.new()
 var cur := {}
 var _i := 0
@@ -161,7 +164,7 @@ func _show(s: Dictionary) -> void:
 		back.texture = G.tex("battle_bg/%s_blur" % bg)
 		back.region_rect = Rect2(s.blur, 0, 640, 360)
 	else:
-		back.texture = G.tex("battle_bg/%s_%s" % [bg, "base" if solo == 1 and not mirror else "ped"])
+		back.texture = G.tex("battle_bg/%s_%s" % [bg, "base" if solo == 1 else "ped"])
 	for k in [0, 1]:
 		var on: bool = not s.has("blur") and (solo == -1 or solo == k)
 		spr[k].visible = on
@@ -174,8 +177,8 @@ func _show(s: Dictionary) -> void:
 		spr[k].texture = u.frames[st.get("f", 0)]
 		spr[k].position = u.org + o
 		spr[k].material.set_shader_parameter("red", st.get("red", false))
-		sh[k].position = (Vector2(478, 328) if k == 0 or mirror else Vector2(142, 282)) + o
-		sh[k].texture = G.tex("ui/shadow_%s" % ("ally" if k == 0 or mirror else "enemy"))
+		sh[k].position = (Vector2(478, 328) if k == 0 else Vector2(142, 282)) + o
+		sh[k].texture = G.tex("ui/shadow_%s" % ("ally" if k == 0 else "enemy"))
 	if s.has("snd"):
 		G.sfx(s.snd)
 	pan.queue_redraw()
@@ -190,34 +193,31 @@ func _draw_panels() -> void:
 		var solo = cur.get("only", -1)
 		if solo != -1 and solo != k:
 			continue
-		var p := Vector2(310, 0) if k == 0 or mirror else Vector2(4, 243)
+		var p := Vector2(310, 0) if k == 0 else Vector2(4, 235)
 		var u: Dictionary = who[k]
-		var h: int = cur.hp[k]
-		G.panel(pan, Rect2(p, Vector2(198, 44)))
-		G.text(pan, p + Vector2(10, 7), u.name)
-		G.text(pan, p + Vector2(150, 7), "LV·%02d" % u.lv, 11, G.LAB)
-		G.text(pan, p + Vector2(10, 24), "HP", 11, G.LAB)
-		G.bar(pan, Rect2(p + Vector2(30, 27), Vector2(122, 7)), h, u.max)
-		G.text(pan, p + Vector2(160, 24), "%03d" % h, 11, G.PAPER if h == u.max else G.GREEN)
+		G.panel(pan, Rect2(p, Vector2(198, 52)))
+		G.text(pan, p + Vector2(10, 6), u.name)
+		G.text(pan, p + Vector2(150, 6), "LV·%02d" % u.lv, 11, G.LAB)
+		G.hpmp(pan, p + Vector2(10, 20), u, 122, cur.hp[k], false)
 
 
 # ---- 組回合 ----
 ## a, t：單位；blows：[{side(出手方), dmg, hit, crit, hp:{0,1}(這擊後)}]；bgname：場景
-func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
+func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary, big := false) -> void:
 	if G.turbo:
 		return
 	bg = bgname
+	grand = big
 	shots = []
 	evs = []
 	tone = []
 	hp = hp0.duplicate()
-	mirror = false
 	for k in [0, 1]:
 		_load(k, [ally, enemy][k], [ALLY_POS, ENEMY_POS][k])
 	var first: int = blows[0].side
 	var solo := first if who[first].j.kind == "bow" else -1
-	_shot({}, 70, {"dark": 0.65, "only": solo})
-	_shot({}, 60, {"dark": 0.3, "only": solo})
+	for d in [1.0, 0.8, 0.5, 0.2]:  # 分四階亮起來
+		_shot({}, 55, {"dark": d, "only": solo})
 	for b in blows:
 		if who[b.side].j.kind == "bow":
 			_bow(b)
@@ -226,48 +226,8 @@ func play(ally, enemy, blows: Array, bgname: String, hp0: Dictionary) -> void:
 	var last: Dictionary = blows[-1]
 	solo = 1 - last.side if who[last.side].j.kind == "bow" else -1
 	_shot({}, 370, {"only": solo})
-	_shot({}, 60, {"dark": 0.3, "only": solo})
-	_shot({}, 70, {"dark": 0.65, "only": solo})
-	await _run()
-
-
-## 治療：施法的人先演出，換到受傷的同伴身上落下光柱、補回體力
-func play_heal(u, t, v: int, bgname: String) -> void:
-	if G.turbo:
-		return
-	bg = bgname
-	shots = []
-	evs = []
-	tone = []
-	mirror = true
-	hp = {0: u.hp, 1: t.hp}
-	_load(0, u, ALLY_POS)
-	_load(1, t, ALLY_POS)
-	var j: Dictionary = who[0].j
-	var col := _cols(j)
-	var p := _pt(0, j.a)
-	_shot({}, 70, {"dark": 0.65, "only": 0})
-	_shot({}, 60, {"dark": 0.3, "only": 0})
-	for i in j.pre.size():
-		if i == 2:
-			_ev(_end(), j.pre[2][1] + j.pre[3][1] + 60, func(c, ms, n): Vfx.charge(c, p, 9, ms, n, col))
-		_shot({0: {"f": int(j.pre[i][0])}}, j.pre[i][1], {"only": 0})
-	_shot({0: {"f": j.hit}}, 160, {"only": 0, "snd": "magic"})
-	_shot({0: {"f": j.hold}}, 160, {"only": 0})
-	var at := Vector2(478, 336)
-	var g := [Color8(255, 255, 255), Color8(190, 255, 214), Color8(64, 190, 140)]
-	var t0 := _end()
-	_tone(t0, 1300, 0.35)
-	_ev(t0, 1250, func(c, ms, n): Vfx.circle(c, at, 92, ms, n, g, 1), true)
-	_ev(t0 + 140, 760, func(c, ms, n): Vfx.pillar(c, at, 34, ms, n, g, false), true)
-	_ev(t0 + 140, 760, func(c, ms, n): Vfx.pillar(c, at, 34, ms, n, g, true))
-	_ev(t0 + 200, 1050, func(c, ms, n): Vfx.bless(c, at, ms, n, g, false), true)
-	_ev(t0 + 200, 1050, func(c, ms, n): Vfx.bless(c, at, ms, n, g, true))
-	_shot({}, 420, {"only": 1})
-	hp = {0: u.hp, 1: t.hp + v}
-	_shot({}, 880, {"only": 1, "snd": "heal", "fx": func(c): G.text(c, Vector2(448, 92), "+%d" % v, 32, G.GREEN)})
-	_shot({}, 60, {"dark": 0.3, "only": 1})
-	_shot({}, 70, {"dark": 0.65, "only": 1})
+	for d in [0.2, 0.5, 0.8, 1.0]:
+		_shot({}, 60, {"dark": d, "only": solo})
 	await _run()
 
 
@@ -276,7 +236,10 @@ func _load(k: int, u, at: Vector2) -> void:
 	var fr: Array = []
 	while ResourceLoader.exists("res://assets/battle/%s/%d.webp" % [u.art, fr.size()]):
 		fr.append(G.tex("battle/%s/%d" % [u.art, fr.size()]))
-	who[k] = {"spell": spell(u), "name": u.uname, "lv": u.lv, "max": u.hp_max, "frames": fr, "j": j, "org": at - Vector2(j.foot[0], j.foot[1])}
+	var z: float = 1.0 if k == 0 else BIG.get(u.art, 1.12)
+	who[k] = {"spell": spell(u), "name": u.uname, "lv": u.lv, "max": u.hp_max, "mp": u.mp, "mp_max": u.mp_max, "hp_max": u.hp_max, "frames": fr, "j": j, "z": z, "org": at - Vector2(j.foot[0], j.foot[1]) * z}
+	spr[k].scale = Vector2.ONE / 3 * z
+	sh[k].scale = Vector2.ONE / 2 * z
 
 
 func _run() -> void:
@@ -306,10 +269,10 @@ func _cols(j: Dictionary) -> Array:
 
 
 func _pt(k: int, p) -> Vector2:
-	return who[k].org + Vector2(p[0], p[1])
+	return who[k].org + Vector2(p[0], p[1]) * who[k].z
 
 
-func _hit(b: Dictionary, h: int, hold: int, ao: Vector2, fx1, fx2, solo := -1, post := 290) -> void:
+func _hit(b: Dictionary, h: int, hold: int, ao: Vector2, fx1, fx2, solo := -1, post := 380) -> void:
 	var a: int = b.side
 	var t := 1 - a
 	var sg := 1.0 if t == 0 else -1.0
@@ -352,7 +315,10 @@ func _melee(b: Dictionary) -> void:
 	var hold: int = j.hold
 	var sg := -1.0 if a == 0 else 1.0
 	if j.kind == "magic":
-		_magic(b, j, a)
+		if grand:
+			_magic(b, j, a)
+		else:
+			_tap(b, j, a)
 		return
 	if j.kind == "bolt":
 		_bolt(b, j, a)
@@ -363,7 +329,7 @@ func _melee(b: Dictionary) -> void:
 	if j.kind == "thrust":
 		var o: Vector2 = Vector2(j.o[0], j.o[1]) if j.has("o") else Vector2(16, 12) * sg
 		var tip := e + o
-		var goal := Vector2(470, 235) if a == 1 else Vector2(150, 194)
+		var goal := Vector2(470, 235) if a == 1 else Vector2(150, 186)
 		_shot({a: {"f": h, "o": o}}, 50, {"fx": func(c): thrust(c, tip, goal, 0), "snd": "swing"})
 		_hit(b, h, hold, o, func(c): thrust(c, tip, goal, 1), func(c): thrust(c, tip, goal, 2))
 		return
@@ -379,6 +345,25 @@ func _melee(b: Dictionary) -> void:
 	if j.kind == "dash":  # 跳回原位
 		_shot({a: {"f": 0, "o": o * 0.6 + Vector2(0, -12)}}, 45)
 		_shot({a: {"f": 0, "o": o * 0.25 + Vector2(0, -8)}}, 45)
+
+
+## 法師和僧侶的一般攻擊：手上亮起一小團光，直接在對手身上炸開。大場面留給法術
+func _tap(b: Dictionary, j: Dictionary, a: int) -> void:
+	var col := _cols(j)
+	var p := _pt(a, j.a)
+	var body := Vector2(478, 238) if a == 1 else Vector2(146, 178)
+	for i in j.pre.size():
+		if i == 2:
+			_ev(_end(), j.pre[2][1] + j.pre[3][1] + 40, func(c, ms, n): Vfx.charge(c, p, 6, ms, n, col))
+		_shot({a: {"f": int(j.pre[i][0])}}, j.pre[i][1])
+	var t := _end()
+	_ev(t, 130, func(c, _ms, n): Vfx.burst(c, p, 22, 1, n, col))
+	_ev(t + 40, 110, func(c, _ms, n): Vfx.glow(c, p.lerp(body, n), 17, col[1]))
+	_ev(t + 40, 110, func(c, _ms, n): Vfx.glow(c, p.lerp(body, n), 8, col[0]))
+	_shot({a: {"f": j.hit}}, 150, {"snd": "magic"})
+	if b.hit:
+		_ev(_end(), 240, func(c, _ms, n): Vfx.burst(c, body, 44, 3, n, col))
+	_hit(b, j.hit, j.hold, Vector2.ZERO, null, null)
 
 
 ## 法術：手上聚光 → 對手腳下張開法陣 → 落下。三種：flame 紫焰、holy 聖光柱、lance 光槍
