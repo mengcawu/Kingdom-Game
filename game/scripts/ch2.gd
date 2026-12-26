@@ -6,12 +6,12 @@ const NIGHT := Color(0.56, 0.60, 0.86)
 const FOUNTAIN := [Vector2i(14, 8), Vector2i(15, 8), Vector2i(14, 9), Vector2i(15, 9)]
 ## 援兵：回合 → [兵種, 進場的格子, 從哪個方向走進來]；都從地圖邊緣的街口進來
 const WAVES := {
-	2: [["guard", Vector2i(29, 10), Vector2i(1, 0)]],
-	4: [["guard", Vector2i(14, 0), Vector2i(0, -1)], ["bowman", Vector2i(15, 0), Vector2i(0, -1)]],
-	6: [["guard", Vector2i(14, 19), Vector2i(0, 1)], ["bowman", Vector2i(15, 19), Vector2i(0, 1)]],
+	2: [["militia", Vector2i(29, 11), Vector2i(1, 0)]],
+	4: [["guard", Vector2i(14, 0), Vector2i(0, -1)], ["bowman", Vector2i(15, 0), Vector2i(0, -1)], ["militia", Vector2i(16, 0), Vector2i(0, -1)]],
+	6: [["guard", Vector2i(14, 19), Vector2i(0, 1)], ["bowman", Vector2i(15, 19), Vector2i(0, 1)], ["militia", Vector2i(16, 19), Vector2i(0, 1)]],
 	9: [["knight", Vector2i(29, 10), Vector2i(1, 0)], ["knight", Vector2i(29, 11), Vector2i(1, 0)]],
 }
-const MAX_FOES := 10
+const MAX_FOES := 14
 
 
 func _init() -> void:
@@ -144,11 +144,12 @@ func setup(team := {}) -> void:
 	st.add_ally("lorn", Vector2i(24, 10), team, 4)
 	if not st.absent("neo", team):
 		st.add_ally("neo", Vector2i(23, 10), team, 4)
-	var n = st.add_ally("nicole", Vector2i(24, 9), team, 3)
+	var n = st.add_ally("nicole", Vector2i(24, 9), team, 5)
 	n.items = ["potion", "potion"]
 	if not st.absent("gray", team):
 		st.reserve["gray"] = team.get("gray", {})
-	for e in [["guard", 17, 10, []], ["guard", 18, 12, ["potion"]], ["bowman", 14, 10, []], ["guard", 14, 4, []], ["guard", 14, 16, ["potion"]], ["bowman", 9, 9, []], ["guard", 9, 11, []]]:
+	for e in [["militia", 17, 10, []], ["guard", 18, 12, ["potion"]], ["bowman", 11, 10, []], ["guard", 14, 4, []], ["guard", 14, 16, ["potion"]], ["bowman", 9, 9, []], ["militia", 9, 11, []], ["guard", 12, 5, []],
+			["militia", 12, 11, []], ["militia", 6, 10, ["potion"]], ["militia", 6, 16, []]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.items = e[3]
 	for y in [10, 11]:  # 城門守衛：站在門口，有人進入攻擊範圍才動
@@ -218,7 +219,9 @@ func on_turn(n: int) -> void:
 	G.sfx("horn")
 	for e in w:
 		if st.side(1).size() < MAX_FOES:
-			await _enter(e[0], e[1], e[2])
+			var u = await _enter(e[0], e[1], e[2])
+			if u and n == 2:
+				u.awake = false  # 先封街，等人靠近才追
 	if n == 2:
 		await _say([["guard", "東街已經封鎖！把他們往城門趕！"]])
 	elif n == 9:

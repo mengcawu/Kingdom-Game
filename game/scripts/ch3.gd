@@ -6,8 +6,8 @@ const DAWN := Color(0.86, 0.90, 1.0)
 const FOG := Color(0.74, 0.80, 0.90)
 ## 援兵：回合 → [兵種, 進場的格子, 從哪個方向走進來, 等級]
 const WAVES := {
-	3: [["guard", Vector2i(0, 15), Vector2i(-1, 0), 5], ["bowman", Vector2i(0, 14), Vector2i(-1, 0), 5]],
-	5: [["knight", Vector2i(27, 8), Vector2i(1, 0), 6], ["knight", Vector2i(27, 9), Vector2i(1, 0), 6]],
+	3: [["guard", Vector2i(0, 15), Vector2i(-1, 0), 5], ["bowman", Vector2i(0, 14), Vector2i(-1, 0), 5], ["squire", Vector2i(0, 16), Vector2i(-1, 0), 5]],
+	5: [["knight", Vector2i(27, 8), Vector2i(1, 0), 6], ["knight", Vector2i(27, 9), Vector2i(1, 0), 6], ["squire", Vector2i(27, 7), Vector2i(1, 0), 6]],
 }
 
 
@@ -90,7 +90,8 @@ func setup(team := {}) -> void:
 		if u.items.is_empty():
 			u.items = ["potion"]
 	for e in [["guard", 20, 8, 5, []], ["guard", 20, 10, 5, ["potion"]], ["knight", 23, 7, 5, ["potion2"]], ["knight", 23, 9, 5, []],
-			["knight", 24, 11, 5, []], ["friar", 25, 9, 5, ["potion2"]], ["vera", 26, 8, 8, ["potion2"]]]:
+			["knight", 24, 11, 5, []], ["friar", 25, 9, 5, ["potion2"]], ["vera", 26, 8, 8, ["potion2"]],
+			["squire", 21, 9, 5, []], ["squire", 22, 7, 5, []], ["squire", 22, 11, 5, ["potion"]], ["squire", 24, 8, 5, []], ["squire", 25, 7, 5, []]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.train(e[3])
 		u.items = e[4]

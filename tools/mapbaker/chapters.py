@@ -8,6 +8,7 @@ import json, os, sys
 import numpy as np
 from scipy import ndimage as nd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import bake
 from bake import Baker, RAMP, SH, T, fine, hexs, kin, ramp
 
@@ -130,6 +131,19 @@ o.................
 ......rr.===...f..
 uP..rrr..===.....p
 PPp......===..pPPP""")),
+    # 章節之間的商圈：旅店、武器店、道具店、教堂，最右邊出鎮
+    "town": dict(seed=31, build=[("manor", 2, 0, 5, "roof"), ("house", 9, 1, 4, "roofb"), ("house", 15, 1, 4, "roofg"), ("temple", 20, 0, 7, "roofb")],
+                 signs=[(6, 4, "bed"), (12, 4, "sword"), (18, 4, "potion"), (26, 4, "sun")], flags=[(8, 6, 14, 6), (14, 6, 19, 6)], rows=art(30, """
+Pp.........................o.P
+P.......f.....u.............uP
+u............................p
+.............................P
+.,,,,,,.,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,l,,,,,l,,,,l,,,,,,,,,,
+.x..s....bOO..s...,,,,.f....u.
+P..f...p..OO....f..,,,,...p..o
+PPp...f....u.....,,,,....f..PP""")),
     "camp": dict(seed=13, build=[], rows=art(18, """
 PPuPPPPPQPPPPPPuPP
 PPPPpQ.PPPu.PpPPPP
@@ -634,6 +648,23 @@ class CBaker(Baker):
         self.rect(X, by - 58, X + 40, by - 42, "cloth", lambda a, q: np.where(a // 8 % 2 == 0, .62, .98) - q * .015 - (q > 12) * .2)
         self.ink(b)
 
+    def signpost(self, cx, by, kind):
+        """店家招牌：木柱、橫桿、吊著一塊漆成深色的木板，板上是浮雕金的圖案（和介面圖示同一套外形）。"""
+        import icons
+        self.shadow(cx + 4, by - 2, 9, 4); b = self.img.copy()
+        self.rect(cx - 2, by - 62, cx + 3, by, "wood", lambda a, q: .72 - a * .13 - (q % 9 == 0) * .15)
+        self.rect(cx - 4, by - 5, cx + 5, by, "stone", lambda a, q: .55 - a * .04)
+        self.rect(cx - 3, by - 60, cx + 34, by - 56, "wood", lambda a, q: .80 - q * .16)
+        for x in (cx + 9, cx + 29):
+            for y in range(by - 56, by - 51): self.put(x, y, RAMP["stone"][1 + y % 2 * 2])
+        x0, y0, W, H = cx + 4, by - 51, 30, 29
+        self.rect(x0, y0, x0 + W, y0 + H, "wood", lambda a, q: np.where((a < 2) | (q < 2), .92, np.where((a > W - 3) | (q > H - 3), .30, .16 + (q % 7 == 0) * -.08)))
+        p = icons.Pen(22); getattr(icons, kind)(p); v, c = icons.relief(np.asarray(p.im) > 128, 22)
+        for y in range(22):
+            for x in range(22):
+                if c[y, x] > .46: self.put(x0 + 4 + x, y0 + 4 + y, icons.RAMP_G[int(np.clip(round(v[y, x] * 8), 1, 8))])
+        self.ink(b)
+
     def barrel(self, X, by):
         self.shadow(X + 22, by - 3, 16, 6)
         b = self.img.copy()
@@ -743,6 +774,7 @@ class CBaker(Baker):
             for x, c in enumerate(r):
                 if c in "fpuoPUQlsbxCFLiS" or (c == "O" and r[x - 1] != "O" and self.g[y - 1][x] != "O"):
                     obj.append(((y + 1) * T - 3, c, x, y, 0, ""))
+        obj += [((y + 1) * T - 3, "sign", x, y, 0, k) for x, y, k in getattr(self, "signs", [])]
         for o in sorted(obj, key=lambda o: (o[0], o[2])):
             by, c, x, y = o[:4]
             cx = x * T + T // 2
@@ -752,6 +784,7 @@ class CBaker(Baker):
                 self.house(x, y, o[4], o[5])
             elif c in ("manor", "temple"): self.manor(x, y, o[4], o[5], c == "temple")
             elif c == "shed": self.shed(x, y)
+            elif c == "sign": self.signpost(cx, by, o[5])
             elif c == "gate5": self.windgate(x, y, o[4])
             elif c == "L": self.logs(x * T, by)
             elif c == "i": self.palisade(x * T, by)
@@ -766,7 +799,7 @@ class CBaker(Baker):
             elif c == "C": self.tent(x * T, by, self.tentc)
             elif c == "F": self.campfire(x * T, by)
             elif c == "O": self.fountain(x, y)
-            if c in "fpuoPUQlsCiS": self.own(y, before, w)
+            if c == "sign" or c in "fpuoPUQlsCiS": self.own(y, before, w)
 
     def over(self, img):
         """第 r 列物件高出自己那格的部分：遮住站在後面（上方）的人。回傳 RGBA，依列往右排不下，故以列分頁直排。"""
@@ -790,7 +823,7 @@ def make(name, out):
     assert len({len(r) for r in rows}) == 1, (name, [len(r) for r in rows])
     keep = dict(RAMP)
     for k, v in d.get("swap", {}).items(): RAMP[k] = RAMP[v]
-    b = CBaker(rows, d["seed"]); b.lean = d.get("lean", 0); b.tentc = d.get("tent", "canvasb")
+    b = CBaker(rows, d["seed"]); b.lean = d.get("lean", 0); b.tentc = d.get("tent", "canvasb"); b.signs = d.get("signs", [])
     b.build(d["build"])
     for f in d.get("flags", []): b.bunting(*f)
     im = b.image(); RAMP.update(keep)

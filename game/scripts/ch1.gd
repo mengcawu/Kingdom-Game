@@ -50,7 +50,7 @@ func setup(_team := {}) -> void:
 	st.load_map("ch1")
 	for a in [["lorn", 3, 12], ["neo", 2, 13], ["gray", 4, 13]]:
 		st.add_unit(a[0], Vector2i(a[1], a[2])).items = ["potion"]
-	for e in [["bandit", 11, 9, []], ["bandit", 13, 8, []], ["archer", 14, 10, []], ["bandit", 17, 7, ["potion"]], ["archer", 20, 7, []], ["bandit", 20, 5, []]]:
+	for e in [["bandit", 11, 9, []], ["bandit", 13, 8, []], ["archer", 14, 10, []], ["bandit", 17, 7, ["potion"]], ["archer", 20, 7, []], ["bandit", 20, 5, []], ["bandit", 9, 7, []], ["bandit", 19, 7, []], ["archer", 22, 6, []]]:
 		st.add_unit(e[0], Vector2i(e[1], e[2]), 1).items = e[3]
 	var b = st.add_unit("brugg", Vector2i(18, 5), 1)
 	b.hold = true
@@ -85,7 +85,7 @@ func intro() -> void:
 func hint(u) -> String:
 	if u == null:
 		return "點選要行動的同伴，再點地圖空處可以開系統選單" if st.turn == 1 else "點敵人可以看他的移動與攻擊範圍，再點一次看他的狀態"
-	return {"lorn": "淡色是能走到的地方，點一格移動過去；紅色是打得到的敵人", "neo": "尼奧的騎槍可以隔一格攻擊，拿短兵器的敵人就無法反擊",
+	return {"lorn": "白色是能走到的地方，點一格移動過去；紅色是打得到的敵人", "neo": "尼奧的騎槍可以隔一格攻擊，拿短兵器的敵人就無法反擊",
 		"gray": "葛雷防禦最高，讓他站在前面，替大家擋下攻擊"}.get(u.id, "")
 
 

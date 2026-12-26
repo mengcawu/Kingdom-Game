@@ -10,12 +10,12 @@ const BARREL := Vector2i(21, 2)
 const LADDERS := {3: 6, 6: 16}  # 回合 → 雲梯架在哪一欄
 ## 援兵：回合 → [兵種, 進場的格子, 等級, 路線]；都從南邊的山路上來
 const WAVES := {
-	3: [["merc", Vector2i(5, 19), 7, "climb"], ["merc", Vector2i(6, 19), 7, "climb"]],
-	5: [["heavy", Vector2i(8, 19), 9, ""], ["heavy", Vector2i(9, 19), 9, ""]],
+	3: [["merc", Vector2i(5, 19), 7, "climb"], ["merc", Vector2i(6, 19), 7, "climb"], ["rabble", Vector2i(8, 19), 7, ""]],
+	5: [["heavy", Vector2i(8, 19), 9, ""], ["heavy", Vector2i(9, 19), 9, ""], ["rabble", Vector2i(7, 19), 8, ""], ["rabble", Vector2i(6, 19), 8, ""]],
 	6: [["merc", Vector2i(17, 19), 9, "climb"], ["merc", Vector2i(16, 19), 9, "climb"], ["mage", Vector2i(8, 19), 9, ""]],
-	8: [["merc", Vector2i(6, 19), 9, "climb"], ["merc", Vector2i(8, 19), 9, ""], ["archer", Vector2i(9, 19), 9, ""]],
+	8: [["merc", Vector2i(6, 19), 9, "climb"], ["merc", Vector2i(8, 19), 9, ""], ["archer", Vector2i(9, 19), 9, ""], ["rabble", Vector2i(7, 19), 9, ""]],
 }
-const MAX_FOES := 13
+const MAX_FOES := 17
 
 var vs := ""  # 正在和盧西安交手的人
 
@@ -136,7 +136,8 @@ func setup(team := {}) -> void:
 		if u.items.is_empty():
 			u.items = ["potion"]
 	for e in [["bandit", 8, 15, 7, []], ["merc", 9, 15, 7, []], ["merc", 7, 16, 7, ["potion2"]], ["merc", 8, 17, 7, []], ["bandit", 14, 15, 7, ["potion"]],
-			["archer", 6, 16, 7, []], ["archer", 13, 15, 7, ["potion"]], ["mage", 8, 18, 7, ["potion2"]], ["friar", 7, 18, 7, []], ["lucian", 10, 16, 10, ["potion2"]]]:
+			["archer", 6, 16, 7, []], ["archer", 13, 15, 7, ["potion"]], ["mage", 8, 18, 7, ["potion2"]], ["friar", 7, 18, 7, []], ["lucian", 10, 16, 10, ["potion2"]],
+			["rabble", 10, 14, 7, []], ["rabble", 9, 16, 7, []], ["rabble", 12, 14, 7, ["potion"]]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.train(e[3])
 		u.items = e[4]

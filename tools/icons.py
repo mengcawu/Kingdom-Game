@@ -86,6 +86,35 @@ def save(p):  # 闔上的書
     p.poly((4.4, 3), (18, 2), (20, 4), (20, 21), (6.4, 22.4), (4.4, 20.4)); p.line(6, 19.4, 20, 18.2, .9, 0); p.line(7.6, 3.4, 7.6, 19, .8, 0); p.poly((13.6, 6), (17, 10), (13.6, 14.4), (10.2, 10.6), on=0); p.disc(13.6, 10.2, 1.3)
 
 
+def bed(p):  # 旅店：床與月亮
+    p.box(2, 9, 4.4, 21); p.box(2, 15, 22, 18.4); p.box(19.6, 15, 22, 21); p.poly((5.4, 14), (5.4, 11), (11, 11), (11, 14)); p.poly((12, 14), (12, 11.6), (20, 11.6), (22, 14))
+    p.disc(16.4, 5.6, 4.2); p.disc(18.4, 4.4, 3.6, 0)
+def sun(p):  # 教堂：聖輪
+    for k in range(8): a = k * np.pi / 4; p.line(12 + 5 * np.cos(a), 12 + 5 * np.sin(a), 12 + 11 * np.cos(a), 12 + 11 * np.sin(a), 2.4 if k % 2 == 0 else 1.4)
+    p.disc(12, 12, 7); p.disc(12, 12, 5, 0); p.disc(12, 12, 3)
+def coin(p, x, y, r): p.disc(x, y, r); p.disc(x, y, r - 1.3, 0); p.disc(x, y, r - 2.2)
+def buy(p):  # 錢幣換進來：箭頭向下
+    for x, y in ((7, 6.4), (16.5, 5.4)): coin(p, x, y, 4.6)
+    p.box(10, 10.4, 14, 16); p.poly((5.6, 15), (18.4, 15), (12, 22.4))
+def sell(p):
+    for x, y in ((7, 17.6), (16.5, 18.6)): coin(p, x, y, 4.6)
+    p.box(10, 8, 14, 13.6); p.poly((5.6, 9), (18.4, 9), (12, 1.6))
+def give(p):  # 兩手相遞
+    p.poly((2, 6), (15, 6), (15, 2.4), (22, 8), (15, 13.4), (15, 10), (2, 10)); p.poly((22, 14), (9, 14), (9, 10.8), (2, 16.2), (9, 21.6), (9, 18), (22, 18))
+def leave(p):  # 門與箭頭
+    p.poly((3, 1.8), (13.6, 1.8), (13.6, 22.2), (3, 22.2)); p.poly((5, 4), (11.6, 4), (11.6, 20), (5, 20), on=0); p.poly((5, 4), (9.6, 6.4), (9.6, 22), (5, 20)); p.poly((12, 10), (17, 10), (17, 6.4), (23, 12), (17, 17.6), (17, 14), (12, 14))
+def load(p):  # 翻開的書
+    for s in (-1, 1): p.poly((12 + s * .8, 6), (12 + s * 5, 4), (12 + s * 10.6, 5), (12 + s * 10.6, 19), (12 + s * 5, 18), (12 + s * .8, 20.4))
+    for s in (-1, 1):
+        for y in (8.6, 11.6, 14.6): p.line(12 + s * 3, y, 12 + s * 8.6, y - .2, .9, 0)
+def revive(p):  # 展開的雙翼
+    for s in (-1, 1): p.poly((12 + s * 1.4, 9), (12 + s * 5, 4), (12 + s * 11, 2.4), (12 + s * 10.4, 7), (12 + s * 9.4, 11), (12 + s * 7.4, 14.6), (12 + s * 4.6, 17), (12 + s * 1.4, 17.6)); p.line(12 + s * 4, 12, 12 + s * 9.6, 7.4, .9, 0); p.line(12 + s * 4, 14.6, 12 + s * 8.6, 11.4, .9, 0)
+    p.disc(12, 4.6, 2.6); p.poly((10.8, 8), (13.2, 8), (13.4, 22.4), (10.6, 22.4))
+def promo(p):  # 星與雙層臂章
+    p.poly(*[(12 + (6.4 if k % 2 == 0 else 2.8) * np.sin(k * np.pi / 5), 7.4 - (6.4 if k % 2 == 0 else 2.8) * np.cos(k * np.pi / 5)) for k in range(10)])
+    for y in (0, 4.6): p.poly((12, 12.6 + y), (20.6, 17 + y), (20.6, 19.4 + y), (12, 15.4 + y), (3.4, 19.4 + y), (3.4, 17 + y))
+
+
 RAMP_G = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in "3a1c08 6a3a10 96580f c07c1c e0a030 f4c452 fce07e fff2b8 fffce8".split()], float)
 BAY = np.array([[0, 2], [3, 1]]) / 4 - .375
 
@@ -147,6 +176,6 @@ if __name__ == "__main__":
     badge(potion, BLUE, 28, 24, 20).save(U + "ic_potion.png")
     badge(ether, BLUE, 28, 24, 20).save(U + "ic_ether.png")
     # 指令圖示：能用＝藍底，不能用＝紅底（檔名加 _x）
-    for k, f in dict(atk=atk, magic=magic, steal=steal, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save).items():
+    for k, f in dict(atk=atk, magic=magic, steal=steal, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save, buy=buy, sell=sell, give=give, leave=leave, load=load, revive=revive, promo=promo, equip=armor).items():
         badge(f, BLUE, 44, 44, 34).save(U + f"m_{k}.png")
         badge(f, RED, 44, 44, 34).save(U + f"m_{k}_x.png")

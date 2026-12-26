@@ -600,7 +600,7 @@ func _draw_reward() -> void:
 
 func _draw_ask() -> void:
 	G.panel(self, Rect2(4, 196, 504, 88))
-	G.text(self, Vector2(100, 210), qa.s.left(int(qa.t * 30)), 16)
+	G.text(self, Vector2(100 if ResourceLoader.exists("res://assets/portraits/%s.webp" % qa.who) else 24, 210), qa.s.left(int(qa.t * 30)), 16)
 	for i in 2:
 		var r := _ask_rect(i)
 		G.box(self, "k_btn_on" if i == qa.i else "k_btn", r.grow_individual(6, 1, 6, 1), Vector2(16, 12))

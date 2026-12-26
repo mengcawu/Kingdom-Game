@@ -8,8 +8,8 @@ const STONE := Vector2i(6, 5)  # 西側孤單的立石：父親十年前留下�
 const GATE := Vector2i(17, 4)
 ## 援兵：回合 → [兵種, 進場的格子, 從哪個方向走進來, 等級]
 const WAVES := {
-	4: [["merc", Vector2i(27, 7), Vector2i(1, 0), 9], ["merc", Vector2i(27, 8), Vector2i(1, 0), 9]],
-	6: [["merc", Vector2i(27, 14), Vector2i(1, 0), 9], ["hunter", Vector2i(27, 15), Vector2i(1, 0), 9], ["heavy", Vector2i(27, 13), Vector2i(1, 0), 9]],
+	4: [["merc", Vector2i(27, 7), Vector2i(1, 0), 9], ["merc", Vector2i(27, 8), Vector2i(1, 0), 9], ["rabble", Vector2i(27, 6), Vector2i(1, 0), 9]],
+	6: [["merc", Vector2i(27, 14), Vector2i(1, 0), 9], ["hunter", Vector2i(27, 15), Vector2i(1, 0), 9], ["heavy", Vector2i(27, 13), Vector2i(1, 0), 9], ["rabble", Vector2i(26, 14), Vector2i(1, 0), 9], ["rabble", Vector2i(26, 15), Vector2i(1, 0), 9]],
 }
 
 var vs := ""  # 正在和祭司交手的人
@@ -160,7 +160,8 @@ func setup(team := {}) -> void:
 	w.train(9)
 	w.items = ["potion"]
 	for e in [["merc", 9, 11, 8, ["potion"]], ["merc", 8, 10, 8, []], ["heavy", 9, 9, 8, ["potion2"]], ["mage", 8, 8, 8, []], ["friar", 9, 7, 8, ["potion2"]],
-			["hunter", 14, 12, 8, ["potion"]], ["hunter", 12, 8, 8, []], ["merc", 25, 6, 8, []], ["merc", 25, 7, 8, ["potion"]], ["mage", 27, 7, 8, []], ["dusk", 27, 6, 11, ["potion2"]]]:
+			["hunter", 14, 12, 8, ["potion"]], ["hunter", 12, 8, 8, []], ["merc", 25, 6, 8, []], ["merc", 25, 7, 8, ["potion"]], ["mage", 27, 7, 8, []], ["dusk", 27, 6, 11, ["potion2"]],
+			["rabble", 10, 12, 8, []], ["rabble", 9, 13, 8, ["potion"]], ["rabble", 24, 7, 8, []], ["rabble", 26, 5, 8, []]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.train(e[3])
 		u.items = e[4]
@@ -236,7 +237,7 @@ func _event(n: int) -> void:
 	if n == 2:
 		await _talk([["fio", "風在轉向。……下一刻，會有一陣大的。"]])
 	elif n == 3 and st.find("fio"):
-		await _talk([["fio", "來了。風起的時候，它會把我的聲音帶得更遠。"]])
+		await _talk([["fio", "來了。風起的時候，它會把力氣借給我。"]])
 	if n == 6 and st.find("dusk"):
 		st.find("dusk").hold = false
 		st.find("dusk").awake = true

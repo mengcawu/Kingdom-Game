@@ -376,7 +376,7 @@ func _ch5(DBS) -> void:
 	s2.load_map("ch5")
 	c2.dress()
 	s2.restore(JSON.parse_string(JSON.stringify(st.snapshot())))
-	check(s2.find("chip").wpn == "巴洛的獵刀" and s2.find("fio").art == "monk" and s2.units.filter(func(u): return u.way == "gate").size() == 4, "讀檔後兵器、借用的圖、敵人路線都還在")
+	check(s2.find("chip").wpn == "巴洛的獵刀" and s2.find("fio").art == "monk" and s2.units.filter(func(u): return u.way == "gate").size() == 6, "讀檔後兵器、借用的圖、敵人路線都還在")
 	s2.queue_free()
 	var p: Dictionary = st.party()
 	check(p.has("fio") and not p.has("warden") and p.size() == 7, "過關後菲歐入隊，守風人留下")

@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## 片頭動畫與標題畫面。片頭任意鍵可略過；最後 3.4 秒已經是選單畫面，標題和按鈕在音樂的最後一擊浮出來
 
+const Town := preload("res://scripts/town.gd")
 const FILM_END := 25.375  # 片頭裡切到選單畫面的時間
 
 var c := Node2D.new()
@@ -10,7 +11,8 @@ var film := false  # 開遊戲時先放片頭
 var ui := 0.0  # 標題與按鈕浮現的程度
 var flash := 0.0
 var i := 0
-var sub := false  # 正在選章節
+var sub := false  # 正在選章節或記錄
+var slots: Array = []  # 選了「讀取進度」時：自動記錄加四個手動記錄
 var has := false
 var fade := 1.0
 var t := 0.0
@@ -87,14 +89,16 @@ func _process(d: float) -> void:
 
 
 func _rect(k: int) -> Rect2:
-	return Rect2(28, 180 + k * 30, 144, 26) if not sub else Rect2(28, 134 + k * 27, 168, 25)
+	return Rect2(28, 180 + k * 30, 144, 26) if not sub else Rect2(28, 134 + k * 27, 168 if slots.is_empty() else 236, 25)
 
 
 func _labels() -> Array:
+	if sub and not slots.is_empty():
+		return slots.map(func(d): return "%s　%s %s" % [d.s, d.x, d.get("r", "")])
 	return ["第一章　山道", "第二章　慶典之夜", "第三章　騎士與遺物", "第四章　灰鷹的誓言", "第五章　呼嘯高原"] if sub else ["開始遊戲", "讀取進度", "選擇章節"]
 
 
-## 回傳章節 id；空字串＝讀取進度
+## 回傳章節 id，或要讀的記錄編號（"0" 是自動記錄，"1"～"4" 是旅店裡存的）
 func pick() -> String:
 	while true:
 		var e: Dictionary = await G.inp
@@ -118,17 +122,22 @@ func pick() -> String:
 			G.sfx("cursor")
 		elif e.k == "back" and sub:
 			sub = false
-			i = 2
+			i = 2 if slots.is_empty() else 1
 			G.sfx("cancel")
 		elif e.k == "ok" and (not e.mouse or h >= 0):
 			if e.mouse:
 				i = h
 			G.sfx("ok")
+			if sub and not slots.is_empty():
+				if slots[i].on:
+					return str(slots[i].n)
+				continue
 			if sub:
 				return "ch%d" % (i + 1)
-			if i < 2:
-				return ["ch1", ""][i]
+			if i == 0:
+				return "ch1"
 			sub = true
+			slots = Town.slot_rows(true) if i == 1 else []
 			i = 0
 	return ""
 
@@ -141,7 +150,7 @@ func _scale(k: int) -> float:
 func _paint_bt() -> void:
 	bt.modulate.a = ui
 	for k in _labels().size():
-		var on: bool = sub or k != 1 or has
+		var on: bool = slots[k].on if sub and not slots.is_empty() else sub or k != 1 or has
 		var r := _rect(k)
 		var z := _scale(k)
 		bt.draw_set_transform(r.get_center() * (1 - z), 0, Vector2(z, z))
@@ -175,7 +184,7 @@ func _paint_ui() -> void:
 		c.draw_rect(Rect2(0, 270 + k * 3, 512, 3), Color(0.03, 0.025, 0.05, ui * (0.16 + 0.09 * k)))
 	for k in _labels().size():
 		var r := _rect(k)
-		var on: bool = sub or k != 1 or has
+		var on: bool = slots[k].on if sub and not slots.is_empty() else sub or k != 1 or has
 		var z := _scale(k)
 		c.draw_set_transform(r.get_center() * (1 - z), 0, Vector2(z, z))
 		G.text(c, r.position + Vector2(0, r.size.y / 2 - 8), _labels()[k], 16, Color(G.PAPER if on else Color8(96, 90, 88), ui), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)

@@ -33,7 +33,7 @@ func _run() -> void:
 				var a = await _play(pre, team.duplicate(true))
 				var won: bool = a[0] == "win"
 				if won:
-					team = a[1].party()
+					team = _town(pre, a[1])
 				a[1].queue_free()
 				if won:
 					break
@@ -59,12 +59,28 @@ func _run() -> void:
 	quit()
 
 
+## 打完一章，讓電腦進城：復活、轉職、買裝備
+func _town(id: String, st) -> Dictionary:
+	var t = load("res://scripts/town.gd").new()
+	t.open({"chapter": "ch%d" % (int(id.substr(2)) + 1), "party": st.party(), "gold": st.gold + load("res://scripts/main.gd").reward(id)})
+	t.auto()
+	purse = t.gold
+	var p: Dictionary = t.pack(false).party
+	t.close()
+	t.free()
+	return p
+
+
+var purse := 0
+
+
 func _play(id: String, team: Dictionary) -> Array:
 	var st = load("res://scripts/stage.gd").new()
 	root.add_child(st)
 	var ch = load("res://scripts/%s.gd" % id).new()
 	ch.st = st
 	st.chapter = ch
+	st.gold = purse if not team.is_empty() else 0
 	ch.setup(team)
 	st.turn_cap = 40  # 電腦卡住就算輸
 	return [await st.run(), st]
