@@ -21,10 +21,12 @@ Godot 4.4.1（Compatibility 渲染器）。基準解析度 512×288，地圖格 
 - 操作流程（選取框、Esc、狀態、射程）：`godot --headless --path game -s tests/control.gd`
 - 完整流程（含動畫，電腦代打）：`godot --headless --path game -s tests/playthrough.gd -- ch1`（ch1 會接著玩到最後一章；ch3 只玩第三章）
 - 平衡：`godot --headless --path game -s tests/balance.gd -- 20 ch2`（電腦代打 20 場的勝率；第二、三章先代打前面的章節取得隊伍）
+- 城鎮操作：`godot --headless --path game -s tests/town_shots.gd -- 輸出資料夾 street|inn|weapon|item|church`（用 xvfb 跑會另存截圖）
 - 截圖：`xvfb-run -a godot --path game --rendering-driver opengl3 -s tests/shots.gd -- 輸出資料夾 title|map|battle|bow|camp|cliff|day|night|fight2|out2|ttl|dawn|wood|steal|holy|wave|out3|sub|knife`
 - 匯出：`godot --headless --path game --export-release Web 輸出/index.html`，再把 `index.wasm` 壓成 `index.wasm.gz`（`web/shell.html` 讀壓縮檔）；`--export-release Windows 檔名.exe`
 - 介面素材重做：`tools/stage_assets.py`
 
 ## 存檔
-`user://save.json` 只有一份，兩種內容：章節開頭（`start: true`，含 `party` 隊伍與 `story` 劇情旗標）和戰鬥中（每回合開頭）。破關就寫入下一章的開頭；下一章還沒做的時候，標題的「繼續遊戲」不能選，檔案會留著，等該章登記進 `main.gd` 就能接著玩。
+手動記錄在 `user://slot1.json`～`slot4.json`，只能在城鎮的旅店存；`town: true` 代表人在城鎮，另有 `gold`。
+`user://save.json` 是自動記錄，兩種內容：章節開頭（`start: true`，含 `party` 隊伍與 `story` 劇情旗標）和戰鬥中（每回合開頭）。破關就寫入下一章的開頭；下一章還沒做的時候，標題的「繼續遊戲」不能選，檔案會留著，等該章登記進 `main.gd` 就能接著玩。
 第二章的劇情旗標：`story.mask`（妮可撿到蒙面布，第四章對白會用到）。第三章：`story.vera_beaten`（擊退薇拉，而不是撐到起霧）。

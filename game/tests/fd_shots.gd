@@ -42,6 +42,10 @@ func _go() -> void:
 			await _load("ch3")
 			st.hud.phase(0, 7, "再撐 2 回合")
 			await snap("phase", 96, 4)
+		"look":  # look 章 x y：看某一處的小人物
+			await _load(o[2])
+			st.cam = st._clamp(st.center_of(Vector2i(int(o[3]), int(o[4]))))
+			await snap("look_%s_%s" % [o[2], o[3]], 7, 6)
 		"move":
 			await _load("ch1")
 			var u = st.find("lorn")
