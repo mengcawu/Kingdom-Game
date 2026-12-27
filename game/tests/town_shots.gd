@@ -85,6 +85,8 @@ func _go() -> void:
 			await key("ok", Vector2i.ZERO, 20)
 			await shot(part)
 			await key("ok", Vector2i.ZERO, 60)
+			if "蓋掉" in town.st.hud.qa.get("s", ""):  # 這台跑過測試，第一格已有記錄
+				await key("ok", Vector2i.ZERO, 60)
 			check(G.load_save(1).get("town", false) and int(G.load_save(1).gold) == 900, "旅店記錄在第一格")
 			await right()
 			await key("ok", Vector2i.ZERO, 20)
