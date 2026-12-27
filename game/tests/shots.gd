@@ -555,6 +555,7 @@ func _ch5(part: String) -> void:
 			ch.prologue()
 		else:
 			st.story["carve"] = true
+			st.story["ted"] = true
 			ch.epilogue()
 		for i in 40:
 			await sec(1.0)
