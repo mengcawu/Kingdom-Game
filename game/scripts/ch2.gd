@@ -149,7 +149,7 @@ func setup(team := {}) -> void:
 	if not st.absent("gray", team):
 		st.reserve["gray"] = team.get("gray", {})
 	for e in [["militia", 17, 10, []], ["guard", 18, 12, ["potion"]], ["bowman", 11, 10, []], ["guard", 14, 4, []], ["guard", 14, 16, ["potion"]], ["bowman", 9, 9, []], ["militia", 9, 11, []], ["guard", 12, 5, []],
-			["militia", 12, 11, []], ["militia", 6, 10, ["potion"]], ["militia", 6, 16, []]]:
+			["militia", 7, 11, []], ["militia", 6, 10, ["potion"]], ["militia", 6, 16, []]]:
 		var u = st.add_unit(e[0], Vector2i(e[1], e[2]), 1)
 		u.items = e[3]
 	for y in [10, 11]:  # 城門守衛：站在門口，有人進入攻擊範圍才動
