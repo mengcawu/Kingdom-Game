@@ -701,10 +701,7 @@ func _paint(c: Node2D) -> void:
 		var r := _icon(i)
 		var on: bool = i == bar.i
 		var z := 1.0 + 0.06 * sin(_t * 5.0) if on and bar.on else 1.0
-		if on and bar.on:
-			G.box(c, "k_glow", r.grow(9), Vector2(30, 30))
-		var q := r.size * z
-		c.draw_texture_rect(G.tex("ui/m_" + MENU[shop][i][0]), Rect2(r.get_center() - q / 2, q), false, Color.WHITE if bar.on or on else Color(0.5, 0.5, 0.56))
+		G.hexbtn(c, "m_" + MENU[shop][i][0], r.get_center(), 54.0 * z, Color.WHITE if bar.on or on else Color(0.5, 0.5, 0.56), 0.75 + 0.25 * sin(_t * 5.0) if on and bar.on else 0.0, fmod(_t, 2.4) / 0.5 if on and bar.on else 0.0)
 	var s: String = MENU[shop][bar.i][1]
 	G.text(c, Vector2(_icon(0).position.x - 60, 246), s, 16, G.GOLD)
 	if not left.is_empty():
@@ -763,7 +760,7 @@ func _paint_left(c: Node2D) -> void:
 			G.text(c, r.position + Vector2(74, 5), d.x, 16, col)
 			G.text(c, r.position + Vector2(0, 9), d.get("r", ""), 11, G.LAB, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 6)
 			continue
-		c.draw_texture(G.tex("ui/ic_" + d.ic), r.position + Vector2(2, 0))
+		G.itemic(c, d.ic, r.position + Vector2(17, 12.5))
 		G.text(c, r.position + Vector2(36, 5), d.s, 16, col)
 		G.effect(c, r.position + Vector2(140, 5), d.e[0], d.e[1])
 		G.text(c, r.position + Vector2(0, 5), d.r, 16, G.GOLD if d.on else Color8(200, 90, 74), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 6)

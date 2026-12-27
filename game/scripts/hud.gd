@@ -26,7 +26,7 @@ var lv := {}
 var pops: Array = []
 var stat = null  # 狀態畫面正在看的人
 var _hd: Node2D
-var _ic := Node2D.new()  # 會縮放的圖示（邊緣乾淨的像素縮放）
+var _ic := Node2D.new()  # 會縮放的圖示
 var _top := Node2D.new()  # 蓋在頭像上的框
 var menu_t := 0.0  # 選單打開多久
 var sel_t := 0.0  # 目前這顆選了多久
@@ -54,7 +54,6 @@ func _ready() -> void:
 	ml.add_child(mosaic)
 	_top.draw.connect(_paint_top)
 	add_child(_top)
-	G.crisp(_ic)
 	_ic.draw.connect(_paint_ic)
 	add_child(_ic)
 
@@ -129,7 +128,7 @@ func cross(c: Vector2, items: Array, def := 0) -> int:
 			if items[menu_i].on:
 				got = menu_i
 				if not G.turbo:
-					ghosts.append({"ic": "ui/m_" + items[menu_i].ic, "c": _menu_rect(menu_i).get_center(), "t": 0.0})
+					ghosts.append({"ic": "m_" + items[menu_i].ic, "c": _menu_rect(menu_i).get_center(), "t": 0.0})
 				G.sfx("ok")
 				break
 			G.sfx("cancel")
@@ -370,24 +369,17 @@ func _paint_ic() -> void:
 		var k := lerpf(0.4, 1.0, t)
 		if sel:
 			k *= 1.04 + 0.09 * _breath()
-			var gs := 72.0 * (1.0 + 0.12 * _breath())
-			_ic.draw_texture_rect(G.tex("ui/k_glow"), Rect2(p - Vector2(gs, gs) / 2, Vector2(gs, gs)), false, Color(1, 1, 1, (0.45 + 0.5 * _breath()) * t))
-		else:
-			_ic.draw_rect(Rect2(p - Vector2(19, 19), Vector2(44, 44)), Color(0, 0, 0, 0.30 * t))
-		var r := Rect2(p - Vector2(22, 22) * k, Vector2(44, 44) * k)
-		_ic.draw_texture_rect(G.tex("ui/m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"]), r, false, Color(1, 1, 1, t) if sel else Color(0.80, 0.80, 0.86, t))  # 藍＝能用，紅＝不能用
-		if sel:
-			G.shine(_ic, r.grow(-3 * k), fmod(sel_t, 1.9) / 0.5)
+		G.hexbtn(_ic, "m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"], p, 54.0 * k, Color(1, 1, 1, t) if sel else Color(0.84, 0.84, 0.90, t), (0.50 + 0.5 * _breath()) * t if sel else 0.0, fmod(sel_t, 1.9) / 0.5 if sel else 0.0)  # 藍＝能用，紅＝不能用
 	if not list.is_empty() and list_t >= 0.12:
 		var k := 1.04 + 0.10 * _breath()
 		var p := _list_rect(list_i).position + Vector2(6 + 14, 5 + 12)
-		_ic.draw_texture_rect(G.tex("ui/ic_" + DB.ITEM[list[list_i]].ic), Rect2(p - Vector2(14, 12) * k, Vector2(28, 24) * k), false)
+		G.itemic(_ic, DB.ITEM[list[list_i]].ic, p, 28.0 * k)
 		var bob := 1.5 * sin(Time.get_ticks_msec() / 1000.0 * 6)
 		_ic.draw_texture(G.tex("ui/k_arrow"), _list_rect(list_i).position + Vector2(-7 + bob, 10))
 	for g in ghosts:
 		var q: float = g.t / 0.24
 		var k := 1.13 + 0.55 * ease(q, 0.4)
-		_ic.draw_texture_rect(G.tex(g.ic), Rect2(g.c - Vector2(22, 22) * k, Vector2(44, 44) * k), false, Color(1.3, 1.2, 1.0, 1 - q))
+		G.hexbtn(_ic, g.ic, g.c, 54.0 * k, Color(1.3, 1.2, 1.0, 1 - q))
 
 
 func _paint_top() -> void:
@@ -464,7 +456,7 @@ func _draw_status() -> void:
 	G.stat(self, 352, 117, "RNG", "%d~%d" % u.rng if u.rng[1] > 1 else "1")
 	G.panel(self, Rect2(8, 153, 496, 114))
 	_draw_item(Vector2(20, 159), u.wic, u.wpn, "AP", u.wap)  # 左上兵器、左二防具，其餘是道具；先排左欄再排右欄
-	_draw_item(Vector2(20, 185), "armor", u.arm, "DP", u.adp)
+	_draw_item(Vector2(20, 185), DB.arm_ic(u.arm), u.arm, "DP", u.adp)
 	for i in mini(u.items.size(), 6):
 		var it: Dictionary = DB.ITEM[u.items[i]]
 		_draw_item(Vector2(20 + (i + 2) / 4 * 244, 159 + (i + 2) % 4 * 26), it.ic, it.name, DB.effect(it)[0], DB.effect(it)[1])
@@ -473,7 +465,7 @@ func _draw_status() -> void:
 
 func _draw_item(p: Vector2, ic: String, s: String, lab: String, v: int) -> void:
 	if ic != "":
-		draw_texture(G.tex("ui/ic_" + ic), p)
+		G.itemic(self, ic, p + Vector2(14, 12))
 	G.text(self, p + Vector2(36, 5), s, 16)
 	G.effect(self, p + Vector2(130, 5), lab, v)
 

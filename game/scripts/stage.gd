@@ -718,7 +718,7 @@ func _system() -> bool:
 				return false
 			1:
 				while true:
-					var k: int = await hud.cross(VIEW / 2, [{"ic": "wait", "s": "音樂" + ("開" if G.music else "關"), "on": true}, {}, {}, {"ic": "atk", "s": "戰鬥動畫" + ("開" if G.anim else "關"), "on": true}], 0)
+					var k: int = await hud.cross(VIEW / 2, [{"ic": "music", "s": "音樂" + ("開" if G.music else "關"), "on": true}, {}, {}, {"ic": "anim", "s": "戰鬥動畫" + ("開" if G.anim else "關"), "on": true}], 0)
 					if k == 0:
 						G.toggle_music()
 					elif k == 3:

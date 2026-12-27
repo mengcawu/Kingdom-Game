@@ -189,6 +189,7 @@ func _stage(part: String) -> void:
 		await sec(1.5)
 		await shot("say")
 		return
+	await sec(3.0)  # 等回合字樣與鏡頭歸位，才開始收輸入
 	await hover(st.screen(Vector2i(3, 12)))
 	await shot("map")
 	await ok(st.screen(Vector2i(3, 12)))

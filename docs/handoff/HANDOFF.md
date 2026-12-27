@@ -367,7 +367,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - **寶箱**：矮寬、藍漆、黃銅包角（`tools/chest.py` 手繪，開／關兩張）。
 - **指令**：上攻擊、左魔法、右道具、下待機、右上狀態。站在原地再點自己，或移動後，都會出現；站在原地打得到的敵人可以直接點。魔法目前第一章無人會用，顯示為灰色。
 - **數值寫法（使用者定案）**：能力用英文縮寫＋補零數字，`LV·02 EX·00 DX·008 MV·05 HIT·103 AP·026 EV·008 DP·013`，HP／MP 是條加 `050/050`；裝備與道具寫成「名稱 +AP 014／+DP 006／+HP 030」，不寫中文說明。地形 `A+05 D+00 EV+00 MV1`。用 `G.stat()`、`G.effect()` 畫。DB 的 `ap`／`dp` 是總和，`wap`／`adp` 是兵器、防具各自給的部分。
-- **圖示**：金框＋金色剪影，`tools/icons.py` 自己畫（清單 28×24、選單 44×44），新兵器道具照樣加。**指令圖示：能用＝藍底，不能用＝紅底**（`m_*_x.png`）；清單裡裝備紅底、道具藍底。
+- **圖示（2026-12-27 全面換新，使用者給的質感標準：立體切面金框、有厚度、浮雕徽記）**：`tools/icons_hd.py` → `game/assets/icons/`。指令是六角金框（`G.hexbtn()`），徽記剪影取自 game-icons.net；**能用＝藍底，不能用＝紅底**（`m_*_x.png`）。裝備道具是菱形鋼框、物品凸出框外（`G.itemic()`），物品圖取自 Ravenmore。兩者都是 CC BY 3.0，**上架前必須在遊戲內製作名單列出**（`game/CREDITS.md`）。圖示用 `G.icon()` 取，自帶平滑取樣。DB 的 `ic` 分等級：`sword`／`sword2` 等，2 是高階金飾版；布衣皮甲用 `leather`。
 - **懸崖（字元 r、R）**：代表高低差，地面部隊不能穿越，只能從缺口繞；飛行部隊（`DB.CHAR` 加 `"fly": true`）可越過懸崖與水面，建築城牆一樣擋。畫成天然崖壁（`CBaker.ledge()`），不是人造牆。排地圖時 r 要上下左右相連，斜接會漏出通道。
 - **樹**：一律收在自己那一格內，不可蓋到後排人物的臉，也不可高出移動範圍的亮格。
 - **建築陰影**：`CBaker.cast()` 依建築輪廓往右下投，不可再用寫死的長方形。
@@ -434,7 +434,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 
 **人物（`game/scripts/unit.gd` 著色器）**：提高彩度與反差，外加四分之一像素的黑邊（一個像素太粗，使用者退過）；腳下有落影，站在草地上時草會蓋過鞋底。原圖檔不動。
 
-**介面**：框飾在 `tools/ui_kit.py`，圖示浮雕在 `tools/icons.py`。`G.panel`／`G.box`／`G.bar`／`G.glow_row`／`G.shine` 是共用畫法。選中的按鈕（十字指令、道具、標題）會慢慢放大縮小、背後發光、斜光掃過；按下去放大淡出。
+**介面**：框飾在 `tools/ui_kit.py`，圖示在 `tools/icons_hd.py`。`G.panel`／`G.box`／`G.bar`／`G.glow_row`／`G.shine` 是共用畫法。選中的按鈕（十字指令、道具、標題）會慢慢放大縮小、背後發光、斜光掃過；按下去放大淡出。
 
 測試注意：`playthrough.gd` 會寫存檔，同時跑兩個要各給一個 `XDG_DATA_HOME`，否則互相覆蓋。`project.godot` 的 config/name 仍是舊名，因為存檔資料夾跟著它走；視窗標題在 `main.gd` 設定。
 

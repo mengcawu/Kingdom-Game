@@ -1,5 +1,4 @@
-"""介面圖示：金色剪影＋金框，裝備與戰鬥指令用深紅底、道具與其他指令用深藍底。全部用多邊形自己畫，縮到像素大小。
-輸出 game/assets/ui/ic_*.png：清單用 28×24，指令選單用 44×44（檔名 m_ 開頭）。"""
+"""像素浮雕圖案：只剩城鎮地圖上的店家招牌在用（mapbaker/chapters.py）。介面圖示已改用 icons_hd.py。"""
 import os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -169,13 +168,3 @@ def badge(fn, bg, w, h, n):
     for c in ((0, 0), (0, -1), (-1, 0), (-1, -1)): o[c][3] = 0
     return Image.fromarray(o)
 
-
-if __name__ == "__main__":
-    R = dict(sword=sword, greatsword=greatsword, lance=lance, axe=axe, bigaxe=bigaxe, bow=bow, armor=armor, dagger=dagger, magic=magic)
-    for k, f in R.items(): badge(f, RED, 28, 24, 20).save(U + f"ic_{k}.png")
-    badge(potion, BLUE, 28, 24, 20).save(U + "ic_potion.png")
-    badge(ether, BLUE, 28, 24, 20).save(U + "ic_ether.png")
-    # 指令圖示：能用＝藍底，不能用＝紅底（檔名加 _x）
-    for k, f in dict(atk=atk, magic=magic, steal=steal, item=item, wait=wait, skill=skill, end=end, goal=goal, config=config, save=save, buy=buy, sell=sell, give=give, leave=leave, load=load, revive=revive, promo=promo, equip=armor).items():
-        badge(f, BLUE, 44, 44, 34).save(U + f"m_{k}.png")
-        badge(f, RED, 44, 44, 34).save(U + f"m_{k}_x.png")

@@ -1,6 +1,6 @@
 """遊戲畫面用的雜項素材。用法：stage_assets.py [- 標題字型.ttc 標題]，不給參數只做戰鬥底圖
 battle_bg/<場景>_{base,ped,blur}.webp：戰鬥底圖、加上我方圓台、弓箭橫移鏡頭用的拉線背景。
-ui/：影子、營火四格、標題字（指令與兵器圖示在 icons.py）。"""
+ui/：影子、營火四格、標題字（指令與兵器圖示在 icons_hd.py）。"""
 import sys, os, glob, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
