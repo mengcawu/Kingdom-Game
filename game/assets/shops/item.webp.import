@@ -2,22 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsx6xyyd46jb1"
-path="res://.godot/imported/shop_inn.png-de6b4dffefbe4a65f84fb7fbd0cdad85.ctex"
+uid="uid://xxkhp6n23onq"
+path="res://.godot/imported/item.webp-2e7bb6095b504e7584cf1da5200ad72f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/shop_inn.png"
-dest_files=["res://.godot/imported/shop_inn.png-de6b4dffefbe4a65f84fb7fbd0cdad85.ctex"]
+source_file="res://assets/shops/item.webp"
+dest_files=["res://.godot/imported/item.webp-2e7bb6095b504e7584cf1da5200ad72f.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

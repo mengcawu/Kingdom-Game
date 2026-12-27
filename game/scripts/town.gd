@@ -18,6 +18,7 @@ const MENU := {
 	"church": [["revive", "復活"], ["promo", "轉職"], ["leave", "離開"]]}
 const HELLO := {"inn": "歡迎。要歇一晚，還是把這一路記下來？", "weapon": "刀劍、鎧甲都在牆上，看中哪件儘管說。", "item": "傷藥剛熬好，出門在外，多帶幾瓶總是安心。", "church": "願光照著你們的路。有誰需要幫助嗎？"}
 const KEEPER := {"inn": "dora", "weapon": "shop_weapon", "item": "shop_item", "church": "shop_church"}  # 店主立繪
+const LIGHT := {"inn": [[89, 137, 0.20, 46]], "weapon": [[431, 108, 0.22, 60]], "item": [[346, 50, 0.14, 40]], "church": [[89, 143, 0.12, 30]]}  # 火光：x、y、強度、半徑
 const BAG := 8
 
 var save := {}
@@ -27,6 +28,7 @@ var down := {}
 var st
 var ui := CanvasLayer.new()
 var _hd: Node2D
+var _glow := _make_glow()
 var _t := 0.0
 var shop := ""
 var words := ""
@@ -623,23 +625,36 @@ func _process(delta: float) -> void:
 			c.queue_redraw()
 
 
+func _make_glow() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.set_color(0, Color.WHITE)
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.45, Color(1, 1, 1, 0.32))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 128
+	t.height = 128
+	return t
+
+
 func _paint_bg(c: Node2D) -> void:
 	if shop == "":
 		return
 	c.draw_rect(Rect2(0, 0, 512, 288), Color8(10, 9, 14))
-	c.draw_texture(G.tex("ui/shop_" + shop), Vector2.ZERO)
-	if shop in ["inn", "weapon"]:  # 爐火一明一暗
-		var p := Vector2(69, 112) if shop == "inn" else Vector2(445, 96)
-		var k := 0.05 + 0.03 * sin(_t * 9.0) + 0.02 * sin(_t * 23.0)
-		for r in [30, 20, 11]:
-			c.draw_circle(p, r, Color(1.0, 0.55, 0.2, k))
 
 
 ## 櫃檯後面的人、轉職與復活的立繪（高清）
 func _paint_hd(c: Node2D) -> void:
 	if shop == "":
 		return
-	if KEEPER.has(shop) and left.is_empty() and right.is_empty():
+	c.draw_texture_rect(G.tex("shops/" + shop), Rect2(0, 0, 512, 176), false)
+	for l in LIGHT[shop]:  # 爐火、燭光一明一暗
+		var a: float = l[2] * (1.0 + 0.30 * sin(_t * 7.0 + l[0]) + 0.18 * sin(_t * 17.0 + l[1]))
+		c.draw_texture_rect(_glow, Rect2(l[0] - l[3], l[1] - l[3], l[3] * 2, l[3] * 2), false, Color(1.0, 0.62, 0.26, a))
+	if KEEPER.has(shop) and left.is_empty() and right.is_empty() and fx.is_empty():
 		var b := G.tex("busts/" + KEEPER[shop])
 		var z := b.get_size() / 4.2
 		c.draw_texture_rect_region(b, Rect2(256 - z.x / 2, 176 - z.y, z.x, z.y), Rect2(Vector2.ZERO, b.get_size()))

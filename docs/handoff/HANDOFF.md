@@ -456,7 +456,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - 戰鬥大畫面敵人較大（`battle.gd` 的 `BIG`）。沒有碎片特效，受擊保留震退。
 - 敵人增加約五成，用較弱的 militia／squire／rabble（借 guard／merc 的圖）。援兵上限看各章 `MAX_FOES`。改數量後跑 `tests/balance.gd`，代打勝率目標八成五以上。
 
-**城鎮（`game/scripts/town.gd`，地圖在 mapbaker 的 `town`，店內圖 `tools/shop_bg.py`）**
+**城鎮（`game/scripts/town.gd`，地圖在 mapbaker 的 `town`，店內圖 `tools/shop_bg_hd.py`）**
 - 每章打完進城鎮：旅店（狀態、四格存檔、讀取）、武器店、道具店、教堂（復活、轉職），走到街尾出發。
 - 倒下的人帶 `down`，要付等級 ×15 金幣才會復活，否則下一章不上場（`stage.absent()`）。
 - 金錢：打倒敵人等級 ×8，頭目 ×40，過關另有 100 ×（章數＋1）。商品依章節列在 `DB.SHOP`。
@@ -464,7 +464,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - 標題的「讀取進度」列自動記錄與四格手動記錄。
 - 測試：`tests/town_shots.gd`（操作＋截圖）、`tests/fd_shots.gd`（回合文字、補血、戰鬥逐格圖）。
 
-**等使用者**：四間店的室內背景（提示詞 `SHOP_BG_PROMPTS.md`，2026-12-27）。旅店窗外是白天（使用者指定）；收到前先用程式畫的 `ui/shop_*.png`。
+**店內背景（完成，2026-12-27）**：使用者的 FLOW 手繪圖（提示詞 `SHOP_BG_PROMPTS.md`，縮圖在 `assets/shops/`，原圖在雲端「店主NPC」），由 `tools/shop_bg_hd.py` 裁成 512×176 的三倍並壓暗，窗與火維持原亮度；火光閃動位置在 `town.gd` 的 `LIGHT`。旅店窗外是白天（使用者指定）。新店照同一套提示詞做，附武器店背景當第二張圖。
 
 **已定案**：小人物維持原本比例，不做方形化（使用者看過對照圖後決定，2026-12-26），不要再提。
 
