@@ -471,4 +471,6 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 
 使用者要全員大頭照拉遠到腰部。**比例模板**是使用者認可的洛恩：`docs/handoff/assets/portraits/waist/00_scale_template_lorn.webp`。量出的標準（佔圖高／寬）：頭頂 12%、眼睛 30%、下巴 44%、肩頂 52%、腰帶 94%；頭高 32%；肩寬 53%。每人用「模板＋大頭照＋三視圖」編輯產出，不要只靠文字限制頭身（試過，頭會放大填滿上方）。
 
+已完成：洛恩、尼奧（`02_neo.webp`）。去背與裁切用 `tools/bust_waist.py`，會把每個人的臉縮到和洛恩一樣大（產圖鏡頭稍近沒關係，只要圖的下緣到腰）。切線有 A 肚臍上方、B 上腹兩版，等使用者選。
+
 等全員到齊再一起換進遊戲，避免新舊混用：`tools/bust.py` 的 `M` 改新座標（洛恩為 255, 903, 1030，以 2048 計）、`FACE` 改 72，已試過，顯示正常。介面小方格頭像（`assets/portraits`）仍用舊的大頭照。
