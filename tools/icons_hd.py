@@ -1,5 +1,5 @@
 """高清介面圖示（取代舊的像素圖示）。輸出 game/assets/icons/。
-指令 m_*：立體切面六角金框＋浮雕金徽記，藍底＝能用、紅底（_x）＝不能用。徽記剪影來自 game-icons.net（CC BY 3.0）。
+指令 m_*：立體切面方形金框＋浮雕金徽記，藍底＝能用、紅底（_x）＝不能用。徽記剪影來自 game-icons.net（CC BY 3.0）。
 裝備道具 ic_*：菱形金框底板，物品凸出框外。物品圖來自 Ravenmore Icon Pack（CC BY 3.0），素材在 docs/handoff/assets/icons/。
 加新指令：把 512×512 白色剪影接在 emblems.png 後面（一列六個），名字加進 K；加新物品：圖放 items/，加進 I。
 python3 tools/icons_hd.py [對照圖輸出路徑]"""
@@ -58,12 +58,12 @@ def place(m,W,H,cx,cy,bw,bh):
     M=np.zeros((H,W)); oy,ox=int(cy-a.shape[0]/2),int(cx-a.shape[1]/2); M[oy:oy+a.shape[0],ox:ox+a.shape[1]]=a; return M
 def fin(im,al,w,h): return Image.fromarray(np.dstack([np.clip(im,0,255),al*255]).astype('uint8'),'RGBA').resize((w,h),Image.LANCZOS)
 BLUE=((44,78,168),(8,13,44),(90,130,220)); RED=((150,32,30),(38,5,10),(220,90,70)); BROWN=((104,40,34),(34,10,14),(170,90,70)); NAVY=((46,72,140),(12,18,48),(110,140,210))
-HX=[k*np.pi/3 for k in range(6)]; DM=[np.pi/4+k*np.pi/2 for k in range(4)]
+SQ=[k*np.pi/2 for k in range(4)]; DM=[np.pi/4+k*np.pi/2 for k in range(4)]
 def shade(t): return .56-.33*np.sin(t)-.12*np.cos(t)
 def cmd(a):
-    k,x=a; N=192*Q; cx=N/2; R=N*.405; cy=N*.475; im,al,ia=frame(N,N,cx,cy,R,HX,N*.072,N*.062,GOLD,RED if x else BLUE,shade)
+    k,x=a; N=192*Q; cx=N/2; R=N*.415; cy=N*.465; im,al,ia=frame(N,N,cx,cy,R,SQ,N*.072,N*.062,GOLD,RED if x else BLUE,shade)
     i=K.index(k); m=np.asarray(Image.open(SRC+'emblems.png').crop((i%6*512,i//6*512,i%6*512+512,i//6*512+512)),float)/255
-    b=N*.50; M=place(m,N,N,cx,cy,b,b)
+    b=N*.575; M=place(m,N,N,cx,cy,b,b)
     if x: im=emboss(im,al,M,GOLD,cy,R,2.2*Q,.30,.58)
     else: im=emboss(im,al,M,GOLD,cy,R,2.2*Q,.42,.92)
     sh=nd.gaussian_filter(np.roll(al,(6*Q,0),(0,1)),4*Q)*.55; im=im*np.where(al>0,1,0)[...,None]; al=np.maximum(al,sh)
@@ -94,8 +94,8 @@ I=[("sword","sword",BROWN,slim(.62)),("sword2","upg_sword",BROWN,slim(.62)),("gr
    ("magic","wand",BROWN,None),("magic2","upg_wand",BROWN,None),("axe","axe",BROWN,None),("bigaxe","axeDouble",BROWN,None),("hammer","hammer",BROWN,None),
    ("armor","armor",BROWN,None),("armor2","upg_armor",BROWN,None),("leather","armor",BROWN,tint(.07,.62,.95)),
    ("potion","potionRed",NAVY,None),("potion2","potionGreen",NAVY,None),("potion3","potionRed",NAVY,tint(.78,.70,1.0,.25)),("ether","potionBlue",NAVY,None)]
-def glow():   # 選中時背後的六角金光
-    N=256; d,_=poly(N,N,N/2,N/2,N*.27,HX); a=np.where(d>0,1,np.exp(np.minimum(d,0)/(N*.055))); y,x=np.mgrid[0:N,0:N]; a=a*cl((N/2-np.hypot(x-N/2,y-N/2))/(N*.12))
+def glow():   # 選中時背後的方形金光
+    N=256; d,_=poly(N,N,N/2,N/2,N*.285,SQ); a=np.where(d>0,1,np.exp(np.minimum(d,0)/(N*.055))); y,x=np.mgrid[0:N,0:N]; a=a*cl((N/2-np.hypot(x-N/2,y-N/2))/(N*.12))
     col=np.stack([np.full((N,N),255.),170+70*a**2,50+110*a**3],-1); fin(col,a*.95,N,N).save(OUT+'glow.png')
 if __name__=="__main__":
     os.makedirs(OUT,exist_ok=True); glow()

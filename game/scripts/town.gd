@@ -701,7 +701,7 @@ func _paint(c: Node2D) -> void:
 		var r := _icon(i)
 		var on: bool = i == bar.i
 		var z := 1.0 + 0.06 * sin(_t * 5.0) if on and bar.on else 1.0
-		G.hexbtn(c, "m_" + MENU[shop][i][0], r.get_center(), 54.0 * z, Color.WHITE if bar.on or on else Color(0.5, 0.5, 0.56), 0.75 + 0.25 * sin(_t * 5.0) if on and bar.on else 0.0, fmod(_t, 2.4) / 0.5 if on and bar.on else 0.0)
+		G.cmdbtn(c, "m_" + MENU[shop][i][0], r.get_center(), 54.0 * z, Color.WHITE if bar.on or on else Color(0.5, 0.5, 0.56), 0.75 + 0.25 * sin(_t * 5.0) if on and bar.on else 0.0, fmod(_t, 2.4) / 0.5 if on and bar.on else 0.0)
 	var s: String = MENU[shop][bar.i][1]
 	G.text(c, Vector2(_icon(0).position.x - 60, 246), s, 16, G.GOLD)
 	if not left.is_empty():

@@ -369,7 +369,7 @@ func _paint_ic() -> void:
 		var k := lerpf(0.4, 1.0, t)
 		if sel:
 			k *= 1.04 + 0.09 * _breath()
-		G.hexbtn(_ic, "m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"], p, 54.0 * k, Color(1, 1, 1, t) if sel else Color(0.84, 0.84, 0.90, t), (0.50 + 0.5 * _breath()) * t if sel else 0.0, fmod(sel_t, 1.9) / 0.5 if sel else 0.0)  # 藍＝能用，紅＝不能用
+		G.cmdbtn(_ic, "m_%s%s" % [menu[i].ic, "" if menu[i].on else "_x"], p, 54.0 * k, Color(1, 1, 1, t) if sel else Color(0.84, 0.84, 0.90, t), (0.50 + 0.5 * _breath()) * t if sel else 0.0, fmod(sel_t, 1.9) / 0.5 if sel else 0.0)  # 藍＝能用，紅＝不能用
 	if not list.is_empty() and list_t >= 0.12:
 		var k := 1.04 + 0.10 * _breath()
 		var p := _list_rect(list_i).position + Vector2(6 + 14, 5 + 12)
@@ -379,7 +379,7 @@ func _paint_ic() -> void:
 	for g in ghosts:
 		var q: float = g.t / 0.24
 		var k := 1.13 + 0.55 * ease(q, 0.4)
-		G.hexbtn(_ic, g.ic, g.c, 54.0 * k, Color(1.3, 1.2, 1.0, 1 - q))
+		G.cmdbtn(_ic, g.ic, g.c, 54.0 * k, Color(1.3, 1.2, 1.0, 1 - q))
 
 
 func _paint_top() -> void:

@@ -173,16 +173,13 @@ func icon(k: String) -> CanvasTexture:
 	return _icons[k]
 
 
-## 六角指令鈕：中心 p、大小 s；on＝選中（背後金光、斜光掃過），w 是掃光進度
-func hexbtn(c: CanvasItem, k: String, p: Vector2, s: float, col := Color.WHITE, glow := 0.0, w := 0.0) -> void:
+## 方形指令鈕：中心 p、大小 s；on＝選中（背後金光、斜光掃過），w 是掃光進度
+func cmdbtn(c: CanvasItem, k: String, p: Vector2, s: float, col := Color.WHITE, glow := 0.0, w := 0.0) -> void:
 	if glow > 0:
 		c.draw_texture_rect(icon("glow"), Rect2(p - Vector2(s, s) * 0.76, Vector2(s, s) * 1.52), false, Color(1, 1, 1, glow))
 	c.draw_texture_rect(icon(k), Rect2(p - Vector2(s, s) / 2, Vector2(s, s)), false, col)
 	if w > 0 and w < 1:
-		var hex := PackedVector2Array()
-		for i in 6:
-			hex.append(p + Vector2(0, -0.025 * s) + Vector2.UP.rotated(i * TAU / 6) * s * 0.455)
-		shine(c, Rect2(p - Vector2(s, s) / 2, Vector2(s, s)), w, 0.34, hex)
+		shine(c, Rect2(p + Vector2(-0.41, -0.445) * s, Vector2(s, s) * 0.82), w, 0.34)
 
 
 ## 菱形裝備圖示，中心 p
@@ -261,13 +258,13 @@ func glow_row(c: CanvasItem, r: Rect2) -> void:
 
 
 ## 一道斜光掃過 r；p 0～1
-func shine(c: CanvasItem, r: Rect2, p: float, a := 0.38, shape := PackedVector2Array()) -> void:
+func shine(c: CanvasItem, r: Rect2, p: float, a := 0.38) -> void:
 	if p <= 0 or p >= 1:
 		return
 	var h := r.size.y
 	var x := r.position.x - h + (r.size.x + h * 1.6) * p
 	var y := r.position.y
-	var clip := shape if not shape.is_empty() else PackedVector2Array([r.position, Vector2(r.end.x, y), r.end, Vector2(r.position.x, r.end.y)])
+	var clip := PackedVector2Array([r.position, Vector2(r.end.x, y), r.end, Vector2(r.position.x, r.end.y)])
 	for w in [[0.0, h * 0.34, a], [h * 0.46, h * 0.10, a * 0.7]]:
 		var v: float = x + w[0]
 		for poly in Geometry2D.intersect_polygons(clip, PackedVector2Array([Vector2(v + h * 0.5, y), Vector2(v + h * 0.5 + w[1], y), Vector2(v + w[1], y + h), Vector2(v, y + h)])):
