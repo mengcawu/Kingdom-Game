@@ -228,15 +228,17 @@ def inn():
         m = (d > .80) & (d < .92); r.im[m] = ramp("steel", np.clip(.5 - (X - x + Y - y) / 60, 0, 1))[m]; m = (d >= .98) & (d < 1.05); r.im[m] = [26, 16, 12]; r.fill(x - 2, y + 4, x + 3, y + 12, "gild", lambda p, q: .7 - q * .06)
     r.shelf(388, 496, 56)
     for x in range(400, 490, 18): r.fill(x - 5, 42, x + 5, 56, "steel", lambda p, q: .7 - p * .05 - (q == 0) * .3); r.fill(x + 5, 45, x + 8, 52, "steel", lambda p, q: .5 - (q > 1) * (q < 5) * (p < 2) * .5)
-    # 中：窗外的夜與鑰匙板
-    r.fill(296, 24, 362, 84, "wood", lambda p, q: np.where((p < 3) | (q < 3), .85, .45)); r.fill(301, 29, 357, 79, "blue", lambda p, q: .20 + q * .004 + ((p * 37 + q * 91) % 211 == 0) * .9)
-    d = np.hypot(X - 340, Y - 44); r.im[d < 8] = [255, 244, 206]; r.im[(np.hypot(X - 344, Y - 41) < 7) & (d < 8)] = [30, 46, 110]
+    # 中：窗外的白天（使用者指定）與鑰匙板
+    r.fill(296, 24, 362, 84, "wood", lambda p, q: np.where((p < 3) | (q < 3), .85, .45)); r.fill(301, 29, 357, 79, "blue", lambda p, q: .74 + q * .005)
+    pane = (X >= 301) & (X < 357) & (Y >= 29) & (Y < 79)
+    for cx, cy, a, b in ((312, 41, 9, 3.4), (319, 38, 7, 4.4), (345, 48, 9, 3.2), (339, 45, 6, 4)): r.im[pane & (((X - cx) / a) ** 2 + ((Y - cy) / b) ** 2 < 1) & (Y < cy + 3)] = [250, 252, 255]  # 雲
+    hill = 68 - 5 * np.sin((X - 296) * .075) ; m = pane & (Y > hill); r.im[m] = ramp("leafd", np.clip(.95 - (Y - hill) * .035, 0, 1))[m]  # 高原的草坡
     for a in (327, ): r.fill(a, 29, a + 3, 79, "wood", lambda p, q: .6 - p * .2)
     r.fill(301, 53, 357, 56, "wood", lambda p, q: .6 - q * .2)
     r.fill(152, 30, 226, 74, "wood", lambda p, q: np.where((p < 2) | (q < 2), .8, .30 - (q % 9 == 0) * .1))
     for i in range(8):
         x, y = 162 + i % 4 * 18, 38 + i // 4 * 18; r.fill(x, y, x + 5, y + 5, "gild", lambda p, q: .8 - (p == 2) * (q == 2) * .8 - p * .06); r.fill(x + 2, y + 5, x + 3, y + 13, "gild", lambda p, q: .6); r.fill(x + 3, y + 10, x + 5, y + 11, "gild", lambda p, q: .5)
-    r.glow(262, 30, 170, .55); r.counter()
+    r.glow(262, 30, 170, .55); r.glow(329, 54, 120, .55, 0); r.counter()
     for x in (330, 352): r.fill(x - 6, C - 13, x + 6, C + 4, "steel", lambda p, q: .74 - p * .05); r.fill(x + 6, C - 9, x + 10, C, "steel", lambda p, q: .5)
     r.candle(386, C + 2, 14)
     return r.done()

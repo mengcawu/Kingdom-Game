@@ -464,7 +464,7 @@ Both hands grip the sword hilt for the whole clip; the right hand stays just und
 - 標題的「讀取進度」列自動記錄與四格手動記錄。
 - 測試：`tests/town_shots.gd`（操作＋截圖）、`tests/fd_shots.gd`（回合文字、補血、戰鬥逐格圖）。
 
-**等使用者**：武器店、道具店、教堂三位店主的大頭照（提示詞已給）。
+**等使用者**：四間店的室內背景（提示詞 `SHOP_BG_PROMPTS.md`，2026-12-27）。旅店窗外是白天（使用者指定）；收到前先用程式畫的 `ui/shop_*.png`。
 
 **已定案**：小人物維持原本比例，不做方形化（使用者看過對照圖後決定，2026-12-26），不要再提。
 
