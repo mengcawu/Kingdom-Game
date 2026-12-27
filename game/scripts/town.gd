@@ -17,7 +17,7 @@ const MENU := {
 	"item": [["buy", "購買"], ["sell", "賣出"], ["give", "交付"], ["leave", "離開"]],
 	"church": [["revive", "復活"], ["promo", "轉職"], ["leave", "離開"]]}
 const HELLO := {"inn": "歡迎。要歇一晚，還是把這一路記下來？", "weapon": "刀劍、鎧甲都在牆上，看中哪件儘管說。", "item": "傷藥剛熬好，出門在外，多帶幾瓶總是安心。", "church": "願光照著你們的路。有誰需要幫助嗎？"}
-const KEEPER := {"inn": "dora"}  # 有立繪的店主；其他店沒有圖就不放
+const KEEPER := {"inn": "dora", "weapon": "shop_weapon", "item": "shop_item", "church": "shop_church"}  # 店主立繪
 const BAG := 8
 
 var save := {}
